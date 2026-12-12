@@ -1,4 +1,9 @@
 
+## 本目录文档
+
+- [AI-Data-Landscape.md](AI-Data-Landscape.md) 数据全景（2026-12）：模型吃什么数据、数据从哪来、六种生产方式、单位经济学、五波数据潮
+- [Data-Companies.md](Data-Companies.md) 数据生产公司图谱（2026-12）：七层分层、国外/国内主表、五种计价方式、尽调清单
+- [Embodied-Data.md](Embodied-Data.md) 具身数据（2026-12）：真机 / 仿真 / 世界模型三条供给线、数据金字塔、产能与成本结构
 
 ## 理论
 
