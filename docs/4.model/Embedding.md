@@ -62,4 +62,11 @@
 | Recall@K       | 检索召回率            | MS-MARCO         |
 | 聚类纯度       | 聚类效果评估          | AG News          |
 
+## 2026 下半年：多模态并轨
 
+> 一条主线判断：文本 embedding 的技术路线正在被多模态 embedding 吸收——底座直接用 VLM（Qwen3-VL Embedding 一类），文本检索退化为"图文的特例"。2026 年开源侧第一次出现对标闭源 API 的前沿家族（OpenEmbed：开放数据 + 代码 + 权重）。同时有独立研究在问：前沿 LLM 本身算不算好 embedding。
+
+多模态侧细节见 [MultiModalEmbedding.md](MultiModalEmbedding.md)。
+
+- [2026.12] [OpenEmbed: A Family of Frontier Multimodal Embedding Models with Open Data, Code, and Weights](https://arxiv.org/abs/2612.02432) 开源前沿多模态 embedding 家族
+- [2026.08] [Can Frontier LLMs Match Natively Multimodal Embeddings? A Comparison on Hard-Negative Text-to-Image Retrieval](https://arxiv.org/abs/2608.11343) 难负样本下前沿 LLM 与原生 embedding 的差距

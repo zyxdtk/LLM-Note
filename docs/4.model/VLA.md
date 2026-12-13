@@ -23,3 +23,23 @@
 
 - [2023.10] [Open X-Embodiment: Robotic Learning Datasets and RT-X Models](https://arxiv.org/abs/2310.08864)
     - [https://robotics-transformer-x.github.io/](https://robotics-transformer-x.github.io/)
+
+## 2026 下半年进展
+
+> 论文重心从"新架构刷分"转到"部署可信"：鲁棒性、安全性、对抗攻击基准集中出现；动作表示从固定 action chunk 走向自适应时间分辨率；VLM 的未来预测能力开始作为 VLA 的预训练信号。
+
+### 动作表征与预测式 VLA
+
+- [2026.10] [Vela: Scaling Vision-Language-Action Models with Adaptive Action Curve Parametrization](https://arxiv.org/abs/2610.05230) 动作由固定 rate 的 chunk 改为自适应曲线参数化，解耦时间分辨率与预测视野
+- [2026.10] [ATI-VLA: Action-Centric Predictive VLA via Actionable Alignment Then Adaptive Injection](https://arxiv.org/abs/2610.01741) 先把未来预测对齐到"可执行"再注入，避免世界模型预测与动作脱节
+- [2026.05] [Test-Time Training for Visual Foresight Vision-Language-Action Models](https://arxiv.org/abs/2605.08215) 用 TTT 修部署期世界模型漂移
+
+### 鲁棒性与安全（新出现的一整类）
+
+- [2026.11] [LIBERO-MOR: A Multimodal Robustness Benchmark Across the Vision-Language-Action Pipeline](https://arxiv.org/abs/2611.28867) 沿感知-语言-动作全链路拆解鲁棒性
+- [2026.09] [Exploiting Vulnerabilities: Universal Adversarial Attacks on VLA Models in Robotics](https://arxiv.org/abs/2609.39178) 通用对抗扰动可跨任务迁移
+- [2026.10] [Beyond Behaviour: A Stimulus-Response Safety Evaluation of Vision-Language-Action Models](https://arxiv.org/abs/2610.34837) 借生物式刺激-反应框架评 VLA 安全
+
+### 基座与数据
+
+- [2026.10] [BiGym 2.0: Benchmarking Learned and Agent-Developed Policies for Humanoid Household Manipulation](https://arxiv.org/abs/2610.07594) 人形家务操作基准

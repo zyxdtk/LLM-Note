@@ -306,3 +306,13 @@ DeepSeek 在注意力优化上经历了三代演进，是目前最系统的长�
 - **长视频理解**：多模态模型处理数小时视频
 - **Agent 工作流**：完整多步骤 agent 工作记忆
 - **超长对话**：跨月对话记忆，个性化
+
+## 2026 下半年进展
+
+> 三件事：① 长上下文 CPT 第一次有了经验 scaling law，"早停"被证明是浪费；② 线性注意力（Gated DeltaNet）的窗口扩展方法出现，换掉 softmax 不是终点；③ 路线分叉——继续训更长窗口 vs 训模型"管理上下文"，后者开始被当成独立能力而不是工程 trick。
+
+- [2026.10] [Don't Stop Long-Context Continual Pre-Training Too Early: An Empirical Scaling Law](https://arxiv.org/abs/2610.29352) ★ LCCP 收益是"模型规模 + 短/长上下文 token 预算"的加性幂律，验证范围内未见饱和，早停是浪费
+- [2026.09] [SpectralShift: Effective Context Window Extension of Gated DeltaNet via Spectral Reparameterization](https://arxiv.org/abs/2609.14320) 线性注意力的窗口扩展
+- [2026.10] [Latent Sparse Attention: Towards Subquadratic Ultra-Long Context Attention](https://arxiv.org/abs/2610.42147) 亚二次复杂度注意力
+- [2026.10] [TrajLong: Co-Designing Agentic and Long-Context Supervision for Mid-Training](https://arxiv.org/abs/2610.04973) 中训阶段同时给 agent 轨迹与长文监督
+- [2026.10] [Trained Agentic Context Management](https://arxiv.org/abs/2610.02404) 不训长窗口，训"上下文管理"策略

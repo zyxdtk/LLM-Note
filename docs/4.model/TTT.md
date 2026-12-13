@@ -331,6 +331,18 @@ RSI 的系统栈（来自 ICLR 2026 RSI Workshop）：
 | In-Place Test-Time Training | 2026 | Drop-in LLM 增强，目标对齐 | [2604.06169](https://arxiv.org/abs/2604.06169) |
 | Agentic Test-Time Training (aTTT) | 2026 | 多轮 Agent 持续 TTT | [2607.03441](https://arxiv.org/abs/2607.03441) |
 
+### 2026 下半年：TTT 进入部署期
+
+> 趋势：TTT 正从"LLM 内的持续学习范式"下沉为"部署期自适应工具"。2026 下半年的新工作集中在垂直场景的域差修补（机器人步态、医疗时序、长文 QA），而不是再提新架构。
+
+| 论文 | 年份 | 方向 | arXiv |
+|------|------|------|-------|
+| ProTTT | 2026 | TTT 学用户语义记忆（个性化） | [2609.32564](https://arxiv.org/abs/2609.32564) |
+| Test-Time Training for Visual Foresight VLA | 2026 | TTT 修 VLA 世界模型漂移 | [2605.08215](https://arxiv.org/abs/2605.08215) |
+| SplatSlopes | 2026 | Real2Sim2Real，TTT 补人形步态域差 | [2612.03074](https://arxiv.org/abs/2612.03074) |
+| EASE-TTT | 2026 | 证据对齐的选择性 TTT，长文 QA | [2606.06906](https://arxiv.org/abs/2606.06906) |
+| MedTS-TTT | 2026 | 医疗时序分类的 TTT | [2606.21329](https://arxiv.org/abs/2606.21329) |
+
 ### 拓展论文
 
 | 论文 | 年份 | 方向 | arXiv |

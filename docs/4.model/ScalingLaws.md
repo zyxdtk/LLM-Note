@@ -574,3 +574,13 @@ Pre-training data ──→ Base model size ──→ Compute/forward pass
 | 23 | Data Repetition Beats Data Scaling in Long-CoT SFT | 2602.11149 | 2026.02 |
 | 24 | Reasoning with Latent Thoughts: On the Power of Looped Transformers | 2502.17416 | 2025.02 |
 | 25 | Training LLMs over Neurally Compressed Text | 2404.03626 | 2024.04 |
+
+---
+
+## 2026 下半年补记：RL 轴也有 scaling law 了
+
+> 与本文"旋钮轮转"的判断互相印证：继 post-training 之后，RL 这条轴开始产出可测量的 scaling 形式——但结论是"重塑策略偏好"而非"扩张推理边界"，这决定了它的收益形态（更像采样分布的重排，不像新技能的获得）。同期待补的两条：长上下文 CPT 的 scaling law、MoE 结构轴的低烈度创新。
+
+- [2026.10] [How RL Reshapes LLM Reasoning: Transferability, Coverage, and Scaling Laws](https://arxiv.org/abs/2610.04158) RL scaling 的形式与边界（策略重加权而非边界扩张）
+- [2026.10] [Don't Stop Long-Context Continual Pre-Training Too Early: An Empirical Scaling Law](https://arxiv.org/abs/2610.29352) 长上下文 CPT 的加性幂律（模型规模 + 短/长上下文 token 预算各占一项），验证范围内未见饱和
+- [2026.11] [Grouped Mixture-of-Experts](https://arxiv.org/abs/2611.36205) 架构轴的边际创新（分组 + 分块）

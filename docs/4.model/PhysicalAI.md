@@ -200,3 +200,12 @@ VLA 的进化方向：不只观察→动作，还建模"干预下世界如何演
 | Figure AI | Figure | 人形机器人（Helix VLA，未公开论文） |
 | Physical Intelligence (π) | PI | 通用机器人策略（π0，未在 arXiv） |
 | Tesla Optimus | Tesla | 人形机器人（未公开论文） |
+
+## 十一、2026 下半年：世界模型与 WAM 成为主线
+
+> 具身侧的论文重心从"VLA 刷操作基准"移到"世界模型 + 动作"的耦合：WAM（world action model）成为独立名词并出现后训练范式；世界模型的评价从"画得像"转向"回访一致性 + 因果可控"。新增一篇教程级综述，可作入口。
+
+- [2026.12] [Aligning Imagination to Action: Self-Imagination Post-Training for World Action Models](https://arxiv.org/abs/2612.06153) WAM 用自想象数据做后训练，把想象对齐到可执行动作
+- [2026.10] [An Introduction to World Models for Generalist Agents](https://arxiv.org/abs/2610.30789) 教程级综述，适合入门
+- [2026.10] [AnyGoal: On World Model Generalization Beyond Expert Rollouts](https://arxiv.org/abs/2610.26844) 超越专家轨迹的世界模型泛化
+- [2026.10] [Context Compaction for World Models](https://arxiv.org/abs/2610.38980) 长程交互中的上下文压缩与回访一致性

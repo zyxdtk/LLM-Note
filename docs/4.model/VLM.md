@@ -59,3 +59,25 @@
 - [2024.09] [“闭门造车”之多模态思路浅谈（三）：位置编码](https://spaces.ac.cn/archives/10352/comment-page-1)
 - [2024.03] [RoPE-Tie Transformer升级之路：17、多模态位置编码的简单思考](https://spaces.ac.cn/archives/10040)
 
+---
+
+## 2026 下半年进展
+
+> 重心从"接上视觉"转到三件事：① 推理从分阶段流水线（先描述再思考）走向统一迭代状态；② RL 的红利从"答案对不对"扩到"感知是否真的用上了图"，并出现专门的失衡诊断；③ 统一理解 + 生成的模型（UMM）成为架构主流，理解与生成共享一套视觉表征。
+
+### 统一迭代推理
+
+- [2026.10] [From Stages to States: Unified Iterative Reasoning for MLLMs](https://arxiv.org/abs/2610.15620) MCoT 由多阶段流水线改为统一迭代状态更新，减少阶段间信息丢失
+- [2026.10] [PEAR: Adaptive Advantage Reshaping for Perception and Exploration in LVLMs](https://arxiv.org/abs/2610.32216) RL 中对"用了图"与"探索了路径"分别重塑优势，治"不看图也能答对"
+- [2026.12] [Homework in the Wild: Revealing the Perception-Reasoning Imbalance in Multimodal Foundation Models](https://arxiv.org/abs/2612.13392) 系统诊断：推理能力涨得比感知快，感知成为瓶颈
+
+### 统一理解 + 生成（UMM）
+
+- [2026.09] [PixelUMM: Encoder-Free Unified Image and Video Understanding and Generation](https://arxiv.org/abs/2609.38597) 去掉独立视觉 encoder，理解与生成共用同一套视觉表征
+- [2026.11] [HiUni: Harmonizing Understanding and Generation in Shared Visual Space](https://arxiv.org/abs/2611.26107) 同一问题的另一解：在共享视觉空间内对齐两任务
+- [2026.10] [DiFuse: Fusing Native Diffusion Representations for Spatial Reasoning in Unified Multimodal Models](https://arxiv.org/abs/2610.39609) 把扩散模型的原生表征接进空间推理
+
+### Agent 化与自进化
+
+- [2026.12] [C-Vis: Targeted Self-Evolution of VLMs via Autonomous Curriculum Synthesis](https://arxiv.org/abs/2612.15338) 模型自行合成课程做自进化
+- [2026.12] [MI-MMSearch: Multi-Image Vision Centric Benchmark for Multimodal Agentic Search](https://arxiv.org/abs/2612.17347) 多图 agentic 检索基准
