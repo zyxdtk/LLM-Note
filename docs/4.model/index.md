@@ -20,8 +20,7 @@
 
 | 文档 | 回答什么 |
 |:--|:--|
-| [Embedding.md](Embedding.md) | 文本 embedding（sbert / MTEB） |
-| [MultiModalEmbedding.md](MultiModalEmbedding.md) | 多模态 embedding（CLIP 线 + 2026 开源权重家族） |
+| [Embedding.md](Embedding.md) | 文本与多模态 embedding（sbert / MTEB / CLIP / OpenEmbed） |
 | [CodeLLM.md](CodeLLM.md) | 代码模型 |
 | [VLM.md](VLM.md) | 多模态理解、图像 CoT、OCR |
 | [T2V.md](T2V.md) | 扩散 / 流匹配生成（与 LLM 不同技术线） |
