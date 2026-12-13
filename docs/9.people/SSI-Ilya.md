@@ -222,6 +222,6 @@ Ilya（SSI）：AGI 缺持续学习
 
 - [AGI-Feynman.md](../8.tutorial/AGI-Feynman.md) — AGI 三缺失与五条路线
 - [TTT-Feynman.md](../8.tutorial/TTT-Feynman.md) — TTT 数学本质、三流派、Titans 记忆、开放问题
-- [TTT.md](../4.text-model/TTT.md) — TTT 论文索引
+- [TTT.md](../4.model/TTT.md) — TTT 论文索引
 - [PhysicalAI-Landscape.md](./PhysicalAI-Landscape.md) — Physical AI 全景（含 NVIDIA 战略）
 - [SelfEvolving.md](../7.product/SelfEvolving.md) — 自进化 Agent（RSI 路径）

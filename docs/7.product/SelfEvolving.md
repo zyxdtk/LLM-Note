@@ -548,4 +548,4 @@ Answer → Agent → Agent Generator → AI Research Process → AI Improvement 
 - [Awesome Recursive Self-Improvement](https://github.com/natnew/awesome-recursive-self-improvement)
 - [Awesome Self-Evolving Coding Agents](https://github.com/zhouhao1024/Awesome-Self-Evolving-Coding-Agents)
 - [ICLR 2026 RSI Workshop](https://recursive-workshop.github.io/)
-- → 相关文档：[测试时训练 (TTT)](./TTT.md)、[Agent记忆与知识自进化](../7.product/Memory.md)、[长上下文](./LongContext.md)
+- → 相关文档：[测试时训练 (TTT)](../4.model/TTT.md)、[Agent记忆与知识自进化](Memory.md)、[长上下文](../4.model/LongContext.md)

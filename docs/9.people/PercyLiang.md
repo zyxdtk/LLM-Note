@@ -393,7 +393,7 @@ Percy Liang 创建并领导的 CRFM（Center for Research on Foundation Models�
 
 ## 9. 与已有文档的交叉引用
 
-- **[ScalingLaws.md](../4.text-model/ScalingLaws.md)**：Percy Liang 的学生 Tanishq Kumar 是 "Scaling Laws for Precision"（[arXiv:2411.04330](https://arxiv.org/abs/2411.04330)）的第一作者，那篇论文正是我们 ScalingLaws.md 第 6 章的核心论文
+- **[ScalingLaws.md](../4.model/ScalingLaws.md)**：Percy Liang 的学生 Tanishq Kumar 是 "Scaling Laws for Precision"（[arXiv:2411.04330](https://arxiv.org/abs/2411.04330)）的第一作者，那篇论文正是我们 ScalingLaws.md 第 6 章的核心论文
 - **[AGI-Feynman.md](../8.tutorial/AGI-Feynman.md)**：Percy Liang 的"Foundation Model"定义和 FMTI 透明度运动，是 AGI 治理层面的重要工作
 - **[PhysicalAI-Feynman.md](../8.tutorial/PhysicalAI-Feynman.md)**：Percy Liang 近期在 VLA 方向的工作（VLAW/RoboReward/Cosmos Policy）与 Physical AI 直接相关
 - **[SelfEvolving.md](../7.product/SelfEvolving.md)**：Self-Verified Distillation（[arXiv:2605.26132](https://arxiv.org/abs/2605.26132)）是自进化方向的最新工作——模型只用未标注 prompt 自我提升

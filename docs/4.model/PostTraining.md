@@ -105,7 +105,7 @@
 
 #### 1.4.1.5. 推理和工具
 
-- [2022.11] [PAL: Program-aided Language Models]([2211.10435](https://arxiv.org/abs/2211.10435)) PAL
+- [2022.11] [PAL: Program-aided Language Models](https://arxiv.org/abs/2211.10435) PAL
 - [2022.10] [ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629)  ReAct，Google，query、think、action、result。
 
 #### 1.4.1.6. 蒸馏

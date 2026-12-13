@@ -1,6 +1,6 @@
 # TTT 深入讲解：费曼学习笔记
 
-> 本文在 [TTT.md](../4.text-model/TTT.md)（论文索引）基础上，用费曼学习法深入 TTT 的数学本质、架构设计和前沿问题。
+> 本文在 [TTT.md](../4.model/TTT.md)（论文索引）基础上，用费曼学习法深入 TTT 的数学本质、架构设计和前沿问题。
 > 配套文档：[AGI-Feynman.md](./AGI-Feynman.md)、[PhysicalAI-Feynman.md](./PhysicalAI-Feynman.md)
 
 ---
@@ -285,8 +285,8 @@ AGI 三缺失               当前最接近的技术     成熟度
 
 ## 延伸阅读
 
-- [TTT.md](../4.text-model/TTT.md) — TTT 论文索引（核心论文 5 篇 + 拓展论文 5 篇 + TRM 系列 7 篇 + RSI Workshop 论文）
+- [TTT.md](../4.model/TTT.md) — TTT 论文索引（核心论文 5 篇 + 拓展论文 5 篇 + TRM 系列 7 篇 + RSI Workshop 论文）
 - [AGI-Feynman.md](./AGI-Feynman.md) — AGI 费曼学习笔记（三缺失与五条路线）
 - [PhysicalAI-Feynman.md](./PhysicalAI-Feynman.md) — Physical AI 费曼学习笔记（世界模型与 Cosmos）
 - [SelfEvolving.md](../7.product/SelfEvolving.md) — 自进化 Agent（RSI 路径，aTTT 等）
-- [LongContext.md](../4.text-model/LongContext.md) — 长上下文注意力优化（TTT-Linear 与 Mamba/Transformer 的关系）
+- [LongContext.md](../4.model/LongContext.md) — 长上下文注意力优化（TTT-Linear 与 Mamba/Transformer 的关系）

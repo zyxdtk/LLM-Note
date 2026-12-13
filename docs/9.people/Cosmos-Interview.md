@@ -54,7 +54,7 @@
 
 ### 6. 从 Cosmos 1 到 Cosmos 3 的演变（01:51:39）
 
-> 这一节与 [PhysicalAI.md](./PhysicalAI.md) 中的 Cosmos 论文直接对应
+> 这一节与 [PhysicalAI.md](../4.model/PhysicalAI.md) 中的 Cosmos 论文直接对应
 
 - **Cosmos 1**（2025.01）：[arXiv:2501.03575](https://arxiv.org/abs/2501.03575)
   - Physical AI 需要"数字优先训练"：policy model（自身的数字孪生）+ world model（世界的数字孪生）
@@ -121,9 +121,9 @@
 
 ## 相关文档
 
-- [PhysicalAI.md](./PhysicalAI.md) — Physical AI Agent 论文全集，含 Cosmos 1/3 论文
-- [VLA.md](./VLA.md) — VLA 模型论文
-- [LongContext.md](../4.text-model/LongContext.md) — 长上下文（含注意力优化）
+- [PhysicalAI.md](../4.model/PhysicalAI.md) — Physical AI Agent 论文全集，含 Cosmos 1/3 论文
+- [VLA.md](../4.model/VLA.md) — VLA 模型论文
+- [LongContext.md](../4.model/LongContext.md) — 长上下文（含注意力优化）
 - → 访谈中提到的 Cosmos 论文：
   - [Cosmos World Foundation Model Platform (Cosmos 1)](https://arxiv.org/abs/2501.03575)
   - [Cosmos 3: Omnimodal World Models for Physical AI](https://arxiv.org/abs/2606.02800)
