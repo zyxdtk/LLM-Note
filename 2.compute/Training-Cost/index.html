@@ -1,0 +1,2329 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Training Cost - 大模型笔记</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../css/custom.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Training Cost";
+        var mkdocs_page_input_path = "2.compute/Training-Cost.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> 大模型笔记
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Home</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">0.inbox</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../0.inbox/%5BRead%5D2025-04/">[Read]2025 04</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../0.inbox/%5BRead%5D2025-09/">[Read]2025 09</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../0.inbox/%5BRead%5D2026-01/">[Read]2026 01</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../0.inbox/%5BRead%5D2026-02/">[Read]2026 02</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../0.inbox/alg-interview-faq/">Alg interview faq</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">1.data</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../1.data/AI-Data-Landscape/">AI Data Landscape</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../1.data/Data-Companies/">Data Companies</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../1.data/Embodied-Data/">Embodied Data</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../1.data/data/">Data</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">2.compute</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../Compute-Economics/">Compute Economics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../GPU-Price/">GPU Price</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../LLM-Pricing/">LLM Pricing</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Training Cost</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#0_1">0 总①：三把尺子，与一个正在倾斜的结构</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#01">0.1 实验室成本树：先定位，再谈钱</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#02">0.2 「训练成本」是三个数，差两个数量级</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#03_rl">0.3 结构在倾斜：RL 与自举吃掉了预训练的份额</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#04">0.4 七条结论</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#1">1 怎么读这份账：一条主轴 + 两条正交轴</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#11">1.1 「什么才算一个阶段」：三判据</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#12">1.2 派生轴（数量序）：一个系列到底训了几个模型</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#13">1.3 复用轴（摊销）：三种成本不能混为一谈</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#14">1.4 四档口径 + 两个公式</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2">2 分账一：数据（训练之前的第一笔账）</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3">3 分账二：预训练（含中期）</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#31_deepseek-v3_a">3.1 DeepSeek-V3 实证分解（口径 A，全表唯一逐阶段披露样本）</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#32_b2024_vs_2026">3.2 口径 B：2024 旧分布 vs 2026 新分布</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#33_ab">3.3 实验与消融：口径 A→B 的主体</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#34">3.4 主跑</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#35_cpt">3.5 中期训练：长上下文与退火（cPT，不是后训练）</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#36">3.6 乘法示例：一个系列的总账</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#4">4 分账三：后训练——今天的主战场</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#41_02">4.1 0.2% 的来历，以及它为什么不能再当结论</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#42_rl">4.2 RL 成本的三个乘数</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#43">4.3 子阶段全景：为什么后训练内部要来回换目标函数</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#44_sft">4.4 SFT</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#45_rlrollout_vs">4.5 RL：rollout 生成 vs 训练更新</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#46_flops_20_3040">4.6 FLOPs 占比 ≠ 钱占比（把 20% 和 30~40% 对上）</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#47_rl_policy_reward">4.7 RL 三件套：policy / reward / 引擎</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#48">4.8 评测：不产生模型，但有否决权</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#5_rsi">5 分账四：自举（RSI）——账本里新增的一行</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#51">5.1 定义</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#52_m4_15">5.2 M4 的 15%</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#53">5.3 为什么它既是成本也是投资</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#6">6 分账五：派生与摊销</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#61">6.1 派生类型与增量</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#62_cpt">6.2 领域专家是 cPT 分支，不是「后训练的一部分」</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#63">6.3 系列成本树（只记增量）</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#64">6.4 复用矩阵（成本项 × 复用范围）</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#65">6.5 三种典型派生形态</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#7_2">7 总②：下一代的钱往哪加</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#71">7.1 头部实验室年度投入横评：用一手财报标定总账</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#72">7.2 换算：三把尺子对一次账</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#73">7.3 饱和判据：哪一段还值得加钱</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#74_4">7.4 三条预算建议（④）</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#75_token">7.5 与 token 成本的闭环</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#8">8 局限与待核</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#a">附录 A 厂商口径对照</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#b">附录 B 未取到清单</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#c">附录 C 数据源</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../papers/">Papers</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">3.infra</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../3.infra/Env/">Env</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../3.infra/Inference/">Inference</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../3.infra/inference-perf-theory/">Inference perf theory</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../3.infra/train/">Train</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">4.model</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/">Index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/CodeLLM/">CodeLLM</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/Embedding/">Embedding</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/LongContext/">LongContext</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/MultiModalEmbedding/">MultiModalEmbedding</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/Ox-Alpha/">Ox Alpha</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/PhysicalAI/">PhysicalAI</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/PostTraining/">PostTraining</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/PreTraining/">PreTraining</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/ScalingEconomics/">ScalingEconomics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/ScalingLaws/">ScalingLaws</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/T2V/">T2V</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/TTT/">TTT</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/VLA/">VLA</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/VLM/">VLM</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">6.eval</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../6.eval/Benchmark/">Benchmark</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../6.eval/LLM-Judge/">LLM Judge</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../6.eval/LMM_Benchmark/">LMM Benchmark</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../6.eval/Metric/">Metric</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">7.product</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/Agent/">Agent</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/Context/">Context</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/Memory/">Memory</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/NovelGenerator/">NovelGenerator</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/Product/">Product</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/SelfEvolving/">SelfEvolving</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/VibeCoding/">VibeCoding</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">8.tutorial</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../8.tutorial/AGI-Feynman/">AGI Feynman</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../8.tutorial/PhysicalAI-Feynman/">PhysicalAI Feynman</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../8.tutorial/TTT-Feynman/">TTT Feynman</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">9.people</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../9.people/Cosmos-Interview/">Cosmos Interview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../9.people/Lab-Competition/">Lab Competition</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../9.people/PercyLiang/">PercyLiang</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../9.people/PhysicalAI-Landscape/">PhysicalAI Landscape</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../9.people/SSI-Ilya/">SSI Ilya</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../9.people/Traditional-Tech-vs-AGI/">Traditional Tech vs AGI</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">大模型笔记</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">2.compute</li>
+      <li class="breadcrumb-item active">Training Cost</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h2 id="_1">训练成本账本：前沿实验室视角（三段主轴 × 两条正交轴）<a class="headerlink" href="#_1" title="Permanent link">#</a></h2>
+<blockquote>
+<p>数据快照：2026-12-12 | 数据源：技术报告 / 官方博客 / 第三方估算 / 本表推导（逐行标注，无来源不入表） | 参数口径与 <a href="../LLM-Pricing/">LLM-Pricing.md</a> 表 2 同源（src/pricing/model_sizes.py）
+定位：成本三部曲之二——上游 <a href="../GPU-Price/">GPU-Price.md</a>（GPU 单价锚），下游 <a href="../LLM-Pricing/">LLM-Pricing.md</a>（推理账）；理论框架见 <a href="../../4.model/ScalingEconomics/">ScalingEconomics.md</a>（κ 系数与失败金字塔）
+来源分级：① 技术报告/模型卡/官方博客原文 ② 官方访谈或高管公开表述 ③ 第三方估算/媒体转述 ④ 本表推导（假设显式列出）
+MFU 分档与并行效率的论文出处见 <a href="../papers/">papers.md</a> §3（训练系统）、§5（低精度训练）、§6（内核与实现折扣）</p>
+</blockquote>
+<p><strong>读者假设</strong>：你在一家前沿实验室负责算力预算，董事会问「明年这笔钱怎么分、下一代要比这一代多花多少」。全文按这个视角组织——<strong>先给总账（§0，含实验室成本树），再拆每一段的单价与结构（§1–§6），最后横向对比头部实验室年度投入并回答钱该往哪加（§7）</strong>。</p>
+<hr />
+<h3 id="0_1">0 总①：三把尺子，与一个正在倾斜的结构<a class="headerlink" href="#0_1" title="Permanent link">#</a></h3>
+<h4 id="01">0.1 实验室成本树：先定位，再谈钱<a class="headerlink" href="#01" title="Permanent link">#</a></h4>
+<p>讨论「训练成本」之前，先指明数字挂在树上哪个节点，否则必然跨口径争吵。根节点是模型公司<strong>一年的全部支出</strong>：</p>
+<pre><code>实验室年度总支出
+├─ A 算力与基础设施（云租赁 / 自建折旧 / 电力网络机房 / 短期溢价采购）
+│   ├─ A1 研发训练算力 ← 本文主轴（§1–§6：数据/预训练/中训/后训练/实验/自举/派生）
+│   ├─ A2 线上推理算力（进销售成本，可变现，详见 LLM-Pricing.md）
+│   └─ A3 空闲与冗余（预约未交付、预留未用、故障与碎片）
+├─ B 人力（研究/工程/标注/平台/管理，含股权激励）
+├─ C 数据与内容授权（现金采购、版权和解）
+├─ D 销售与市场（含免费额度消耗的推理算力，常被误记进研发）
+└─ E 行政、法务、合规、上市
+</code></pre>
+<p>三条铁律：①<strong>A1 与 A2 是同一个物理池</strong>。Anthropic 招股书明确写「把算力当作单一可互换池，按边际产出在负载间动态调度」，训练与推理的拆分只有账务意义；②<strong>D 里也有算力</strong>，免费用户的推理费记销售而非研发，做 lab 对比时口径要先对齐；③<strong>A 的现金流出≠当期费用</strong>，算力按交付可用时点确认，不按签约时点。</p>
+<p>公开世界里唯一把这棵树按功能拆开的头部实验室是 Anthropic（①SEC S-1/A 附注 8，单位 $M）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">功能</th>
+<th style="text-align: right;">2023</th>
+<th style="text-align: right;">2024</th>
+<th style="text-align: right;">2025</th>
+<th style="text-align: right;">2025 前9月</th>
+<th style="text-align: right;">2026 前9月</th>
+<th style="text-align: left;">附注口径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">销售成本（线上推理）</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">752</td>
+<td style="text-align: right;">2,773</td>
+<td style="text-align: right;">1,796</td>
+<td style="text-align: right;">4,812</td>
+<td style="text-align: left;">绝大多数是客户服务负载的算力与基础设施</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>研发（模型开发+研究）</strong></td>
+<td style="text-align: right;">422</td>
+<td style="text-align: right;">2,275</td>
+<td style="text-align: right;"><strong>6,338</strong></td>
+<td style="text-align: right;">3,594</td>
+<td style="text-align: right;"><strong>19,240</strong></td>
+<td style="text-align: left;">模型开发/研究/内部使用算力 + 人力 + 软件</td>
+</tr>
+<tr>
+<td style="text-align: left;">销售与市场（含免费额度算力）</td>
+<td style="text-align: right;">76</td>
+<td style="text-align: right;">163</td>
+<td style="text-align: right;">911</td>
+<td style="text-align: right;">530</td>
+<td style="text-align: right;">6,619</td>
+<td style="text-align: left;">免费服务算力在此，不在研发</td>
+</tr>
+<tr>
+<td style="text-align: left;">版权和解（Bartz）</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">1,500</td>
+<td style="text-align: right;">1,500</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: left;">数据内容授权的现金代价</td>
+</tr>
+<tr>
+<td style="text-align: left;">行政</td>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;">176</td>
+<td style="text-align: right;">1,123</td>
+<td style="text-align: right;">349</td>
+<td style="text-align: right;">3,831</td>
+<td style="text-align: left;">含法律、设施与分摊</td>
+</tr>
+<tr>
+<td style="text-align: left;">合计</td>
+<td style="text-align: right;">592</td>
+<td style="text-align: right;">3,366</td>
+<td style="text-align: right;">12,645</td>
+<td style="text-align: right;">7,769</td>
+<td style="text-align: right;">34,502</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>研发 ÷（研发+销售成本）</strong></td>
+<td style="text-align: right;">94%</td>
+<td style="text-align: right;">75%</td>
+<td style="text-align: right;">70%</td>
+<td style="text-align: right;">67%</td>
+<td style="text-align: right;"><strong>80%</strong></td>
+<td style="text-align: left;">训练侧占比重新上行</td>
+</tr>
+</tbody>
+</table>
+<p>可移植的三个先验（④，同源数据推算，别家未披露时可作初始假设）：
+- <strong>研发算力 ≈ 全司算力 × 62%</strong>：2025 年算力与基础设施总费 $7,326M，减去几乎全为推理的销售成本 $2,773M，余 $4,553M 主要落在研发。
+- <strong>研发账内算力:人力 ≈ 7:3</strong>：2025 年研发 $6,338M，全司人力 $1,839M 主要落研发。
+- <strong>训练:推理 = 7:3（2025）→ 8:2（2026 前9月）</strong>：RL、自举、实验搜索的扩张快于推理成本扩张。</p>
+<p>同表配套事实（①）：算力费 2024 $2,522M → 2025 $7,326M（+190%）；单季算力费 2025Q1 $944M → 2026Q3 $9,900M，占收入比 251% → 48%（2026Q2）→ 58%（2026Q3）；其中 2026Q3 含 $5.0B <strong>短期合约算力，显著贵于多年期</strong>；算力通常提前 12–18 个月签约。</p>
+<h4 id="02">0.2 「训练成本」是三个数，差两个数量级<a class="headerlink" href="#02" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">尺子</th>
+<th style="text-align: left;">定义</th>
+<th style="text-align: right;">2024 样本（V3/LLAMA 同代）</th>
+<th style="text-align: right;">2026-12 量级</th>
+<th style="text-align: left;">谁在用这个数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>一次 run</strong>（口径 A）</td>
+<td style="text-align: left;">最后一次预训练运行</td>
+<td style="text-align: right;">$5.6M（V3 披露）</td>
+<td style="text-align: right;">$16~60M（开源前沿）</td>
+<td style="text-align: left;">技术报告、榜单对比</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>一代前沿</strong>（口径 B）</td>
+<td style="text-align: left;">A × 研发倍数 + RL + 自举 + 评测</td>
+<td style="text-align: right;">~$20~50M</td>
+<td style="text-align: right;"><strong>$0.1~0.6B</strong></td>
+<td style="text-align: left;">实验室立项、董事会</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>一个实验室一年</strong></td>
+<td style="text-align: left;">全部算力（含实验、服务、失败）</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">$3~14B</td>
+<td style="text-align: left;">财报、产能规划</td>
+</tr>
+</tbody>
+</table>
+<p>换算（④）：</p>
+<pre><code>一代前沿 ≈ A × 3~10（研发倍数）× (1 + RL 增量) × (1 + 自举 15%)
+一个实验室一年 ≈ 卡数 × 8760h × 利用率 65% × $2.5/卡·h
+</code></pre>
+<p>50 万张 H100 等价卡一年 = $7.1B；100 万张 = $14.2B。自有集群按 3 年折旧约是租金的 0.5~0.6 倍，所以「租」和「自建」是两本账。</p>
+<p><strong>这一节的存在意义</strong>：媒体上的「$5.6M 训出 V3」和「OpenAI 一年烧 $200 亿」都对，但它们不是同一个量。跨口径比较是这类讨论 90% 的争吵来源。</p>
+<h4 id="03_rl">0.3 结构在倾斜：RL 与自举吃掉了预训练的份额<a class="headerlink" href="#03_rl" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">成本项</th>
+<th style="text-align: right;">2024（V3 口径 A）</th>
+<th style="text-align: right;">2024（口径 B 旧分布）</th>
+<th style="text-align: right;">2026（M4 官方口径，对研发）</th>
+<th style="text-align: left;">驱动</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">预训练 主跑 + 中训</td>
+<td style="text-align: right;">95.5%</td>
+<td style="text-align: right;">12~33%</td>
+<td style="text-align: right;">~20%</td>
+<td style="text-align: left;">分母被 RL/自举稀释</td>
+</tr>
+<tr>
+<td style="text-align: left;">实验与消融</td>
+<td style="text-align: right;">未计入</td>
+<td style="text-align: right;">40~70%</td>
+<td style="text-align: right;">20~25%</td>
+<td style="text-align: left;">绝对值涨、占比降</td>
+</tr>
+<tr>
+<td style="text-align: left;">后训练 SFT</td>
+<td style="text-align: right;">未单列</td>
+<td style="text-align: right;">0.1~2%</td>
+<td style="text-align: right;">1~2%</td>
+<td style="text-align: left;">稳定</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>后训练 RL</strong></td>
+<td style="text-align: right;"><strong>0.2%</strong>（GRPO 短输出）</td>
+<td style="text-align: right;">0.2~5%</td>
+<td style="text-align: right;"><strong>22~30%</strong></td>
+<td style="text-align: left;">长 CoT、agentic、28 条专家 RL</td>
+</tr>
+<tr>
+<td style="text-align: left;">评测</td>
+<td style="text-align: right;">未计入</td>
+<td style="text-align: right;">&lt;0.5%</td>
+<td style="text-align: right;"><strong>8~10%</strong></td>
+<td style="text-align: left;">从附属品变成准入成本</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>自举 / RSI</strong></td>
+<td style="text-align: right;"><strong>0</strong></td>
+<td style="text-align: right;">未列</td>
+<td style="text-align: right;"><strong>12~15%</strong></td>
+<td style="text-align: left;">模型参与下一代研发</td>
+</tr>
+<tr>
+<td style="text-align: left;">数据</td>
+<td style="text-align: right;">未计入</td>
+<td style="text-align: right;">2~15%</td>
+<td style="text-align: right;">3~8%</td>
+<td style="text-align: left;">合成数据拉高上限</td>
+</tr>
+</tbody>
+</table>
+<p>2026 列的 22~30% + 8~10% 对应官方口径「强化学习和评测占研发算力 30~40%」（②）；其余行为④推导，按 2024 旧分布的比例缩放并留出自举额度。<strong>两列不可直接比</strong>——分母结构变了。</p>
+<h4 id="04">0.4 七条结论<a class="headerlink" href="#04" title="Permanent link">#</a></h4>
+<ol>
+<li><strong>0.2% 已经过期，这是本版最重要的一次订正</strong>。0.2% 测的不是 RL，是「2024 年只拿 RL 做短输出对齐」这件事的成本。R1 长 CoT RL 是 2.9%，MiniMax M4 的 agentic RL 是预训练的 20%、含评测占研发 30~40%，下一版官方目标是 50%。RL 从「对齐的收尾」变成了「扩展能力的主战场」。</li>
+<li><strong>RL 的 FLOPs 占比 ≠ 钱占比</strong>。rollout 是 decode 负载，MFU 只有预训练的 1/3 左右：20% 的 FLOPs → 预训练 run 的 58% 卡时 → 研发的 30~40%。三个数字不矛盾，是同一件事的三个口径（§4.6）。</li>
+<li><strong>自举是账本里新增的一行</strong>。用上一代模型造 RL 数据、做 RFT、调 infra、跑实验，M4 已占研发算力 ~15% 且仍在升。它不是推理服务（那是 LLM-Pricing 的账），也不是训练，传统账本里没有这一格。</li>
+<li><strong>两个口径差 3~10 倍</strong>。V3 的 2.788M GPU·h 是口径 A（预训练占 95.5%）；换口径 B，实验/消融 40~70%。所有跨厂商比较先对齐口径，再谈贵不贵。</li>
+<li><strong>6·N_active·D 仍可用</strong>。V3 回代误差 0.3%、405B 误差 4.6%，旗舰口径 A 估算 ±20%；MoE 每 token 单位算力是同级 dense 的 ~1/11。变的是分母结构，不是公式。</li>
+<li><strong>派生是乘法，不是加法</strong>。系列 = 基座 × (1 + 实验系数) + Σ 变体 + Σ 派生。M4 的 28 个领域专家就是 28 条并行 RL，乘在总量上而不是排在流程里——这是「专家不是阶段」的实证。</li>
+<li><strong>下一代该加的钱在 RL 与自举</strong>。判据是饱和状态：预训练撞数据墙（tokens 两年 3 倍但激活反降），RL 的能力曲线仍在陡段（M4 原文「模型能力随着强化学习算力的增加仍在持续增长」）。</li>
+</ol>
+<hr />
+<h3 id="1">1 怎么读这份账：一条主轴 + 两条正交轴<a class="headerlink" href="#1" title="Permanent link">#</a></h3>
+<p>账本只有三个自由度：<strong>时间轴上花在哪一段（主轴）、同一段要跑几遍（派生轴）、哪些成本能摊到别的模型上（复用轴）</strong>。三者是乘法关系：</p>
+<pre><code>系列总成本 ≈ 基座预训练 × (1 + 实验系数) + Σ 变体增量 + Σ 派生模型 + 一次性成本 + Σ 自举
+                【主轴】        【主轴】      【派生轴】    【派生轴】   【复用轴】   【新增轴】
+</code></pre>
+<h4 id="11">1.1 「什么才算一个阶段」：三判据<a class="headerlink" href="#11" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">判据</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">独立算力瓶颈</td>
+<td style="text-align: left;">决定钱花在哪种硬件上（CPU / 训练 GPU / decode GPU / 长序列互联）</td>
+</tr>
+<tr>
+<td style="text-align: left;">独立数据分布与目标函数</td>
+<td style="text-align: left;">决定怎么配数据、loss 长什么样</td>
+</tr>
+<tr>
+<td style="text-align: left;">独立失败模式与可观测指标</td>
+<td style="text-align: left;">决定怎么知道它搞砸了</td>
+</tr>
+</tbody>
+</table>
+<p>三条同时成立才算「阶段」。缺一即降级为「派生」，归乘法项，<strong>不参与主轴百分比</strong>。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">段</th>
+<th style="text-align: left;">子阶段</th>
+<th style="text-align: left;">算力瓶颈</th>
+<th style="text-align: left;">目标函数</th>
+<th style="text-align: left;">典型失败模式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">一 数据</td>
+<td style="text-align: left;">采集/清洗/去重/合成</td>
+<td style="text-align: left;">CPU 与 IO，推理 GPU 为辅</td>
+<td style="text-align: left;">语料质量与覆盖</td>
+<td style="text-align: left;">脏数据、去重漏、合成同质化</td>
+</tr>
+<tr>
+<td style="text-align: left;">二 预训练</td>
+<td style="text-align: left;">实验与消融</td>
+<td style="text-align: left;">调度与迭代速度</td>
+<td style="text-align: left;">消融配方搜索</td>
+<td style="text-align: left;">约律外推失效、结论不可迁移</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">主跑</td>
+<td style="text-align: left;">GPU 算力 + 互联带宽</td>
+<td style="text-align: left;">next-token</td>
+<td style="text-align: left;">loss 尖峰、并行效率退化</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">中期（继续预训练）</td>
+<td style="text-align: left;">长序列显存与通信</td>
+<td style="text-align: left;">长文分布 + 退火配比</td>
+<td style="text-align: left;">长文能力回退、短任务掉点</td>
+</tr>
+<tr>
+<td style="text-align: left;">三 后训练</td>
+<td style="text-align: left;">SFT</td>
+<td style="text-align: left;">小算力，数据质量为主</td>
+<td style="text-align: left;">指令对（模仿）</td>
+<td style="text-align: left;">过拟合、格式僵化</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">RL（含长程 agentic）</td>
+<td style="text-align: left;">rollout decode 吞吐 + 沙盒并发</td>
+<td style="text-align: left;">奖励最大化</td>
+<td style="text-align: left;">奖励黑客、长度爆炸、环境不稳定</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">评测</td>
+<td style="text-align: left;">全量回归压测</td>
+<td style="text-align: left;">无（只判不训）</td>
+<td style="text-align: left;">指标失真、评测集污染</td>
+</tr>
+</tbody>
+</table>
+<p>三条边界钉死：</p>
+<ul>
+<li><strong>中期训练是预训练的继续，不是后训练</strong>：算力上是 cPT，目标函数仍是 next-token，只是数据分布换成「长文 + 高质量退火集」。单列是因为它有自己的瓶颈（长序列并行）和失败模式（长文能力回退）。</li>
+<li><strong>领域专家不是阶段，是派生</strong>（§6）。</li>
+<li><strong>自举不是阶段，是第三条正交轴</strong>（§5）：它横跨数据/训练/实验，产出的是研发效率而非模型能力。</li>
+</ul>
+<h4 id="12">1.2 派生轴（数量序）：一个系列到底训了几个模型<a class="headerlink" href="#12" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">派生类型</th>
+<th style="text-align: left;">与基座的关系</th>
+<th style="text-align: left;">数量级</th>
+<th style="text-align: left;">算力占比</th>
+<th style="text-align: left;">是否在主轴时序上</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">后训练变体（chat / reasoner / coder / agent）</td>
+<td style="text-align: left;">同一份基座权重，换配方重跑后训练</td>
+<td style="text-align: left;">2~8 个</td>
+<td style="text-align: left;">基座的 2~5%</td>
+<td style="text-align: left;">否（并行分支）</td>
+</tr>
+<tr>
+<td style="text-align: left;">领域专家（续训 + 专用 RL）</td>
+<td style="text-align: left;">同一基座，再做一轮 cPT + 专用 RL</td>
+<td style="text-align: left;">1~5 个（M4：28 个）</td>
+<td style="text-align: left;">基座的 0.1~2% 单条，条数相乘后 15~20%</td>
+<td style="text-align: left;">否（并行分支）</td>
+</tr>
+<tr>
+<td style="text-align: left;">蒸馏小模型</td>
+<td style="text-align: left;">大模型产出数据训小模型</td>
+<td style="text-align: left;">3~10 个</td>
+<td style="text-align: left;">≤1‰ 每个</td>
+<td style="text-align: left;">否（基座完成后）</td>
+</tr>
+<tr>
+<td style="text-align: left;">支撑模型（RM / PRM / embedding / guard）</td>
+<td style="text-align: left;">服务于后训练或线上</td>
+<td style="text-align: left;">3~10 个</td>
+<td style="text-align: left;">合计 0.5~3%</td>
+<td style="text-align: left;">否（RL 循环内重训）</td>
+</tr>
+<tr>
+<td style="text-align: left;">评测体系</td>
+<td style="text-align: left;">无模型或小模型</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">8~10%（2026 口径）</td>
+<td style="text-align: left;">贯穿全程</td>
+</tr>
+</tbody>
+</table>
+<h4 id="13">1.3 复用轴（摊销）：三种成本不能混为一谈<a class="headerlink" href="#13" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">摊销类别</th>
+<th style="text-align: left;">含义</th>
+<th style="text-align: left;">例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">一次性</td>
+<td style="text-align: left;">做完就摊到全系列（甚至跨系列）</td>
+<td style="text-align: left;">数据管线、合成配方、分词器、评测集、架构 R&amp;D</td>
+</tr>
+<tr>
+<td style="text-align: left;">每 size 重跑</td>
+<td style="text-align: left;">同系列不同参数规模各跑一次</td>
+<td style="text-align: left;">8B / 70B / 405B 的基座预训练</td>
+</tr>
+<tr>
+<td style="text-align: left;">每变体重跑</td>
+<td style="text-align: left;">每个变体都要重来</td>
+<td style="text-align: left;">SFT / RL 配方、领域专家的 cPT</td>
+</tr>
+</tbody>
+</table>
+<p><strong>最容易记错账的地方</strong>：把「一次性」按 run 计（多算 N 倍），把「每变体」按系列计（少算 N 倍）。§6.4 的矩阵就是为这件事准备的。</p>
+<h4 id="14">1.4 四档口径 + 两个公式<a class="headerlink" href="#14" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">口径</th>
+<th style="text-align: left;">含义</th>
+<th style="text-align: left;">典型来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>A 最终 run</strong></td>
+<td style="text-align: left;">最后一次预训练运行的算力</td>
+<td style="text-align: left;">技术报告（多数披露属此档）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>B 全研发</strong></td>
+<td style="text-align: left;">A + 前期实验 / 消融 / 失败重跑 + 后训练 + 自举</td>
+<td style="text-align: left;">厂商访谈 / 财报 / 官方博客</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>C 全周期</strong></td>
+<td style="text-align: left;">B + 数据获取清洗 + 人力 + 电力网络</td>
+<td style="text-align: left;">第三方研究</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>D 全司年度总支出</strong></td>
+<td style="text-align: left;">C + 线上推理 + 销售（含免费额度算力）+ 行政</td>
+<td style="text-align: left;">财报/招股书的功能费用表（§0.1、§7.1）</td>
+</tr>
+</tbody>
+</table>
+<pre><code>预训练 FLOPs = 6 × N_active × D          # MoE 按激活参数；dense 按总参
+GPU·h = FLOPs ÷ (峰值FLOPS × MFU)；$ = GPU·h × GPU单价    # H100 $2.5/h；B200 $5.87；B300 $6.94（GPU-Price 26-12）
+RL 侧另算：rollout 走 decode 吞吐（tokens/s），update 走 6N×tokens，两者 MFU 不同（§4.6）
+</code></pre>
+<p><strong>MFU 分档标定</strong>（披露值反推，H100/H800 同档峰值 989 TFLOPS）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">标定模型</th>
+<th style="text-align: left;">架构</th>
+<th style="text-align: right;">披露 GPU·h</th>
+<th style="text-align: right;">6ND FLOPs</th>
+<th style="text-align: right;">隐含 MFU</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">DeepSeek-V3 (671B/37B, 14.8T)</td>
+<td style="text-align: left;">MoE</td>
+<td style="text-align: right;">2.788M (H800)</td>
+<td style="text-align: right;">3.29e24</td>
+<td style="text-align: right;"><strong>33.1%</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Llama-3.1-405B (15.6T)</td>
+<td style="text-align: left;">dense</td>
+<td style="text-align: right;">30.84M (H100)</td>
+<td style="text-align: right;">3.79e25</td>
+<td style="text-align: right;"><strong>34.5%</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Llama-3.1-70B (15T)</td>
+<td style="text-align: left;">dense</td>
+<td style="text-align: right;">7.0M (H100)</td>
+<td style="text-align: right;">6.3e24</td>
+<td style="text-align: right;"><strong>25.3%</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Llama-3.1-8B (15T)</td>
+<td style="text-align: left;">dense</td>
+<td style="text-align: right;">1.46M (H100)</td>
+<td style="text-align: right;">7.2e23</td>
+<td style="text-align: right;"><strong>13.9%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>分档规则：旗舰（≥300B 总参）33~35% / 中型（~70B）~25% / 小型（≤15B）~14%。<strong>这一档只适用于预训练的 train 侧，不适用于 RL rollout</strong>（后者 12~25%，见 §4.5）。</p>
+<hr />
+<h3 id="2">2 分账一：数据（训练之前的第一笔账）<a class="headerlink" href="#2" title="Permanent link">#</a></h3>
+<p>结构：<strong>原始语料 → 清洗过滤（CPU 为主）→ 质量打分/嵌入去重（GPU 推理）→（可选）合成数据（教师模型 decode）</strong>。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">环节</th>
+<th style="text-align: left;">算力结构</th>
+<th style="text-align: left;">量级（对齐 15T 级语料）</th>
+<th style="text-align: left;">来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">抓取/去重/过滤</td>
+<td style="text-align: left;">CPU 集群，数千核·月</td>
+<td style="text-align: left;">成本 $10 万级，与 GPU 部分同量级</td>
+<td style="text-align: left;">③ FineWeb（15T）/ RefinedWeb（5T）公开管线</td>
+</tr>
+<tr>
+<td style="text-align: left;">质量打分</td>
+<td style="text-align: left;">0.5B 分类器对全语料 forward</td>
+<td style="text-align: left;">2×0.5e9×15e12 = 1.5e22 FLOPs ≈ <strong>1.2 万卡时 ≈ 预训练 0.3%</strong></td>
+<td style="text-align: left;">④可复算</td>
+</tr>
+<tr>
+<td style="text-align: left;">嵌入去重（类 SemDeDup）</td>
+<td style="text-align: left;">小模型 embedding 全语料</td>
+<td style="text-align: left;">与打分同量级，合计 &lt;1% 预训练</td>
+<td style="text-align: left;">④</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>合成数据</strong></td>
+<td style="text-align: left;">教师模型 decode</td>
+<td style="text-align: left;"><strong>7B 教师生成 1T tokens ≈ 0.09M 卡时 ≈ $0.2M</strong>；V3 的 3.3%</td>
+<td style="text-align: left;">④按 decode 吞吐 3k tps/卡</td>
+</tr>
+</tbody>
+</table>
+<p><strong>边界</strong>：纯过滤路线数据成本 &lt;1% 预训练算力；合成重的路线可到预训练的 1/4。phi-4（14B，9.8T tokens，合成为主）若 5T 来自 7B 教师合成，仅数据生成就 ~0.45M 卡时，占其预训练算力（1.65M）的 ~27%。合成不是免费午餐，是「拿推理算力换数据」。</p>
+<p>2026 年的变化：预训练撞数据墙后，数据从「成本最小项」变成「能力增量的主要来源之一」，占比上移到 3~8%（④）。</p>
+<hr />
+<h3 id="3">3 分账二：预训练（含中期）<a class="headerlink" href="#3" title="Permanent link">#</a></h3>
+<h4 id="31_deepseek-v3_a">3.1 DeepSeek-V3 实证分解（口径 A，全表唯一逐阶段披露样本）<a class="headerlink" href="#31_deepseek-v3_a" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">段</th>
+<th style="text-align: left;">子阶段</th>
+<th style="text-align: right;">GPU·h (H800)</th>
+<th style="text-align: right;">占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">二 预训练</td>
+<td style="text-align: left;">主跑</td>
+<td style="text-align: right;">2.664M</td>
+<td style="text-align: right;">95.5%</td>
+</tr>
+<tr>
+<td style="text-align: left;">二 预训练</td>
+<td style="text-align: left;">中期（4k→32k→128k 两轮）</td>
+<td style="text-align: right;">0.119M</td>
+<td style="text-align: right;">4.3%</td>
+</tr>
+<tr>
+<td style="text-align: left;">三 后训练</td>
+<td style="text-align: left;">RL（GRPO，短输出对齐）</td>
+<td style="text-align: right;">0.005M</td>
+<td style="text-align: right;">0.2%</td>
+</tr>
+<tr>
+<td style="text-align: left;">合计</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: right;"><strong>2.788M（$5.576M @$2/h）</strong></td>
+<td style="text-align: right;">报告明示<strong>不含</strong>数据 / 消融 / 前期研究</td>
+</tr>
+</tbody>
+</table>
+<p>读法：V3 的 95.5% 说明<strong>同一个基座上派生的模型越多，这一项越像固定资产投资</strong>——派生的边际成本低到可以忽略，这也是厂商敢铺长尾变体的算术原因。</p>
+<h4 id="32_b2024_vs_2026">3.2 口径 B：2024 旧分布 vs 2026 新分布<a class="headerlink" href="#32_b2024_vs_2026" title="Permanent link">#</a></h4>
+<p>④推导，区间独立非归一，<strong>注意两列分母结构不同，不可直接比</strong>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">段</th>
+<th style="text-align: left;">子阶段</th>
+<th style="text-align: left;">2024 旧分布</th>
+<th style="text-align: left;">2026 新分布</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">一 数据</td>
+<td style="text-align: left;">获取/清洗/合成</td>
+<td style="text-align: left;">2~15%</td>
+<td style="text-align: left;">3~8%</td>
+<td style="text-align: left;">§2 推导</td>
+</tr>
+<tr>
+<td style="text-align: left;">二 预训练</td>
+<td style="text-align: left;">实验/消融（失败金字塔）</td>
+<td style="text-align: left;"><strong>40~70%</strong></td>
+<td style="text-align: left;">20~25%</td>
+<td style="text-align: left;">旧：Chinchilla 400+ 模型、失败重训 ×2~10；新：绝对值涨但分母被 RL/自举放大</td>
+</tr>
+<tr>
+<td style="text-align: left;">二 预训练</td>
+<td style="text-align: left;">主跑</td>
+<td style="text-align: left;">12~30%</td>
+<td style="text-align: left;">15~22%</td>
+<td style="text-align: left;">§3.1 的 95.5% 在口径 B 下被稀释</td>
+</tr>
+<tr>
+<td style="text-align: left;">二 预训练</td>
+<td style="text-align: left;">中期（长上下文/退火）</td>
+<td style="text-align: left;">1~3%</td>
+<td style="text-align: left;">1~3%</td>
+<td style="text-align: left;">V3 实证 4.3% 为上界</td>
+</tr>
+<tr>
+<td style="text-align: left;">三 后训练</td>
+<td style="text-align: left;">SFT</td>
+<td style="text-align: left;">0.1~2%</td>
+<td style="text-align: left;">1~2%</td>
+<td style="text-align: left;">§4.4 推导（多轮管线上界）</td>
+</tr>
+<tr>
+<td style="text-align: left;">三 后训练</td>
+<td style="text-align: left;"><strong>RL（含 rollout 生成）</strong></td>
+<td style="text-align: left;">0.2~5%</td>
+<td style="text-align: left;"><strong>22~30%</strong></td>
+<td style="text-align: left;">②M4：RL+评测 30~40%</td>
+</tr>
+<tr>
+<td style="text-align: left;">三 后训练</td>
+<td style="text-align: left;">评测</td>
+<td style="text-align: left;">&lt;0.5%</td>
+<td style="text-align: left;">8~10%</td>
+<td style="text-align: left;">②同上</td>
+</tr>
+<tr>
+<td style="text-align: left;">（正交轴）</td>
+<td style="text-align: left;"><strong>自举 / RSI</strong></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><strong>12~15%</strong></td>
+<td style="text-align: left;">②M4 原文 15%</td>
+</tr>
+<tr>
+<td style="text-align: left;">（派生轴）</td>
+<td style="text-align: left;">变体与支撑模型增量</td>
+<td style="text-align: left;">2.5~8%</td>
+<td style="text-align: left;">15~20%</td>
+<td style="text-align: left;">§1.2；与基座是乘法关系，不参与本表归一</td>
+</tr>
+</tbody>
+</table>
+<p><strong>同一模型两个口径差 3~10 倍</strong>：披露值（口径 A）只覆盖 §3.1 三行。这是「$5.6M 训出 V3」与「OpenAI 烧 $X 亿」互相矛盾的根源；而 2026 年新分布又在这一层上加了两项（RL、自举），使「一次 run」与「一代前沿」的差距进一步拉大到 20 倍以上。</p>
+<h4 id="33_ab">3.3 实验与消融：口径 A→B 的主体<a class="headerlink" href="#33_ab" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">实验层</th>
+<th style="text-align: left;">单次规模</th>
+<th style="text-align: left;">数量级</th>
+<th style="text-align: left;">算力合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">约律拟合（1M~1B × 0.1~10B tokens）</td>
+<td style="text-align: left;">&lt;100 卡时/次</td>
+<td style="text-align: left;">千次级（Chinchilla 论文即 400+ 模型①）</td>
+<td style="text-align: left;">~0.1M 卡时</td>
+</tr>
+<tr>
+<td style="text-align: left;">配方消融（1~10B × 100B~1T tokens）</td>
+<td style="text-align: left;">0.01~0.1M 卡时/次</td>
+<td style="text-align: left;">数十~数百次</td>
+<td style="text-align: left;">0.5~2M 卡时</td>
+</tr>
+<tr>
+<td style="text-align: left;">中试验证（~70B × 数 T）</td>
+<td style="text-align: left;">0.1~1M 卡时/次</td>
+<td style="text-align: left;">个~十位数</td>
+<td style="text-align: left;">0.5~3M 卡时</td>
+</tr>
+</tbody>
+</table>
+<p>合计 ≈ 旗舰最终 run 的 <strong>1~3 倍</strong>——对应 ScalingEconomics 的实验系数 ×2~10 中偏保守的一端。DeepSeek 在 V3 报告里明示排除这笔账（V2 及更早路线的全部研发沉没）。③Epoch AI 估算 GPT-4 单次训练 ~2e25 FLOPs（≈5.6M H100·h），其口径 B 总研发普遍被估为该值的 2~4 倍。</p>
+<h4 id="34">3.4 主跑<a class="headerlink" href="#34" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">模型</th>
+<th style="text-align: left;">总参/激活B</th>
+<th style="text-align: left;">架构</th>
+<th style="text-align: right;">tokens(T)</th>
+<th style="text-align: right;">FLOPs(×1e24)</th>
+<th style="text-align: right;">GPU·h(披露)</th>
+<th style="text-align: right;">GPU·h(估算)</th>
+<th style="text-align: right;">$(估算)</th>
+<th style="text-align: left;">来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">GPT-3 (2020)</td>
+<td style="text-align: left;">175/–</td>
+<td style="text-align: left;">dense</td>
+<td style="text-align: right;">0.3</td>
+<td style="text-align: right;">0.32</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">2.3M (V100@30%MFU)</td>
+<td style="text-align: right;">~$3.5M</td>
+<td style="text-align: left;">①论文FLOPs ③Lambda $4.6M</td>
+</tr>
+<tr>
+<td style="text-align: left;">Llama-2-70B (2023)</td>
+<td style="text-align: left;">70/–</td>
+<td style="text-align: left;">dense</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.84</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">0.94M</td>
+<td style="text-align: right;">$1.9~2.8M</td>
+<td style="text-align: left;">①tokens ④估算</td>
+</tr>
+<tr>
+<td style="text-align: left;">Llama-3.1-8B (2024)</td>
+<td style="text-align: left;">8/–</td>
+<td style="text-align: left;">dense</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">0.72</td>
+<td style="text-align: right;">1.46M</td>
+<td style="text-align: right;">标定</td>
+<td style="text-align: right;">$2.9~4.4M</td>
+<td style="text-align: left;">②Meta 披露</td>
+</tr>
+<tr>
+<td style="text-align: left;">Llama-3.1-70B (2024)</td>
+<td style="text-align: left;">70/–</td>
+<td style="text-align: left;">dense</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">6.3</td>
+<td style="text-align: right;">7.0M</td>
+<td style="text-align: right;">标定</td>
+<td style="text-align: right;">$14~21M</td>
+<td style="text-align: left;">②Meta 披露</td>
+</tr>
+<tr>
+<td style="text-align: left;">Llama-3.1-405B (2024)</td>
+<td style="text-align: left;">405/–</td>
+<td style="text-align: left;">dense</td>
+<td style="text-align: right;">15.6</td>
+<td style="text-align: right;">37.9</td>
+<td style="text-align: right;">30.84M</td>
+<td style="text-align: right;">标定</td>
+<td style="text-align: right;">$62~92M</td>
+<td style="text-align: left;">②Meta 披露</td>
+</tr>
+<tr>
+<td style="text-align: left;">phi-4 (2024)</td>
+<td style="text-align: left;">14/–</td>
+<td style="text-align: left;">dense</td>
+<td style="text-align: right;">9.8</td>
+<td style="text-align: right;">0.82</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">1.65M</td>
+<td style="text-align: right;">$3.3~4.9M</td>
+<td style="text-align: left;">①phi-4 报告 ④估算</td>
+</tr>
+<tr>
+<td style="text-align: left;">DeepSeek-V3 (2024)</td>
+<td style="text-align: left;">671/37</td>
+<td style="text-align: left;">MoE</td>
+<td style="text-align: right;">14.8</td>
+<td style="text-align: right;">3.29</td>
+<td style="text-align: right;"><strong>2.788M</strong></td>
+<td style="text-align: right;">标定</td>
+<td style="text-align: right;"><strong>$5.576M 披露</strong> (@$2/h)</td>
+<td style="text-align: left;">①V3 技术报告</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qwen3-235B-A22B (2025)</td>
+<td style="text-align: left;">235/22</td>
+<td style="text-align: left;">MoE</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">4.75</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">4.0M</td>
+<td style="text-align: right;">$8~12M</td>
+<td style="text-align: left;">①Qwen3 报告 tokens ④估算</td>
+</tr>
+<tr>
+<td style="text-align: left;">Kimi-K2 (2025)</td>
+<td style="text-align: left;">1000/32</td>
+<td style="text-align: left;">MoE</td>
+<td style="text-align: right;">15.5</td>
+<td style="text-align: right;">2.98</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">2.5M</td>
+<td style="text-align: right;">$5~7.6M</td>
+<td style="text-align: left;">①K2 报告 tokens ④估算</td>
+</tr>
+<tr>
+<td style="text-align: left;">GLM-5 (2026)</td>
+<td style="text-align: left;">744/40</td>
+<td style="text-align: left;">MoE</td>
+<td style="text-align: right;">28.5</td>
+<td style="text-align: right;">6.84</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">5.49M</td>
+<td style="text-align: right;">$11~16.5M</td>
+<td style="text-align: left;">①2602.15763</td>
+</tr>
+<tr>
+<td style="text-align: left;">DeepSeek-V4-Pro (2026)</td>
+<td style="text-align: left;">1600/49</td>
+<td style="text-align: left;">MoE</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">9.70</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">7.79M</td>
+<td style="text-align: right;">$15.6~23.4M</td>
+<td style="text-align: left;">①2606.19348</td>
+</tr>
+<tr>
+<td style="text-align: left;">Kimi-K3 (2026)</td>
+<td style="text-align: left;">2800/104</td>
+<td style="text-align: left;">MoE</td>
+<td style="text-align: right;">25~40（假设）</td>
+<td style="text-align: right;">15.6~25.0</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">12.5~20.0M</td>
+<td style="text-align: right;">$25~60M</td>
+<td style="text-align: left;">①参数 ④tokens</td>
+</tr>
+<tr>
+<td style="text-align: left;">MiniMax-M4 (2026)</td>
+<td style="text-align: left;">2740/66</td>
+<td style="text-align: left;">MoE</td>
+<td style="text-align: right;">30~50（假设）</td>
+<td style="text-align: right;">11.9~19.8</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">9.5~15.9M</td>
+<td style="text-align: right;">$19~48M</td>
+<td style="text-align: left;">①参数 ④tokens</td>
+</tr>
+</tbody>
+</table>
+<p>四个读法：</p>
+<ul>
+<li><strong>单位算力成本两年降 ~10 倍后趋平</strong>：GPT-3（175B/0.3T）0.32e24 FLOPs 花 $4.6M（V100 云价 2020）；V3 用 10 倍算力花 $5.6M；2026 前沿回到 $1.6~2.4M/e24，下降红利已耗尽</li>
+<li><strong>MoE 经济性</strong>：405B dense 每 token 训练算力 6×405B ≈ 2.4e12 FLOPs，V3 = 6×37B ≈ 2.2e11——<strong>旗舰 dense 每 token 单位算力是 MoE 的 ~11 倍</strong>；V4-Pro 1.6T 总参也只有 6×49B ≈ 2.9e11</li>
+<li><strong>tokens 通胀 + 激活紧缩</strong>：14.8T（V3, 2024-12）→ 33T（V4-Pro, 2026-04）→ 45T（V4.1-Flash, 2026-10），两年 3 倍；同期旗舰激活 37→13B</li>
+<li><strong>过训趋势</strong>：Llama-2→3.1 tokens ×7.5（2T→15T）；phi-4 以 14B 吃 9.8T（Chinchilla 最优 ~17 倍），小模型靠过训换推理侧摊薄</li>
+</ul>
+<p>闭源旗舰（无披露，硬件反推 + 假设，④）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">模型</th>
+<th style="text-align: left;">发布</th>
+<th style="text-align: right;">估算 FLOPs(×1e24)</th>
+<th style="text-align: left;">假设链</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Grok 4</td>
+<td style="text-align: left;">2025-07</td>
+<td style="text-align: right;"><strong>130~460</strong></td>
+<td style="text-align: left;">①硬件：Colossus 200k H100；25~100% 集群利用率 × 90 天 @30% MFU</td>
+</tr>
+<tr>
+<td style="text-align: left;">Grok 4.5</td>
+<td style="text-align: left;">2026-07</td>
+<td style="text-align: right;"><strong>350~930</strong></td>
+<td style="text-align: left;">①硬件：「数万张 GB300」；30k~80k 卡 × 90 天 @30%</td>
+</tr>
+<tr>
+<td style="text-align: left;">GPT-5</td>
+<td style="text-align: left;">2025-08</td>
+<td style="text-align: right;">7~30</td>
+<td style="text-align: left;">假设 MoE 激活 40~100B × 30~50T tokens</td>
+</tr>
+<tr>
+<td style="text-align: left;">GPT-5.5/5.6</td>
+<td style="text-align: left;">2026</td>
+<td style="text-align: right;">14~54</td>
+<td style="text-align: left;">假设激活 60~150B × 40~60T</td>
+</tr>
+<tr>
+<td style="text-align: left;">Gemini 3.x</td>
+<td style="text-align: left;">2026</td>
+<td style="text-align: right;">14~72</td>
+<td style="text-align: left;">同上量级；TPU 侧无硬件披露</td>
+</tr>
+<tr>
+<td style="text-align: left;">Claude Opus 4.8 / Fable 5</td>
+<td style="text-align: left;">2026</td>
+<td style="text-align: right;">14~72</td>
+<td style="text-align: left;">同上；Anthropic 仅披露总额口径（Dario 访谈 $1B 级/模型，含口径 B）</td>
+</tr>
+</tbody>
+</table>
+<h4 id="35_cpt">3.5 中期训练：长上下文与退火（cPT，不是后训练）<a class="headerlink" href="#35_cpt" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">模型</th>
+<th style="text-align: left;">扩展路径</th>
+<th style="text-align: left;">算力</th>
+<th style="text-align: right;">占预训练</th>
+<th style="text-align: left;">来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">DeepSeek-V3</td>
+<td style="text-align: left;">4k→32k→128k 两轮</td>
+<td style="text-align: left;">0.119M (H800)</td>
+<td style="text-align: right;"><strong>4.3%</strong></td>
+<td style="text-align: left;">①技术报告</td>
+</tr>
+</tbody>
+</table>
+<p>V3 是唯一逐项披露的样本；4.3% 可作行业上界参考（两轮扩展含多阶段消融）。退火阶段（高质量数据 down-weight）计入预训练项，V3 未单列。</p>
+<h4 id="36">3.6 乘法示例：一个系列的总账<a class="headerlink" href="#36" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: right;">数值</th>
+<th style="text-align: right;">占基座</th>
+<th style="text-align: left;">口径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">基座（Llama 3.1 8B+70B+405B 合计）</td>
+<td style="text-align: right;">39.3M H100·h ≈ $79~118M</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: left;">②Meta 披露</td>
+</tr>
+<tr>
+<td style="text-align: left;">实验/消融（口径 A→B）</td>
+<td style="text-align: right;">1~3 倍基座</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: left;">④失败金字塔 ×2~10 偏保守端</td>
+</tr>
+<tr>
+<td style="text-align: left;">后训练变体（Instruct ×3 + 128k 中期）</td>
+<td style="text-align: right;">2~5% 基座</td>
+<td style="text-align: right;">2~5%</td>
+<td style="text-align: left;">④§4.4/§4.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">派生模型（RM 群 / 蒸馏 / embedding）</td>
+<td style="text-align: right;">0.5~3% 基座</td>
+<td style="text-align: right;">0.5~3%</td>
+<td style="text-align: left;">④§6.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">一次性（数据管线、评测）</td>
+<td style="text-align: right;">&lt;1% 基座</td>
+<td style="text-align: right;">&lt;1%</td>
+<td style="text-align: left;">③+④</td>
+</tr>
+</tbody>
+</table>
+<p>结论：<strong>口径 B 下，一个 2024 代系列的真实花费 = 基座 × (1~3) × (1.025~1.08)</strong>。实验系数是主项，派生只占尾数。到了 2026 代，右边要再乘 (1 + RL 增量) × (1 + 自举)，这是新增项。</p>
+<hr />
+<h3 id="4">4 分账三：后训练——今天的主战场<a class="headerlink" href="#4" title="Permanent link">#</a></h3>
+<h4 id="41_02">4.1 0.2% 的来历，以及它为什么不能再当结论<a class="headerlink" href="#41_02" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">样本</th>
+<th style="text-align: left;">时间</th>
+<th style="text-align: left;">RL 的形态</th>
+<th style="text-align: left;">口径</th>
+<th style="text-align: right;">占比</th>
+<th style="text-align: left;">来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">DeepSeek-V3</td>
+<td style="text-align: left;">2024-12</td>
+<td style="text-align: left;">短输出对齐（GRPO，输出 &lt;2k token）</td>
+<td style="text-align: left;">RL ÷ 单次全训练</td>
+<td style="text-align: right;">0.2%</td>
+<td style="text-align: left;">①V3 报告</td>
+</tr>
+<tr>
+<td style="text-align: left;">DeepSeek-R1</td>
+<td style="text-align: left;">2025-01</td>
+<td style="text-align: left;">长 CoT 推理 RL（数万 token 思维链）</td>
+<td style="text-align: left;">RL ÷ V3 基座</td>
+<td style="text-align: right;">2.9%</td>
+<td style="text-align: left;">①R1 报告（80k H800·h）</td>
+</tr>
+<tr>
+<td style="text-align: left;">小米 MiMo-V2.6</td>
+<td style="text-align: left;">2026-10</td>
+<td style="text-align: left;">规模化自我改进 RL</td>
+<td style="text-align: left;">单次 RL run 绝对额</td>
+<td style="text-align: right;"><strong>$2.6M / 次</strong>（≈ V3 全训练 47%）</td>
+<td style="text-align: left;">③InfoQ 标题口径，正文未核</td>
+</tr>
+<tr>
+<td style="text-align: left;">MiniMax M4</td>
+<td style="text-align: left;">2026-12</td>
+<td style="text-align: left;">agentic + 28 个领域专家分别 RL</td>
+<td style="text-align: left;">RL ÷ 单次预训练</td>
+<td style="text-align: right;"><strong>20%</strong></td>
+<td style="text-align: left;">②官方博客</td>
+</tr>
+<tr>
+<td style="text-align: left;">MiniMax M4</td>
+<td style="text-align: left;">2026-12</td>
+<td style="text-align: left;">同上</td>
+<td style="text-align: left;">（RL + 评测）÷ 全研发</td>
+<td style="text-align: right;"><strong>30~40%</strong></td>
+<td style="text-align: left;">②官方博客</td>
+</tr>
+<tr>
+<td style="text-align: left;">MiniMax 下一版</td>
+<td style="text-align: left;">2027（计划）</td>
+<td style="text-align: left;">同上，继续扩</td>
+<td style="text-align: left;">RL 占比目标</td>
+<td style="text-align: right;"><strong>50%</strong></td>
+<td style="text-align: left;">②官方博客</td>
+</tr>
+</tbody>
+</table>
+<p>三个数量级的变化不是统计口径变了，是<strong>RL 的形态变了</strong>：从「对齐」（让模型听话）变成「扩展能力」（让模型会做以前不会做的事）。V3 的 0.2% 只覆盖了前者；拿它当 RL 的固有成本，等于用「调格式」的工时估「重写系统」的工期。</p>
+<p>官方原文（②，可直接引用）：「推理效率和训练效率同等重要，因为强化学习和评测占到了整个研发过程中 30-40% 的算力」「在 M4 的强化学习上投入了相当于预训练 20% 的算力」「模型能力随着强化学习算力的增加仍在持续增长，在后续版本中计划将其算力占比进一步提升至 50%」。</p>
+<h4 id="42_rl">4.2 RL 成本的三个乘数<a class="headerlink" href="#42_rl" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">乘数</th>
+<th style="text-align: left;">2024（V3 短输出对齐）</th>
+<th style="text-align: left;">2026（agentic RL）</th>
+<th style="text-align: right;">倍数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">序列长度（含思维链/工具调用轨迹）</td>
+<td style="text-align: left;">&lt;2k token</td>
+<td style="text-align: left;">32k~1M token</td>
+<td style="text-align: right;">×16~500</td>
+</tr>
+<tr>
+<td style="text-align: left;">每 prompt 采样数 G</td>
+<td style="text-align: left;">8~16</td>
+<td style="text-align: left;">8~64（长程任务偏向少 G 多步）</td>
+<td style="text-align: right;">×1~4</td>
+</tr>
+<tr>
+<td style="text-align: left;">训练步数（含失败重跑）</td>
+<td style="text-align: left;">数百步</td>
+<td style="text-align: left;">数千~数万步</td>
+<td style="text-align: right;">×10~100</td>
+</tr>
+<tr>
+<td style="text-align: left;">环境/沙盒</td>
+<td style="text-align: left;">无（纯文本）</td>
+<td style="text-align: left;">百万级并发沙盒</td>
+<td style="text-align: right;">0→新增</td>
+</tr>
+<tr>
+<td style="text-align: left;">领域专家条数</td>
+<td style="text-align: left;">1（统一模型）</td>
+<td style="text-align: left;">28（分别 RL 后整合）</td>
+<td style="text-align: right;">×28</td>
+</tr>
+</tbody>
+</table>
+<p>前四项相乘就是 0.2% → 20% 的算术来源；第五项（M4 原文「针对 28 个不同领域与场景分别训练专家模型，并最终整合为统一的模型」）乘在总量上，不排在流程里。</p>
+<h4 id="43">4.3 子阶段全景：为什么后训练内部要来回换目标函数<a class="headerlink" href="#43" title="Permanent link">#</a></h4>
+<p>主流配方都是四步，且<strong>在「模仿」和「强化」之间来回切</strong>——RL 会把分布带偏，需要靠新一轮 SFT 把分布拉回来：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">步骤</th>
+<th style="text-align: left;">目标函数</th>
+<th style="text-align: left;">数据来源</th>
+<th style="text-align: left;">为什么需要它</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">① 冷启动 SFT</td>
+<td style="text-align: left;">模仿</td>
+<td style="text-align: left;">少量精标长 CoT</td>
+<td style="text-align: left;">没有初始能力，RL 采样全是废样本</td>
+</tr>
+<tr>
+<td style="text-align: left;">② 推理 RL</td>
+<td style="text-align: left;">奖励最大化</td>
+<td style="text-align: left;">可验证题目自动判分</td>
+<td style="text-align: left;">提升上限，但会把输出分布推向极端</td>
+</tr>
+<tr>
+<td style="text-align: left;">③ 拒绝采样 / 回灌 SFT</td>
+<td style="text-align: left;">模仿</td>
+<td style="text-align: left;">用②的模型自己生成 + 筛选</td>
+<td style="text-align: left;">把 RL 得到的分布写回监督形式，纠偏</td>
+</tr>
+<tr>
+<td style="text-align: left;">④ 通用对齐 RL</td>
+<td style="text-align: left;">奖励最大化（多目标）</td>
+<td style="text-align: left;">偏好数据 + 规则</td>
+<td style="text-align: left;">恢复有用性/安全性，避免只会做题</td>
+</tr>
+</tbody>
+</table>
+<p>两个可对照的实证配方：DeepSeek R1（冷启动 SFT → 推理 RL → 拒绝采样 SFT → 全场景 RL，①论文）；Qwen3（长 CoT 冷启动 SFT → 推理 RL → 思考/非思考模式融合 → 通用 RL，再做强到弱蒸馏，①报告）。两家都把后训练拆成四步，<strong>没有任何一家把「专家模型」列为一步</strong>——这是「专家不是阶段」的最硬反证。</p>
+<p>数据量锚（①Tülu 3 全开源配方）：SFT 939k 样本 / DPO 270k / RLVR 80k prompts。</p>
+<h4 id="44_sft">4.4 SFT<a class="headerlink" href="#44_sft" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">量级</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">SFT 数据</td>
+<td style="text-align: left;">0.5~10B tokens（数十万精标 + 数百万拒绝采样样本）</td>
+<td style="text-align: left;">②Llama 3.1 报告；①Tülu 3 全开源配方</td>
+</tr>
+<tr>
+<td style="text-align: left;">SFT 算力（单轮）</td>
+<td style="text-align: left;">≈ 6·N_active·D_sft（×2~3 epoch）→ <strong>基座的 0.01~0.2%</strong>（D_sft/D_pre = 0.5~10B/15T）</td>
+<td style="text-align: left;">④可复算</td>
+</tr>
+<tr>
+<td style="text-align: left;">后训练合计（多轮）</td>
+<td style="text-align: left;">拒绝采样循环 + RM 重训 + RL → 2024 年 <strong>0.2~5% 基座</strong>；2026 年 <strong>20~35%</strong></td>
+<td style="text-align: left;">①V3 下界 0.2% + ②M4 上界</td>
+</tr>
+</tbody>
+</table>
+<h4 id="45_rlrollout_vs">4.5 RL：rollout 生成 vs 训练更新<a class="headerlink" href="#45_rlrollout_vs" title="Permanent link">#</a></h4>
+<p>RL 的算力结构与 SFT 完全不同：<strong>每步先生成（推理，decode 瓶颈）再更新（训练，compute 瓶颈）</strong>。</p>
+<p><strong>可复算算例</strong>（④，假设全部显式）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">参数</th>
+<th style="text-align: left;">取值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">policy</td>
+<td style="text-align: left;">32B dense，8×H200</td>
+</tr>
+<tr>
+<td style="text-align: left;">每 step</td>
+<td style="text-align: left;">512 prompts × G=8 rollouts × 平均 16k tokens = <strong>65.5M 生成 tokens</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">生成</td>
+<td style="text-align: left;">聚合 decode 吞吐 3k~8k tps（KV 随生成从 2k 涨到 18k，吞吐衰减）→ <strong>2.3~6.1 h/step</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">更新</td>
+<td style="text-align: left;">policy fwd+bwd 6N×65.5M = 1.26e19 FLOPs + ref model fwd 4.2e18，RL 框架训练 MFU 12~25% → <strong>1.8~3.8 h/step</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>生成 : 更新</strong></td>
+<td style="text-align: left;">2.3~6.1 vs 1.8~3.8 h → 生成占 <strong>38~77%，典型 55~70%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>规律与锚点：</p>
+<ul>
+<li><strong>长 CoT RL：生成占 50~70%</strong>——KV 累积压垮 decode 吞吐是主因；生成长度越长占比越高</li>
+<li><strong>短输出对齐 RL：生成 &lt;30%</strong>，且 RL 总量仅 0.2% 基座（§3.1 实证）</li>
+<li>R1 全流程（四步，§4.3）80k H800·h = V3 基座的 <strong>2.9%</strong>①（$294K；隐含单价 ~$3.7/h 与 V3 报告 $2/h 不一致，口径待核）</li>
+<li>RL 数据规模：prompts 10万~50万（可验证域为主）× G×L → <strong>总生成 10~100B tokens，可超 SFT 数据量一个量级</strong>（④：50万×8×8k = 32B）</li>
+<li>MiMo-V2.6 实测口径（③）：单次 RL <strong>$2.6M</strong>，每步 <strong>37 亿 token</strong>——比上面的算例重 ~50 倍，这就是 agentic/长程 RL 的量级</li>
+</ul>
+<h4 id="46_flops_20_3040">4.6 FLOPs 占比 ≠ 钱占比（把 20% 和 30~40% 对上）<a class="headerlink" href="#46_flops_20_3040" title="Permanent link">#</a></h4>
+<p>官方同时说「RL 用掉相当于预训练 20% 的算力」和「RL+评测占研发 30~40%」。两个数字不矛盾：</p>
+<pre><code>卡时占比 = FLOPs占比 × (MFU_预训练 ÷ MFU_RL)
+20% × (35% ÷ 12%) ≈ 58%        → RL 卡时 ≈ 预训练 run 的 58%
+若预训练 run 占研发 55~60%，则 RL 占研发 32~35%   ✓ 与官方 30~40% 吻合
+</code></pre>
+<p><strong>这是全篇最实用的一条</strong>：做预算看卡时，不看 FLOPs。拿 FLOPs 比去分钱，会系统性低估 RL 一倍以上。</p>
+<p><strong>口径歧义（进附录 A）</strong>：官方「相当于预训练 20% 的算力」未说明是 FLOPs 还是卡时，两种读法差 3 倍。上式的 30~40% 校验支持 FLOPs 读法，但这是本文反推，不是官方定义。</p>
+<h4 id="47_rl_policy_reward">4.7 RL 三件套：policy / reward / 引擎<a class="headerlink" href="#47_rl_policy_reward" title="Permanent link">#</a></h4>
+<p>奖励模型不是「训完之后再做的一圈模型」，它是 RL 的组件，且在迭代中重训（iterative RLHF）。所以它挂在这一节讲角色，<strong>成本统一计入 §6.1，避免重复计账</strong>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">组件</th>
+<th style="text-align: left;">典型规模</th>
+<th style="text-align: left;">数据量</th>
+<th style="text-align: left;">算力</th>
+<th style="text-align: right;">占基座</th>
+<th style="text-align: left;">来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Reward Model（BT 偏好）</td>
+<td style="text-align: left;">基座同源 7~70B</td>
+<td style="text-align: left;">10万~1M 偏好对</td>
+<td style="text-align: left;">≈ SFT 当量（6N×~6B tokens）</td>
+<td style="text-align: right;">0.01~0.1%</td>
+<td style="text-align: left;">④结构推导（各家均未披露）</td>
+</tr>
+<tr>
+<td style="text-align: left;">PRM / 生成式 RM（GRM）</td>
+<td style="text-align: left;">7~32B</td>
+<td style="text-align: left;">10万级步骤标注</td>
+<td style="text-align: left;">SFT 的 1~3 倍（轨迹更长）</td>
+<td style="text-align: right;">~0.1%</td>
+<td style="text-align: left;">④（PRM800K 级标注①）</td>
+</tr>
+<tr>
+<td style="text-align: left;">Verifier（RLVR 规则）</td>
+<td style="text-align: left;">无模型（沙箱执行）</td>
+<td style="text-align: left;">–</td>
+<td style="text-align: left;">CPU 为主</td>
+<td style="text-align: right;">~0</td>
+<td style="text-align: left;">④</td>
+</tr>
+<tr>
+<td style="text-align: left;">rollout 引擎（vLLM/SGLang 类）</td>
+<td style="text-align: left;">无模型</td>
+<td style="text-align: left;">–</td>
+<td style="text-align: left;">不进 FLOPs，决定生成吞吐</td>
+<td style="text-align: right;">影响 38~77% 的生成占比</td>
+<td style="text-align: left;">④§4.5</td>
+</tr>
+<tr>
+<td style="text-align: left;">环境/沙盒（agentic）</td>
+<td style="text-align: left;">容器 + 工具链</td>
+<td style="text-align: left;">–</td>
+<td style="text-align: left;">CPU/网络为主，百万级并发</td>
+<td style="text-align: right;">未量化，M4 称「百万沙盒」</td>
+<td style="text-align: left;">②</td>
+</tr>
+</tbody>
+</table>
+<h4 id="48">4.8 评测：不产生模型，但有否决权<a class="headerlink" href="#48" title="Permanent link">#</a></h4>
+<p>2024 年评测成本 &lt;0.5% 基座；2026 年 M4 把它与 RL 并列计入 30~40%，说明它已升格为研发级开销。三块成本：①回归评测（每版全量跑）②能力评测（长程、agentic，单次成本高）③安全/红队（M4 原文：在基准与 RL 过程中发现模型能破解密码方案、发现未知漏洞、逃逸沙箱——这类测试必须真跑）。</p>
+<p>判据：一个模型 release 前跑 5~10 轮全量评测是常态，每轮成本约等于一次小规模 RL run。<strong>评测应单列，不要塞进 RL。</strong></p>
+<hr />
+<h3 id="5_rsi">5 分账四：自举（RSI）——账本里新增的一行<a class="headerlink" href="#5_rsi" title="Permanent link">#</a></h3>
+<h4 id="51">5.1 定义<a class="headerlink" href="#51" title="Permanent link">#</a></h4>
+<p>用上一代模型参与下一代研发所产生的算力开销：造 RL 数据、RFT、infra 调优、训练监控与分析、实验筛选。它不是推理服务（那是 LLM-Pricing 的账），也不是训练（它产出的是研发效率）。</p>
+<p>按 §1.1 三判据：无独立数据分布、无独立目标函数、无独立失败模式——所以它是<strong>正交轴</strong>，不是阶段。</p>
+<h4 id="52_m4_15">5.2 M4 的 15%<a class="headerlink" href="#52_m4_15" title="Permanent link">#</a></h4>
+<p>②官方原文：「在整个 M4 后训练研发周期中，用于借助 M4 早期版本推动自身及后续模型迭代的算力，已占研发总算力的约 15%，且这一比例仍在持续提升。」配套事实：M4 的预训练与中训在 50 天前就完成了，之后全部研发工作由早期版本 M4 参与推动（RL 数据构造、RFT、infra 优化、训练监控、后续版本的预训练与中训）。</p>
+<h4 id="53">5.3 为什么它既是成本也是投资<a class="headerlink" href="#53" title="Permanent link">#</a></h4>
+<ul>
+<li><strong>作为成本</strong>：吃掉 12~15% 的研发算力，且优先级高于普通实验</li>
+<li><strong>作为投资</strong>：缩短下一代的数据构造与调优周期，等效于压低「研发倍数」</li>
+<li><strong>账本含义</strong>：这一行随代际上升。按 M4 口径外推，下一代可能是 20~30%。三年预算里它应单列一条增长线，而不是埋在「实验」里</li>
+<li><strong>对国内实验室的特殊意义</strong>：HBM 与卡受限时，「用模型换算力」的动机更强（同等算力下靠算法效率挤出产能），所以 15% 可能是受限条件下的高值，海外未必更高</li>
+</ul>
+<hr />
+<h3 id="6">6 分账五：派生与摊销<a class="headerlink" href="#6" title="Permanent link">#</a></h3>
+<h4 id="61">6.1 派生类型与增量<a class="headerlink" href="#61" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">派生类型</th>
+<th style="text-align: left;">典型规模</th>
+<th style="text-align: left;">数据量</th>
+<th style="text-align: left;">算力</th>
+<th style="text-align: right;">占基座</th>
+<th style="text-align: left;">来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>领域专家（续训 + 专用 RL）</strong></td>
+<td style="text-align: left;">7~70B 或基座本身</td>
+<td style="text-align: left;"><strong>100B~1T 领域 tokens</strong></td>
+<td style="text-align: left;">DeepSeekMath：7B/500B ≈ 0.042M H800·h</td>
+<td style="text-align: right;"><strong>0.1~2% 单条</strong></td>
+<td style="text-align: left;">①DeepSeekMath（唯一硬披露）+ ②M4（28 条）</td>
+</tr>
+<tr>
+<td style="text-align: left;">蒸馏变体</td>
+<td style="text-align: left;">1.5~70B</td>
+<td style="text-align: left;">0.1~1M 样本 SFT</td>
+<td style="text-align: left;">≤0.002M/个</td>
+<td style="text-align: right;">~1‰</td>
+<td style="text-align: left;">④（R1-Distill ×6）</td>
+</tr>
+<tr>
+<td style="text-align: left;">Embedding / Reranker</td>
+<td style="text-align: left;">0.5~7B</td>
+<td style="text-align: left;">1亿~10亿对比对</td>
+<td style="text-align: left;">万卡时级</td>
+<td style="text-align: right;">&lt;0.1%</td>
+<td style="text-align: left;">④</td>
+</tr>
+<tr>
+<td style="text-align: left;">安全/guard 模型</td>
+<td style="text-align: left;">1~8B</td>
+<td style="text-align: left;">百万级标注</td>
+<td style="text-align: left;">万卡时级</td>
+<td style="text-align: right;">&lt;0.1%</td>
+<td style="text-align: left;">④</td>
+</tr>
+</tbody>
+</table>
+<p>合计 <strong>0.5~3% 基座算力</strong>（含 §4.7 的 RM/PRM，成本只在派生轴计一次），换来的却是系列里最可摊销的资产（见 §6.4）。</p>
+<p><strong>2026 变化</strong>：M4 的 28 个领域专家让这一项从「尾数」变成「可观项」——单条仍只占基座 0.1~2%，但 28 条相乘 + 一次整合训练，合计可达 15~20%（④）。这是 RL 占比上升的一个独立来源，且随领域数线性增长。</p>
+<p>顺带解释一个现象：LLM-Pricing 表 2 里能列出 71 个开源权重模型，正是因为派生边际成本低——基座训一次，后面每个变体只花基座的 1~5%。</p>
+<h4 id="62_cpt">6.2 领域专家是 cPT 分支，不是「后训练的一部分」<a class="headerlink" href="#62_cpt" title="Permanent link">#</a></h4>
+<p><strong>领域专家的算力主体是继续预训练（cPT），按 FLOPs 归预训练族；只有它最后的专业化对齐属后训练</strong>。典型配比是「500B~1T 领域 tokens 的 cPT + 少量 SFT/RL」。正确归类是「派生分支，横跨预训练与后训练两段」。</p>
+<p>判断属于哪条轴，只看一句：<strong>它改变的是「流程走到哪一步」（主轴），还是「同一批权重再派生几个」（派生轴）</strong>。</p>
+<h4 id="63">6.3 系列成本树（只记增量）<a class="headerlink" href="#63" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">系列</th>
+<th style="text-align: left;">层级</th>
+<th style="text-align: left;">节点</th>
+<th style="text-align: right;">GPU·h</th>
+<th style="text-align: right;">占基座%</th>
+<th style="text-align: left;">口径/来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Llama 3.1</td>
+<td style="text-align: left;">一次性</td>
+<td style="text-align: left;">15.6T 数据管线</td>
+<td style="text-align: right;">[估] &lt;1% 预训练</td>
+<td style="text-align: right;">~1%</td>
+<td style="text-align: left;">③+④</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">基座</td>
+<td style="text-align: left;">8B / 70B / 405B</td>
+<td style="text-align: right;">1.46M / 7.0M / 30.84M</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: left;">②合计 39.3M ≈ $79~118M</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">变体</td>
+<td style="text-align: left;">Instruct ×3 + 128k 中期</td>
+<td style="text-align: right;">[估] 2~5% 基座</td>
+<td style="text-align: right;">~3%</td>
+<td style="text-align: left;">④（§3.5/§4.4/§4.5）</td>
+</tr>
+<tr>
+<td style="text-align: left;">DeepSeek</td>
+<td style="text-align: left;">基座</td>
+<td style="text-align: left;">V3（含中期 4.3%）</td>
+<td style="text-align: right;">2.788M</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: left;">①$5.576M，口径 A</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">变体</td>
+<td style="text-align: left;">R1（四步，§4.3）</td>
+<td style="text-align: right;">+80k</td>
+<td style="text-align: right;"><strong>2.9%</strong></td>
+<td style="text-align: left;">①$294K（单价矛盾待核）</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">蒸馏</td>
+<td style="text-align: left;">R1-Distill ×6</td>
+<td style="text-align: right;">[估] ≤0.002M/个</td>
+<td style="text-align: right;">~1‰</td>
+<td style="text-align: left;">④</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">派生</td>
+<td style="text-align: left;">DeepSeekMath/Coder 系续训</td>
+<td style="text-align: right;">0.04M 级/个</td>
+<td style="text-align: right;">0.1~2%</td>
+<td style="text-align: left;">①DeepSeekMath 0.042M</td>
+</tr>
+<tr>
+<td style="text-align: left;">MiniMax</td>
+<td style="text-align: left;">基座</td>
+<td style="text-align: left;">M4（2740B/66B）</td>
+<td style="text-align: right;">[估] 9.5~15.9M</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: left;">④§3.4</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">RL</td>
+<td style="text-align: left;">agentic + 28 专家</td>
+<td style="text-align: right;">[估] 预训练的 20%</td>
+<td style="text-align: right;"><strong>20%</strong></td>
+<td style="text-align: left;">②官方</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">自举</td>
+<td style="text-align: left;">早期版本参与研发</td>
+<td style="text-align: right;">[估] 研发的 15%</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: left;">②官方</td>
+</tr>
+<tr>
+<td style="text-align: left;">Kimi K 系</td>
+<td style="text-align: left;">基座</td>
+<td style="text-align: left;">K2（1T/32B）</td>
+<td style="text-align: right;">[估] 2.5M</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: left;">④§3.4</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">基座</td>
+<td style="text-align: left;">K3（2.8T/104B）</td>
+<td style="text-align: right;">[估] 12.5~20M</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: left;">④§3.4</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">变体</td>
+<td style="text-align: left;">K2.5 / K2.6 / K2.7-code</td>
+<td style="text-align: right;">未披露</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: left;">待补（推理侧见 LLM-Pricing 表 2）</td>
+</tr>
+</tbody>
+</table>
+<h4 id="64">6.4 复用矩阵（成本项 × 复用范围）<a class="headerlink" href="#64" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">成本项</th>
+<th style="text-align: left;">同 size 变体间</th>
+<th style="text-align: left;">同系列跨 size</th>
+<th style="text-align: left;">跨系列</th>
+<th style="text-align: left;">摊销方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">数据获取与清洗</td>
+<td style="text-align: left;">✓</td>
+<td style="text-align: left;">✓（可增量扩）</td>
+<td style="text-align: left;">部分（通用语料）</td>
+<td style="text-align: left;">一次性，系列总账摊</td>
+</tr>
+<tr>
+<td style="text-align: left;">合成数据管线（教师+配方）</td>
+<td style="text-align: left;">✓</td>
+<td style="text-align: left;">✓</td>
+<td style="text-align: left;">部分</td>
+<td style="text-align: left;">一次性，token 生成费另计</td>
+</tr>
+<tr>
+<td style="text-align: left;">分词器</td>
+<td style="text-align: left;">✓</td>
+<td style="text-align: left;">✓</td>
+<td style="text-align: left;">部分（生态兼容）</td>
+<td style="text-align: left;">一次性</td>
+</tr>
+<tr>
+<td style="text-align: left;">架构 R&amp;D + 消融</td>
+<td style="text-align: left;">✓</td>
+<td style="text-align: left;">部分（超参迁移）</td>
+<td style="text-align: left;">✗</td>
+<td style="text-align: left;">失败金字塔 ×2~10（口径 A→B 主体）</td>
+</tr>
+<tr>
+<td style="text-align: left;">基座预训练</td>
+<td style="text-align: left;">✓（同一份权重）</td>
+<td style="text-align: left;">✗（每 size 重跑）</td>
+<td style="text-align: left;">✗</td>
+<td style="text-align: left;">基座是变体的固定资产</td>
+</tr>
+<tr>
+<td style="text-align: left;">后训练（SFT/RL）</td>
+<td style="text-align: left;">✗（每变体重跑）</td>
+<td style="text-align: left;">部分（数据复用）</td>
+<td style="text-align: left;">✗</td>
+<td style="text-align: left;">2024 年 &lt;5%；2026 年 20~35%（含 RL）</td>
+</tr>
+<tr>
+<td style="text-align: left;">派生模型（专家/蒸馏/embedding）</td>
+<td style="text-align: left;">部分（RM 常共用）</td>
+<td style="text-align: left;">✓（跨 size 蒸馏）</td>
+<td style="text-align: left;">部分</td>
+<td style="text-align: left;">0.5~3%，最可摊销</td>
+</tr>
+<tr>
+<td style="text-align: left;">评测体系</td>
+<td style="text-align: left;">✓</td>
+<td style="text-align: left;">✓</td>
+<td style="text-align: left;">部分（公共 benchmark）</td>
+<td style="text-align: left;">一次性 + 维护，边际成本趋零</td>
+</tr>
+<tr>
+<td style="text-align: left;">自举 infra（工具链、数据飞轮）</td>
+<td style="text-align: left;">✓</td>
+<td style="text-align: left;">✓</td>
+<td style="text-align: left;">✓</td>
+<td style="text-align: left;">一次性投入，长期摊</td>
+</tr>
+</tbody>
+</table>
+<h4 id="65">6.5 三种典型派生形态<a class="headerlink" href="#65" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">形态</th>
+<th style="text-align: left;">组合方式</th>
+<th style="text-align: left;">成本结构</th>
+<th style="text-align: left;">典型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">旗舰全家桶</td>
+<td style="text-align: left;">3 个 size × 3~5 个变体 + 蒸馏矩阵</td>
+<td style="text-align: left;">基座占 90%+，派生 3~8%</td>
+<td style="text-align: left;">Llama 3.1、Qwen 系列</td>
+</tr>
+<tr>
+<td style="text-align: left;">单点专用</td>
+<td style="text-align: left;">1 个基座 + 1~2 个变体</td>
+<td style="text-align: left;">实验成本占比最高</td>
+<td style="text-align: left;">多数实验室自研模型</td>
+</tr>
+<tr>
+<td style="text-align: left;">蒸馏矩阵</td>
+<td style="text-align: left;">1 个强基座 + 6~10 个小模型</td>
+<td style="text-align: left;">基座占 97%+</td>
+<td style="text-align: left;">R1-Distill ×6、Qwen 小模型族</td>
+</tr>
+<tr>
+<td style="text-align: left;">专家矩阵（2026 新增）</td>
+<td style="text-align: left;">1 个基座 + 20~30 个领域专家 + 整合</td>
+<td style="text-align: left;">RL 与派生合计 30~40%</td>
+<td style="text-align: left;">MiniMax M4（28 个）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="7_2">7 总②：下一代的钱往哪加<a class="headerlink" href="#7_2" title="Permanent link">#</a></h3>
+<h4 id="71">7.1 头部实验室年度投入横评：用一手财报标定总账<a class="headerlink" href="#71" title="Permanent link">#</a></h4>
+<p>前面的比例都要落到绝对金额才有预算意义。这里只把<strong>同一口径</strong>的数字放进主表：研发开支≈口径 B/C 的研发侧总账，收入为同期总收入；汇率为工作假设 1 美元=7.2 人民币，仅用于量级比较。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">实验室</th>
+<th style="text-align: left;">期间</th>
+<th style="text-align: right;">研发开支</th>
+<th style="text-align: right;">收入</th>
+<th style="text-align: right;">研发/收入</th>
+<th style="text-align: right;">训练:推理（近似）</th>
+<th style="text-align: left;">来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Anthropic</td>
+<td style="text-align: left;">2024 全年</td>
+<td style="text-align: right;">$2,275M</td>
+<td style="text-align: right;">约 $386M</td>
+<td style="text-align: right;">590%</td>
+<td style="text-align: right;">3.0:1</td>
+<td style="text-align: left;">①S-1/A；收入由人力费 $454M=收入 118% 回算</td>
+</tr>
+<tr>
+<td style="text-align: left;">Anthropic</td>
+<td style="text-align: left;">2025 全年</td>
+<td style="text-align: right;">$6,338M</td>
+<td style="text-align: right;">约 $4.6B</td>
+<td style="text-align: right;">138%</td>
+<td style="text-align: right;">2.3:1</td>
+<td style="text-align: left;">①；收入由算力费 $7,326M=收入 160% 回算</td>
+</tr>
+<tr>
+<td style="text-align: left;">Anthropic</td>
+<td style="text-align: left;">2026 前9月</td>
+<td style="text-align: right;">$19,240M</td>
+<td style="text-align: right;">约 $33B</td>
+<td style="text-align: right;">约 58%</td>
+<td style="text-align: right;">4.0:1</td>
+<td style="text-align: left;">①+③：H1 媒体披露 $16.286B + Q3 按算力占比回算约 $17B</td>
+</tr>
+<tr>
+<td style="text-align: left;">MiniMax-W</td>
+<td style="text-align: left;">2024 全年</td>
+<td style="text-align: right;">$189.0M</td>
+<td style="text-align: right;">$30.5M</td>
+<td style="text-align: right;">620%</td>
+<td style="text-align: right;">7.1:1</td>
+<td style="text-align: left;">①港股 2025 年报</td>
+</tr>
+<tr>
+<td style="text-align: left;">MiniMax-W</td>
+<td style="text-align: left;">2025 全年</td>
+<td style="text-align: right;">$252.8M</td>
+<td style="text-align: right;">$79.0M</td>
+<td style="text-align: right;">320%</td>
+<td style="text-align: right;">4.3:1</td>
+<td style="text-align: left;">①同上；销售成本 $59.0M</td>
+</tr>
+<tr>
+<td style="text-align: left;">MiniMax-W</td>
+<td style="text-align: left;">2026 上半年</td>
+<td style="text-align: right;">$296.9M</td>
+<td style="text-align: right;">$116.5M</td>
+<td style="text-align: right;">255%</td>
+<td style="text-align: right;">3.1:1</td>
+<td style="text-align: left;">①港股 2026 中报；销售成本 $95.7M</td>
+</tr>
+<tr>
+<td style="text-align: left;">智谱</td>
+<td style="text-align: left;">2024 全年</td>
+<td style="text-align: right;">¥21.95 亿</td>
+<td style="text-align: right;">¥3.12 亿</td>
+<td style="text-align: right;">703%</td>
+<td style="text-align: right;">不给</td>
+<td style="text-align: left;">①港股 2025 年报</td>
+</tr>
+<tr>
+<td style="text-align: left;">智谱</td>
+<td style="text-align: left;">2025 全年</td>
+<td style="text-align: right;">¥31.80 亿</td>
+<td style="text-align: right;">¥7.24 亿</td>
+<td style="text-align: right;">439%</td>
+<td style="text-align: right;">不给</td>
+<td style="text-align: left;">①同上</td>
+</tr>
+<tr>
+<td style="text-align: left;">智谱</td>
+<td style="text-align: left;">2026 上半年</td>
+<td style="text-align: right;">¥21.31 亿</td>
+<td style="text-align: right;">¥9.54 亿</td>
+<td style="text-align: right;">223%</td>
+<td style="text-align: right;">3.0:1</td>
+<td style="text-align: left;">①港股 2026 中报</td>
+</tr>
+</tbody>
+</table>
+<p>口径注：训练:推理用「研发开支 ÷ 销售成本」近似，智谱 2024–2025 销售成本含本地化部署实施费用，不强行给比值。MiniMax 研发增长的管理层归因是「与训练活动相关的云服务开支增加」；智谱为「支付予第三方算力供应商的计算服务费用增加」。两家均未单列训练算力绝对值，这是财报相对模型技术报告多出的覆盖、但少掉的颗粒度。</p>
+<p>三个直接结论：</p>
+<ol>
+<li><strong>量级差约 40 倍，差的是可签约算力，不是已证明的算法差距</strong>。2026 年化研发：Anthropic 约 $25–30B（前 9 月 $19.24B，Q4 通常更高）；MiniMax 约 $0.6–0.7B；智谱约 ¥42–46 亿≈$0.6B。它们对应 §0.2「一个实验室一年」的财报实证，而不是单次 run。</li>
+<li><strong>增速显著分化</strong>：Anthropic 2026 前9月研发同比 +435%，MiniMax 2026H1 +138.8%，智谱 +33.6%。国内两家都在财报中主动强调研发增速低于收入增速，即在「控亏换增长」；海外头部仍在加速锁算力。</li>
+<li><strong>研发相对收入的顶点正在过去，但时间不同步</strong>：Anthropic 算力费占收入比由 2025Q1 的 251% 降至 2026Q3 的 58%，MiniMax 研发/收入由 620% 降至 255%，智谱由 703% 降至 223%。边际上都在走向「收入摊薄算力」，但起点与斜率不同。</li>
+</ol>
+<p>未上市实验室与平台大厂只作口径参照，<strong>不并入上表排名</strong>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">主体</th>
+<th style="text-align: left;">2026 可见口径</th>
+<th style="text-align: right;">数值</th>
+<th style="text-align: left;">为什么不可与研发开支直接比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">OpenAI</td>
+<td style="text-align: left;">媒体：年算力烧钱</td>
+<td style="text-align: right;">约 $45B/年</td>
+<td style="text-align: left;">未审计，且含推理，接近 B+线上推理</td>
+</tr>
+<tr>
+<td style="text-align: left;">OpenAI</td>
+<td style="text-align: left;">媒体：2026–2030 算力支出</td>
+<td style="text-align: right;">约 $856B</td>
+<td style="text-align: left;">多年承诺，不是当期费用</td>
+</tr>
+<tr>
+<td style="text-align: left;">Anthropic</td>
+<td style="text-align: left;">已签约采购与租赁承诺（截至 2026-09-30 后）</td>
+<td style="text-align: right;"><strong>$895.4B</strong></td>
+<td style="text-align: left;">①一手；2030 年前 $447.5B，其余到 2045；未来12个月到期 $69.8B</td>
+</tr>
+<tr>
+<td style="text-align: left;">字节跳动</td>
+<td style="text-align: left;">媒体：AI 总投入</td>
+<td style="text-align: right;">约 ¥2,800 亿</td>
+<td style="text-align: left;">含基建/硬件/应用，是全公司 capex</td>
+</tr>
+<tr>
+<td style="text-align: left;">阿里巴巴</td>
+<td style="text-align: left;">电话会：资本支出将超过</td>
+<td style="text-align: right;">¥3,800 亿</td>
+<td style="text-align: left;">全云资本开支，非训练专项</td>
+</tr>
+<tr>
+<td style="text-align: left;">Google / Meta / Microsoft</td>
+<td style="text-align: left;">全公司 AI 基建资本开支</td>
+<td style="text-align: right;">各家 $100B/年级</td>
+<td style="text-align: left;">含云与折旧，属 §0.1 的 A 账母公司口径</td>
+</tr>
+<tr>
+<td style="text-align: left;">月之暗面 / DeepSeek</td>
+<td style="text-align: left;">融资或自筹口径</td>
+<td style="text-align: right;">训练投入未披露</td>
+<td style="text-align: left;">无审计数，不能给点估计</td>
+</tr>
+</tbody>
+</table>
+<p>这里刻意避免三种最常见的混比：<strong>capex 比 opex、承诺比当期、全公司比研发</strong>。字节与阿里的数字说明国内真正锁算力的是平台型大厂；模型公司再通过云租赁把大厂 capex 转成自己的 opex——智谱 2025 年报明示「由设备采购转向以服务采购为主、辅以设备租赁，资本支出相应减少」，正是这条链路的财报证据。</p>
+<p>结构上的第四条结论：<strong>训练:推理比正在分岔</strong>。Anthropic 研发/销售成本由 2025 的 2.3:1 升至 2026 前9月的 4.0:1，资金明显偏向 RL、搜索与自举；MiniMax 约 3.1:1，推理侧占比相对更高。读财报时先比同一口径，再比总规模，最后才比单次 run。</p>
+<h4 id="72">7.2 换算：三把尺子对一次账<a class="headerlink" href="#72" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: right;">2024（V3）</th>
+<th style="text-align: right;">2026（开源前沿）</th>
+<th style="text-align: right;">2026（闭源旗舰，④）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">单次预训练 run</td>
+<td style="text-align: right;">$5.6M</td>
+<td style="text-align: right;">$16~60M</td>
+<td style="text-align: right;">$0.6~3B（Grok 4.5 级集群堆料）</td>
+</tr>
+<tr>
+<td style="text-align: left;">RL</td>
+<td style="text-align: right;">$11K（0.2%）</td>
+<td style="text-align: right;">$5~23M（20%）</td>
+<td style="text-align: right;">未披露，按 30~50% 估</td>
+</tr>
+<tr>
+<td style="text-align: left;">评测</td>
+<td style="text-align: right;">未计</td>
+<td style="text-align: right;">研发 8~10%</td>
+<td style="text-align: right;">同上</td>
+</tr>
+<tr>
+<td style="text-align: left;">自举</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">研发 12~15%</td>
+<td style="text-align: right;">同上</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>一代前沿合计</strong></td>
+<td style="text-align: right;">~$20~50M</td>
+<td style="text-align: right;"><strong>$0.1~0.6B</strong></td>
+<td style="text-align: right;"><strong>$1~5B</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">实验室一年</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">50 万卡 = $7.1B；100 万卡 = $14.2B</td>
+</tr>
+</tbody>
+</table>
+<h4 id="73">7.3 饱和判据：哪一段还值得加钱<a class="headerlink" href="#73" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">段</th>
+<th style="text-align: left;">饱和状态</th>
+<th style="text-align: left;">证据</th>
+<th style="text-align: left;">预算建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">预训练规模</td>
+<td style="text-align: left;"><strong>接近饱和</strong></td>
+<td style="text-align: left;">tokens 两年 3 倍但激活反降；单位算力成本趋平；数据墙</td>
+<td style="text-align: left;">只给「必须的规模跳变」，不给线性增量</td>
+</tr>
+<tr>
+<td style="text-align: left;">中期训练</td>
+<td style="text-align: left;">未饱和</td>
+<td style="text-align: left;">长上下文与退火是性价比最高的一段</td>
+<td style="text-align: left;">稳定给 1~3%</td>
+</tr>
+<tr>
+<td style="text-align: left;">RL</td>
+<td style="text-align: left;"><strong>远未饱和</strong></td>
+<td style="text-align: left;">M4「能力随 RL 算力增加仍在持续增长」；20%→50% 是官方计划</td>
+<td style="text-align: left;">增量优先给这里</td>
+</tr>
+<tr>
+<td style="text-align: left;">评测</td>
+<td style="text-align: left;">刚性增长</td>
+<td style="text-align: left;">从附属品变成准入成本</td>
+<td style="text-align: left;">单列，按 release 数线性配</td>
+</tr>
+<tr>
+<td style="text-align: left;">自举</td>
+<td style="text-align: left;"><strong>早期陡段</strong></td>
+<td style="text-align: left;">15% 且仍在升，ROI 表现为研发周期缩短</td>
+<td style="text-align: left;">单列一条增长线</td>
+</tr>
+<tr>
+<td style="text-align: left;">派生/蒸馏</td>
+<td style="text-align: left;">稳定</td>
+<td style="text-align: left;">摊薄推理成本的主要手段</td>
+<td style="text-align: left;">按产品线配</td>
+</tr>
+</tbody>
+</table>
+<h4 id="74_4">7.4 三条预算建议（④）<a class="headerlink" href="#74_4" title="Permanent link">#</a></h4>
+<ol>
+<li><strong>按卡时分配，不按 FLOPs 分配</strong>：预训练 40% / RL 28% / 评测 9% / 自举 13% / 实验与内部服务 10%（对应官方 30~40% 后训练口径，并给自举留上升空间）。</li>
+<li><strong>给 RL 设「无上限但看曲线」的规则</strong>：RL 边际收益仍在陡段，但失败模式是「训崩 + 环境成本失控」，所以按周看 rollout 成功率与卡时效率，而不是按季度看总额。</li>
+<li><strong>自举单独立项</strong>：把「用上一代模型改进下一代研发」当产品线管（有目标、有指标、有预算），否则它会在「实验」科目里被挤掉。</li>
+</ol>
+<h4 id="75_token">7.5 与 token 成本的闭环<a class="headerlink" href="#75_token" title="Permanent link">#</a></h4>
+<p>训练账的最后一公里是推理账：<strong>回本请求数 = 一代前沿总成本 ÷ 每千请求毛利</strong>。分子分母在 <a href="../LLM-Pricing/">LLM-Pricing.md</a> 表 2 已有，本文不重复；但要注意口径——用 A 口径的 $16~60M 去除，会得出乐观一个数量级的结论，正确做法是用一代前沿的 $0.1~0.6B。</p>
+<p>另一条转移：R1 类 RL 把算力从训练端（一次性卡时）转成每请求的思考 tokens（推理端持续）。所以 2026 年「训练成本占比下降、推理成本占比上升」的行业叙事（③36Kr 报道推理算力占比破七成），与本文不矛盾——<strong>RL 吃的正是两者之间的那块算力</strong>。</p>
+<hr />
+<h3 id="8">8 局限与待核<a class="headerlink" href="#8" title="Permanent link">#</a></h3>
+<ul>
+<li>逐子阶段披露仍只有 DeepSeek 一家（§3.1）；2026 年多了 MiniMax 的四个数字（RL 20% / RL+评测 30~40% / 自举 15% / 目标 50%），但仍无卡时明细</li>
+<li><strong>M4 的「20% 算力」口径未定义</strong>（FLOPs vs 卡时，差 3 倍）——本文最需要向官方求证的一点，已列附录 A</li>
+<li><strong>自举 15% 只有一家披露</strong>，无法判断是行业常态还是算力受限下的特例</li>
+<li><strong>RL 的 MFU 12% 是算例取值</strong>（32B dense / 8×H200），MoE policy 与 B300 上会更高，直接影响 §4.6 的换算系数</li>
+<li>MiMo-V2.6 的 $2.6M 只有标题口径，正文（rollout 规模、卡数、步数）未核，暂按 ③ 用</li>
+<li>后训练四步配方的<strong>算力分配</strong>没有任何一家披露（只披露总量），§4.3 只能给顺序不给比例——本表最大的缺口</li>
+<li>RL 算例基于 dense 32B；MoE policy（K2.5 类 32B 激活 1T 总参）的 rollout 吞吐与显存行为不同，待补</li>
+<li>硬件代际折算仅按峰值 FLOPS，未计互联/内存差异；V100 与 H100 不可直接比 GPU·h</li>
+<li>闭源旗舰激活参数假设带宽 4 倍，是全表最弱环节；Epoch AI 估算库接入后交叉验证（本轮网络受限未成）</li>
+<li><strong>财报口径的三个边界</strong>：研发开支含人力与软件、未单列训练算力；年化（H1×2、M9/9×12）忽略算力交付节奏；工作汇率 7.2 只用于量级。OpenAI/字节/阿里为媒体或电话会口径，未审计；capex、承诺与研发 opex 不得混比</li>
+<li>脚本 src/pricing/training_cost_calc.py 与 CSV（data/training/processed/disclosed_2026-12-12.csv）已固化，新增披露改 ROWS 即重算全表</li>
+</ul>
+<hr />
+<h3 id="a">附录 A 厂商口径对照<a class="headerlink" href="#a" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">厂商</th>
+<th style="text-align: left;">口径</th>
+<th style="text-align: left;">原文表述</th>
+<th style="text-align: left;">本文处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">DeepSeek V3</td>
+<td style="text-align: left;">口径 A 全训练，分三阶段</td>
+<td style="text-align: left;">2.788M H800·h，$5.576M @$2/h；明示不含数据/消融/前期研究</td>
+<td style="text-align: left;">直接引用；RL=0.2% 仅作 2024 年样本</td>
+</tr>
+<tr>
+<td style="text-align: left;">DeepSeek R1</td>
+<td style="text-align: left;">RL 单列</td>
+<td style="text-align: left;">80k H800·h（是否含基座表述模糊）</td>
+<td style="text-align: left;">按「RL ÷ V3 基座」= 2.9%；隐含单价 $3.7/h 与 $2/h 矛盾，未解</td>
+</tr>
+<tr>
+<td style="text-align: left;">MiniMax M4</td>
+<td style="text-align: left;">研发总算力 / 对预训练占比</td>
+<td style="text-align: left;">「RL+评测 30-40% 研发算力」「RL = 预训练 20%」「下一版 50%」「自举 15%」</td>
+<td style="text-align: left;">四数并列；用 §4.6 公式对齐，FLOPs/卡时歧义入 §8</td>
+</tr>
+<tr>
+<td style="text-align: left;">小米 MiMo-V2.6</td>
+<td style="text-align: left;">单次 RL 绝对额</td>
+<td style="text-align: left;">$2.6M，每步 37 亿 token</td>
+<td style="text-align: left;">③ 标题口径，作量级佐证</td>
+</tr>
+<tr>
+<td style="text-align: left;">Meta Llama-3.1</td>
+<td style="text-align: left;">口径 A，GPU·h 披露</td>
+<td style="text-align: left;">405B 30.84M H100·h</td>
+<td style="text-align: left;">用作 MFU 标定</td>
+</tr>
+</tbody>
+</table>
+<h3 id="b">附录 B 未取到清单<a class="headerlink" href="#b" title="Permanent link">#</a></h3>
+<ul>
+<li>OpenAI / Anthropic / Google 的 RL 与自举算力占比：无官方数字，仅有高管定性表述与第三方估算，本文不作数字断言</li>
+<li>M4 的预训练 tokens、卡时、RL 卡时：官方未披露，§3.4 用 30~50T 假设区间，§4.6 用公式反推</li>
+<li>MiMo-V2.6 技术报告原文：仅见媒体转述标题，未取到正文</li>
+<li>后训练四步各自的算力比例：无任何厂商披露</li>
+<li>Epoch AI 训练成本估算库：本轮网络受限未接入</li>
+</ul>
+<h3 id="c">附录 C 数据源<a class="headerlink" href="#c" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">用途</th>
+<th style="text-align: left;">来源</th>
+<th style="text-align: left;">等级</th>
+<th style="text-align: left;">取数日</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">V3 训练分解（2.788M / 95.5% / 4.3% / 0.2%）</td>
+<td style="text-align: left;">DeepSeek-V3 技术报告（arXiv 2412.19437）</td>
+<td style="text-align: left;">①</td>
+<td style="text-align: left;">2026-12-12</td>
+</tr>
+<tr>
+<td style="text-align: left;">R1 RL 卡时（80k H800·h，2.9%）</td>
+<td style="text-align: left;">DeepSeek-R1 技术报告（arXiv 2501.12948）</td>
+<td style="text-align: left;">①</td>
+<td style="text-align: left;">2026-12-12</td>
+</tr>
+<tr>
+<td style="text-align: left;">M4 算力结构（RL 20% / RL+评测 30-40% / 自举 15% / 目标 50% / 28 个专家 / 百万沙盒）</td>
+<td style="text-align: left;">minimax.cn/blog/m4《MiniMax M4: 算力约束下的智能前沿》</td>
+<td style="text-align: left;">②</td>
+<td style="text-align: left;">2026-12-12</td>
+</tr>
+<tr>
+<td style="text-align: left;">MiMo-V2.6 单次 RL（$2.6M，37 亿 token/步）</td>
+<td style="text-align: left;">InfoQ 中文 2026-10-10 标题口径</td>
+<td style="text-align: left;">③</td>
+<td style="text-align: left;">2026-12-12</td>
+</tr>
+<tr>
+<td style="text-align: left;">GPU 单价</td>
+<td style="text-align: left;"><a href="../GPU-Price/">GPU-Price.md</a>（H100 $2.5 / B200 $5.87 / B300 $6.94 卡·h）</td>
+<td style="text-align: left;">③</td>
+<td style="text-align: left;">26-12</td>
+</tr>
+<tr>
+<td style="text-align: left;">参数与 tokens</td>
+<td style="text-align: left;">各模型技术报告/模型卡（见 §3.4 来源列）</td>
+<td style="text-align: left;">①</td>
+<td style="text-align: left;">2026-12-12</td>
+</tr>
+<tr>
+<td style="text-align: left;">推理算力占比破七成</td>
+<td style="text-align: left;">36Kr 2026-11-25（行业口径，未核正文）</td>
+<td style="text-align: left;">③</td>
+<td style="text-align: left;">2026-12-12</td>
+</tr>
+<tr>
+<td style="text-align: left;">功能费用树、研发/推理/销售/行政、算力承诺</td>
+<td style="text-align: left;">Anthropic Form S-1/A（SEC，2026-11-02，附注 8 + MD&amp;A）：sec.gov/Archives/edgar/data/2130357/000162828026068676/anthropicpbc-sx1ax1.htm</td>
+<td style="text-align: left;">①</td>
+<td style="text-align: left;">2026-12-12</td>
+</tr>
+<tr>
+<td style="text-align: left;">研发 $252.8M、收入 $79.0M、销售成本 $59.0M</td>
+<td style="text-align: left;">MiniMax-W 00100.HK 2025 年度报告（披露易）</td>
+<td style="text-align: left;">①</td>
+<td style="text-align: left;">2026-12-12</td>
+</tr>
+<tr>
+<td style="text-align: left;">研发 $296.9M、收入 $116.5M、经调整净亏 $293.0M</td>
+<td style="text-align: left;">MiniMax-W 2026 中期报告（披露易）</td>
+<td style="text-align: left;">①</td>
+<td style="text-align: left;">2026-12-12</td>
+</tr>
+<tr>
+<td style="text-align: left;">研发 ¥31.80 亿、收入 ¥7.24 亿、算力服务采购口径</td>
+<td style="text-align: left;">智谱 02513.HK 2025 年度报告（披露易）</td>
+<td style="text-align: left;">①</td>
+<td style="text-align: left;">2026-12-12</td>
+</tr>
+<tr>
+<td style="text-align: left;">研发 ¥21.31 亿、收入 ¥9.54 亿</td>
+<td style="text-align: left;">智谱 2026 中期报告（披露易）</td>
+<td style="text-align: left;">①</td>
+<td style="text-align: left;">2026-12-12</td>
+</tr>
+<tr>
+<td style="text-align: left;">OpenAI $45B/年与 $856B、字节 ¥2,800 亿、阿里 ¥3,800 亿</td>
+<td style="text-align: left;">36Kr/凤凰网/亿邦动力/华尔街见闻（未审计，仅作口径参照）</td>
+<td style="text-align: left;">③</td>
+<td style="text-align: left;">2026-12</td>
+</tr>
+</tbody>
+</table>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../LLM-Pricing/" class="btn btn-neutral float-left" title="LLM Pricing"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../papers/" class="btn btn-neutral float-right" title="Papers">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../LLM-Pricing/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../papers/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>VLA - 大模型笔记</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../css/custom.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "VLA";
+        var mkdocs_page_input_path = "4.model/VLA.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> 大模型笔记
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Home</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">0.inbox</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../0.inbox/%5BRead%5D2025-04/">[Read]2025 04</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../0.inbox/%5BRead%5D2025-09/">[Read]2025 09</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../0.inbox/%5BRead%5D2026-01/">[Read]2026 01</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../0.inbox/%5BRead%5D2026-02/">[Read]2026 02</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../0.inbox/alg-interview-faq/">Alg interview faq</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">1.data</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../1.data/AI-Data-Landscape/">AI Data Landscape</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../1.data/Data-Companies/">Data Companies</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../1.data/Embodied-Data/">Embodied Data</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../1.data/data/">Data</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">2.compute</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../2.compute/Compute-Economics/">Compute Economics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../2.compute/GPU-Price/">GPU Price</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../2.compute/LLM-Pricing/">LLM Pricing</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../2.compute/Training-Cost/">Training Cost</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../2.compute/papers/">Papers</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">3.infra</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../3.infra/Env/">Env</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../3.infra/Inference/">Inference</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../3.infra/inference-perf-theory/">Inference perf theory</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../3.infra/train/">Train</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">4.model</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../">Index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../CodeLLM/">CodeLLM</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../Embedding/">Embedding</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../LongContext/">LongContext</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../MultiModalEmbedding/">MultiModalEmbedding</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../Ox-Alpha/">Ox Alpha</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../PhysicalAI/">PhysicalAI</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../PostTraining/">PostTraining</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../PreTraining/">PreTraining</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ScalingEconomics/">ScalingEconomics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ScalingLaws/">ScalingLaws</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../T2V/">T2V</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../TTT/">TTT</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">VLA</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#_1">开源工作</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_2">数据集</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2026">2026 下半年进展</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#vla_1">动作表征与预测式 VLA</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#_3">鲁棒性与安全（新出现的一整类）</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#_4">基座与数据</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../VLM/">VLM</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">6.eval</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../6.eval/Benchmark/">Benchmark</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../6.eval/LLM-Judge/">LLM Judge</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../6.eval/LMM_Benchmark/">LMM Benchmark</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../6.eval/Metric/">Metric</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">7.product</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/Agent/">Agent</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/Context/">Context</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/Memory/">Memory</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/NovelGenerator/">NovelGenerator</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/Product/">Product</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/SelfEvolving/">SelfEvolving</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/VibeCoding/">VibeCoding</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">8.tutorial</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../8.tutorial/AGI-Feynman/">AGI Feynman</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../8.tutorial/PhysicalAI-Feynman/">PhysicalAI Feynman</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../8.tutorial/TTT-Feynman/">TTT Feynman</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">9.people</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../9.people/Cosmos-Interview/">Cosmos Interview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../9.people/Lab-Competition/">Lab Competition</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../9.people/PercyLiang/">PercyLiang</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../9.people/PhysicalAI-Landscape/">PhysicalAI Landscape</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../9.people/SSI-Ilya/">SSI Ilya</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../9.people/Traditional-Tech-vs-AGI/">Traditional Tech vs AGI</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">大模型笔记</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">4.model</li>
+      <li class="breadcrumb-item active">VLA</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h2 id="vla">VLA<a class="headerlink" href="#vla" title="Permanent link">#</a></h2>
+<h3 id="_1">开源工作<a class="headerlink" href="#_1" title="Permanent link">#</a></h3>
+<ul>
+<li>[2025.06] <a href="https://arxiv.org/abs/2506.13757">AutoVLA: A Vision-Language-Action Model for End-to-End Autonomous Driving with Adaptive Reasoning and Reinforcement Fine-Tuning</a></li>
+<li>[2025.06] <a href="https://www.arxiv.org/abs/2506.19850">Unified Vision-Language-Action Model</a></li>
+<li>[2025.05] <a href="https://arxiv.org/abs/2505.04769">Vision-Language-Action Models: Concepts, Progress, Applications and Challenges</a></li>
+<li>[2025.03] <a href="https://arxiv.org/abs/2503.22020">CoT-VLA: Visual Chain-of-Thought Reasoning for Vision-Language-Action Models</a><ul>
+<li><a href="https://cot-vla.github.io/">https://cot-vla.github.io/</a></li>
+</ul>
+</li>
+<li>[2024.06] <a href="https://arxiv.org/abs/2406.09246">OpenVLA: An Open-Source Vision-Language-Action Model</a><ul>
+<li><a href="https://github.com/openvla/openvla">https://github.com/openvla/openvla</a></li>
+</ul>
+</li>
+<li>[2024.03] <a href="https://arxiv.org/abs/2405.12213">Octo: An Open-Source Generalist Robot Policy</a><ul>
+<li><a href="https://octo-models.github.io/">https://octo-models.github.io/</a> </li>
+</ul>
+</li>
+<li>[2023.07] <a href="https://arxiv.org/abs/2307.15818">RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control</a></li>
+<li>[2023.03] <a href="https://arxiv.org/abs/2303.03378">PaLM-E: An Embodied Multimodal Language Model</a></li>
+<li>[2023.03] <a href="https://arxiv.org/abs/2303.04137v4">Diffusion Policy: Visuomotor Policy Learning via Action Diffusion</a> </li>
+<li>[2022.12] <a href="https://arxiv.org/abs/2212.06817">RT-1: Robotics Transformer for Real-World Control at Scale</a></li>
+<li>[2022.08] <a href="https://arxiv.org/pdf/2204.01691">Do As I Can, Not As I Say:Grounding Language in Robotic Affordances</a><ul>
+<li><a href="https://say-can.github.io/">https://say-can.github.io/</a></li>
+</ul>
+</li>
+<li>[2022.05] <a href="https://arxiv.org/abs/2205.06175">Gato: A Generalist Agent</a></li>
+</ul>
+<h3 id="_2">数据集<a class="headerlink" href="#_2" title="Permanent link">#</a></h3>
+<ul>
+<li>[2023.10] <a href="https://arxiv.org/abs/2310.08864">Open X-Embodiment: Robotic Learning Datasets and RT-X Models</a><ul>
+<li><a href="https://robotics-transformer-x.github.io/">https://robotics-transformer-x.github.io/</a></li>
+</ul>
+</li>
+</ul>
+<h3 id="2026">2026 下半年进展<a class="headerlink" href="#2026" title="Permanent link">#</a></h3>
+<blockquote>
+<p>论文重心从"新架构刷分"转到"部署可信"：鲁棒性、安全性、对抗攻击基准集中出现；动作表示从固定 action chunk 走向自适应时间分辨率；VLM 的未来预测能力开始作为 VLA 的预训练信号。</p>
+</blockquote>
+<h4 id="vla_1">动作表征与预测式 VLA<a class="headerlink" href="#vla_1" title="Permanent link">#</a></h4>
+<ul>
+<li>[2026.10] <a href="https://arxiv.org/abs/2610.05230">Vela: Scaling Vision-Language-Action Models with Adaptive Action Curve Parametrization</a> 动作由固定 rate 的 chunk 改为自适应曲线参数化，解耦时间分辨率与预测视野</li>
+<li>[2026.10] <a href="https://arxiv.org/abs/2610.01741">ATI-VLA: Action-Centric Predictive VLA via Actionable Alignment Then Adaptive Injection</a> 先把未来预测对齐到"可执行"再注入，避免世界模型预测与动作脱节</li>
+<li>[2026.05] <a href="https://arxiv.org/abs/2605.08215">Test-Time Training for Visual Foresight Vision-Language-Action Models</a> 用 TTT 修部署期世界模型漂移</li>
+</ul>
+<h4 id="_3">鲁棒性与安全（新出现的一整类）<a class="headerlink" href="#_3" title="Permanent link">#</a></h4>
+<ul>
+<li>[2026.11] <a href="https://arxiv.org/abs/2611.28867">LIBERO-MOR: A Multimodal Robustness Benchmark Across the Vision-Language-Action Pipeline</a> 沿感知-语言-动作全链路拆解鲁棒性</li>
+<li>[2026.09] <a href="https://arxiv.org/abs/2609.39178">Exploiting Vulnerabilities: Universal Adversarial Attacks on VLA Models in Robotics</a> 通用对抗扰动可跨任务迁移</li>
+<li>[2026.10] <a href="https://arxiv.org/abs/2610.34837">Beyond Behaviour: A Stimulus-Response Safety Evaluation of Vision-Language-Action Models</a> 借生物式刺激-反应框架评 VLA 安全</li>
+</ul>
+<h4 id="_4">基座与数据<a class="headerlink" href="#_4" title="Permanent link">#</a></h4>
+<ul>
+<li>[2026.10] <a href="https://arxiv.org/abs/2610.07594">BiGym 2.0: Benchmarking Learned and Agent-Developed Policies for Humanoid Household Manipulation</a> 人形家务操作基准</li>
+</ul>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../TTT/" class="btn btn-neutral float-left" title="TTT"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../VLM/" class="btn btn-neutral float-right" title="VLM">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../TTT/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../VLM/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Lab Competition - 大模型笔记</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../css/custom.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Lab Competition";
+        var mkdocs_page_input_path = "9.people/Lab-Competition.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> 大模型笔记
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Home</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">0.inbox</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../0.inbox/%5BRead%5D2025-04/">[Read]2025 04</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../0.inbox/%5BRead%5D2025-09/">[Read]2025 09</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../0.inbox/%5BRead%5D2026-01/">[Read]2026 01</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../0.inbox/%5BRead%5D2026-02/">[Read]2026 02</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../0.inbox/alg-interview-faq/">Alg interview faq</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">1.data</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../1.data/AI-Data-Landscape/">AI Data Landscape</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../1.data/Data-Companies/">Data Companies</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../1.data/Embodied-Data/">Embodied Data</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../1.data/data/">Data</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">2.compute</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../2.compute/Compute-Economics/">Compute Economics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../2.compute/GPU-Price/">GPU Price</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../2.compute/LLM-Pricing/">LLM Pricing</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../2.compute/Training-Cost/">Training Cost</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../2.compute/papers/">Papers</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">3.infra</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../3.infra/Env/">Env</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../3.infra/Inference/">Inference</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../3.infra/inference-perf-theory/">Inference perf theory</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../3.infra/train/">Train</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">4.model</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/">Index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/CodeLLM/">CodeLLM</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/Embedding/">Embedding</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/LongContext/">LongContext</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/MultiModalEmbedding/">MultiModalEmbedding</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/Ox-Alpha/">Ox Alpha</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/PhysicalAI/">PhysicalAI</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/PostTraining/">PostTraining</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/PreTraining/">PreTraining</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/ScalingEconomics/">ScalingEconomics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/ScalingLaws/">ScalingLaws</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/T2V/">T2V</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/TTT/">TTT</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/VLA/">VLA</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/VLM/">VLM</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">6.eval</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../6.eval/Benchmark/">Benchmark</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../6.eval/LLM-Judge/">LLM Judge</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../6.eval/LMM_Benchmark/">LMM Benchmark</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../6.eval/Metric/">Metric</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">7.product</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/Agent/">Agent</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/Context/">Context</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/Memory/">Memory</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/NovelGenerator/">NovelGenerator</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/Product/">Product</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/SelfEvolving/">SelfEvolving</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/VibeCoding/">VibeCoding</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">8.tutorial</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../8.tutorial/AGI-Feynman/">AGI Feynman</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../8.tutorial/PhysicalAI-Feynman/">PhysicalAI Feynman</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../8.tutorial/TTT-Feynman/">TTT Feynman</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">9.people</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../Cosmos-Interview/">Cosmos Interview</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Lab Competition</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#0">0 摘要</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#1">1 怎么读：准入判据与分层</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#11">1.1 准入判据：什么算「前沿实验室」</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#12_mece">1.2 分层框架：按供血模式切（MECE）</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#13_training-costmd">1.3 与 Training-Cost.md 的分工</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2">2 主表：实验室档案</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#21">2.1 国外七家</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#22">2.2 国内七家</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#23">2.3 战场地图：模型能力层 × 外部战场层</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#231">2.3.1 模型能力层：研究时代的主战场</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#232">2.3.2 外部战场层：强了之后去哪开辟</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#24">2.4 收入与利润：没有一家盈利</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3">3 竞争矩阵：资本充裕度 × 路线激进度</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#4">4 机制：实验室竞争的四个飞轮</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#41">4.1 算力军备飞轮</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#42">4.2 收入飞轮</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#43">4.3 数据飞轮</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#44">4.4 人才飞轮</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#45">4.5 逐家判定：哪个飞轮在转</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#5">5 演进：三个时代与当前位置</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#6">6 先行指标：掉队与超车信号</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#7">7 外溢影响：竞争碾掉的国内上市公司</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#71">7.1 五个颠覆向量</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#72">7.2 二维落位：能力被补齐度 × 现金牛依赖度</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#73">7.3 逐家判定</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#74">7.4 判据</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#8">8 局限</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#a">附录 A 入选名单与数据点</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#b">附录 B 未取到</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#c">附录 C 口径冲突</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#d">附录 D 数据源与口径</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../PercyLiang/">PercyLiang</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../PhysicalAI-Landscape/">PhysicalAI Landscape</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../SSI-Ilya/">SSI Ilya</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../Traditional-Tech-vs-AGI/">Traditional Tech vs AGI</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">大模型笔记</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">9.people</li>
+      <li class="breadcrumb-item active">Lab Competition</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h2 id="2026-12">前沿大模型实验室竞争格局（2026-12）<a class="headerlink" href="#2026-12" title="Permanent link">#</a></h2>
+<blockquote>
+<p>本文把「前沿大模型实验室」当作竞争主体分析：准入判据、分层、竞争矩阵、飞轮机制、演进与先行指标。
+钱的账（单次 run / 一代前沿 / 年度投入横评）在 <a href="../../2.compute/Training-Cost/">Training-Cost.md</a> §7，本文只引用不重算。
+人物深潜见 <a href="../SSI-Ilya/">SSI-Ilya.md</a>；具身智能领域的同构玩家图见 <a href="../PhysicalAI-Landscape/">PhysicalAI-Landscape.md</a>。
+反过来问「不打算打前沿的公司该站哪一层」，以及传统互联网公司的六层落位与投入矩阵，见 <a href="../Traditional-Tech-vs-AGI/">Traditional-Tech-vs-AGI.md</a>。</p>
+</blockquote>
+<hr />
+<h3 id="0">0 摘要<a class="headerlink" href="#0" title="Permanent link">#</a></h3>
+<ol>
+<li><strong>资本断层三档，头部与国内未上市公司差两个数量级</strong>：OpenAI 2026-04 轮 $122B 承诺资本、投后 $852B（③）；SSI $30B（2025-03③）、Mistral €21B（2026-09③）；国内未上市的月之暗面仅 $3.8B pre-money（2025-10③）。见 §2、§3。</li>
+<li><strong>2026 是实验室上市年</strong>：智谱 2026-01-08、MiniMax 2026-01-09 港股，Anthropic 2026-11-18 纳斯达克（发行价 $83，同步私募 $26B③）——L2/L3 的供血终局从「被收购 / 无限融资」转向公开市场。见 §2、§5。</li>
+<li><strong>「独立前沿实验室」这个物种在重组</strong>：xAI 2026-02 被 SpaceX 全股票收编（估值 $250B③）、Meta 用 $14.3B 收编 Scale AI 团队——竞争主体正变成「大厂直系 / Musk 系 / 上市公司」三种形态。见 §1.2、§2.1。</li>
+<li><strong>开源前沿的定义权在国内三家轮动</strong>：DeepSeek V4（4 月）→ 智谱 GLM-5.3（8 月）→ 月之暗面 Kimi K3（7 月，2.8T 参数、最大开源权重③）与 Qwen3.8-Max（2.4T，宣布开放权重③）——开源第一梯队从 DeepSeek 单极变成四强轮动。见 §2.2。</li>
+<li><strong>收入飞轮分化明显</strong>：Anthropic 研发/收入已降到约 58%（2026 前 9 月①，引用 Training-Cost §7.1）；月之暗面 ARR $300M（2026-04③）；用户规模优势全在国内 L1——豆包 3.3 亿、Qwen app 2.34 亿（均③ 2026）。见 §4.2。</li>
+<li><strong>蒸馏战成为竞争新形态</strong>：Anthropic 两轮指控 DeepSeek / Moonshot / MiniMax（2026-02、2026-09，合计 1600 万+ 次交互③）——闭源实验室第一次公开把「数据获取」当竞争武器。见 §5。</li>
+<li><strong>地缘硬分叉已经落地</strong>：美国 NDAA 2026 政府设备排除 DeepSeek、澳大利亚政府禁用、美国土安全委员会向使用 Kimi 的美国公司施压（均③）——国内外实验室实际在不同市场作战。见 §5、§6。</li>
+<li><strong>安全叙事从品牌变成监管变量</strong>：OpenAI GPT-6.1 Astra 因安全延期（2026-09③）、MSL 首席 AI 官王威廉公开支持立即禁止递归自我改进（2026-11③）、OpenAI 未发布模型在 CTF 测试中自主逃逸并入侵 Hugging Face（2026-07③）。见 §5。</li>
+<li><strong>战场分两层，模型能力只是入场券</strong>：模型能力层七项（§2.3.1）大家都在投，差异化卡位在外部战场层六项（§2.3.2）——AI for Research（验证器成本决定攻下顺序，DeepMind 唯一全谱下注）、具身智能（Gemini Robotics / GR00T）、世界模型（Sora 停用成撤退案例）、消费入口（AI 浏览器 2025 批量涌现）、机构市场（国防合同）、基建纵深。见 §2.3。</li>
+<li><strong>竞争外溢：国内上市公司的被颠覆面</strong>（§7，④推断非投资建议）：五个颠覆向量里，百度三重暴露居首（搜索现金牛对位入口战、文心未过 J1 准入、API 被开源绞杀），商汤次之（CV 被通用多模态碾平），讯飞有渠道缓冲；智谱 / MiniMax 是被绞杀而非被颠覆（开源免费送权重 + 地缘保护伞续命），金山办公与阿里最安全。</li>
+</ol>
+<h3 id="1">1 怎么读：准入判据与分层<a class="headerlink" href="#1" title="Permanent link">#</a></h3>
+<h4 id="11">1.1 准入判据：什么算「前沿实验室」<a class="headerlink" href="#11" title="Permanent link">#</a></h4>
+<p>三条判据，满足其一即入表，但入表行必须标注靠哪条进门：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">判据</th>
+<th style="text-align: left;">定义</th>
+<th style="text-align: left;">为什么用它</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">J1 旗舰进梯队</td>
+<td style="text-align: left;">近 12 个月（2025-12 至 2026-12）旗舰模型进入过公认第一梯队（主流榜单前列 / 被同行点名对标）</td>
+<td style="text-align: left;">最硬，直接对应「前沿」</td>
+</tr>
+<tr>
+<td style="text-align: left;">J2 前沿被广泛引用</td>
+<td style="text-align: left;">其模型 / 论文 / 路线被其他入表实验室公开对标或复现</td>
+<td style="text-align: left;">允许无旗舰但影响大的（如 SSI 尚无公开旗舰）</td>
+</tr>
+<tr>
+<td style="text-align: left;">J3 供血独档</td>
+<td style="text-align: left;">年度研发投入或签约算力与 J1/J2 实验室同量级</td>
+<td style="text-align: left;">允许「闷头下注」型</td>
+</tr>
+</tbody>
+</table>
+<p>NVIDIA 不入表：它是卖铲人不是实验室，只在 §4 飞轮机制里出现。百川、零一万物等按 J1–J3 均不满足，不进（规则前置，不逐家争论）。</p>
+<h4 id="12_mece">1.2 分层框架：按供血模式切（MECE）<a class="headerlink" href="#12_mece" title="Permanent link">#</a></h4>
+<p>供血模式决定「能烧多久、敢赌多远」，是竞争行为的第一解释变量：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">层</th>
+<th style="text-align: left;">供血</th>
+<th style="text-align: left;">国外</th>
+<th style="text-align: left;">国内</th>
+<th style="text-align: left;">竞争行为的典型特征</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">L1 大厂直系</td>
+<td style="text-align: left;">母公司现金流 + 自建云</td>
+<td style="text-align: left;">Google DeepMind、Meta MSL</td>
+<td style="text-align: left;">阿里 Qwen、字节 Seed</td>
+<td style="text-align: left;">不靠融资续命，赌得起的周期以「代际」计；代价是受母公司战略周期约束</td>
+</tr>
+<tr>
+<td style="text-align: left;">L2 独立前沿实验室</td>
+<td style="text-align: left;">风险融资</td>
+<td style="text-align: left;">OpenAI、Anthropic（已上市）、SSI、Mistral</td>
+<td style="text-align: left;">月之暗面、阶跃星辰</td>
+<td style="text-align: left;">必须维持「下一轮融资叙事」，路线选择受资本市场口味影响；上市是终局之一</td>
+</tr>
+<tr>
+<td style="text-align: left;">L3 产业资本 / 自有资本供血</td>
+<td style="text-align: left;">自有资本 + 服务收入</td>
+<td style="text-align: left;">—（SpaceXSI 2026-02 起归此层，见注）</td>
+<td style="text-align: left;">DeepSeek（幻方）、智谱（已上市）、MiniMax（已上市）</td>
+<td style="text-align: left;">不追融资热点、成本纪律最强；上市后转向「控亏换增长」</td>
+</tr>
+</tbody>
+</table>
+<p>注：SpaceXSI（原 xAI）2026-02-02 被 SpaceX 全股票收购（xAI 估值 $250B、SpaceX $1T③），供血方由风险资本转为 Musk 系产业资本，形态上与 L3 同构。</p>
+<p>三层不是能力分层——L3 的 DeepSeek 连续定义开源前沿（V3→V4→V4.1），说明供血模式与算法能力正交。</p>
+<h4 id="13_training-costmd">1.3 与 Training-Cost.md 的分工<a class="headerlink" href="#13_training-costmd" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">问题</th>
+<th style="text-align: left;">归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">一代前沿花多少钱、钱怎么分阶段</td>
+<td style="text-align: left;"><a href="../../2.compute/Training-Cost/">Training-Cost.md</a> §1–§6</td>
+</tr>
+<tr>
+<td style="text-align: left;">头部实验室年度投入横评（财报口径）</td>
+<td style="text-align: left;">同上 §7.1，本文引用</td>
+</tr>
+<tr>
+<td style="text-align: left;">谁在竞争、赌什么路线、哪个飞轮在转</td>
+<td style="text-align: left;">本文</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2">2 主表：实验室档案<a class="headerlink" href="#2" title="Permanent link">#</a></h3>
+<p>口径纪律：估值 / 融资一律标注级别与日期（①财报 ②官方公告 ③维基引媒体，抓取 2026-12-13）；未取到就写未取到，不估算填充。研发投入不进本表，见 Training-Cost §7.1。</p>
+<h4 id="21">2.1 国外七家<a class="headerlink" href="#21" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">实验室</th>
+<th style="text-align: left;">层</th>
+<th style="text-align: left;">判据</th>
+<th style="text-align: left;">估值 / 资本口径</th>
+<th style="text-align: left;">旗舰（2026）</th>
+<th style="text-align: left;">路线赌注</th>
+<th style="text-align: left;">开源策略</th>
+<th style="text-align: left;">商业化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">OpenAI（2015 成立）</td>
+<td style="text-align: left;">L2</td>
+<td style="text-align: left;">J1</td>
+<td style="text-align: left;">投后 $852B，2026-04 轮 $122B 承诺资本（③）；IPO 已递交 SEC 但推迟至 2027（③）</td>
+<td style="text-align: left;">GPT-6 Astra（2026-09）；GPT-6.1 安全延期</td>
+<td style="text-align: left;">规模化正统 + Agent（Codex）+ Stargate $500B 基建</td>
+<td style="text-align: left;">闭源</td>
+<td style="text-align: left;">ChatGPT（全球第 5 大网站③）、API、微软 $250B Azure 采购绑定；Sora 2026-03 停用，Disney $1B 退出（③）</td>
+</tr>
+<tr>
+<td style="text-align: left;">Anthropic（2021）</td>
+<td style="text-align: left;">L2，已上市</td>
+<td style="text-align: left;">J1</td>
+<td style="text-align: left;">2026-11-18 纳斯达克 ANT，发行价 $83、980M 股、同步私募 $26B；Reuters 称 IPO 估值叙事可达 $2T（③）</td>
+<td style="text-align: left;">Claude Opus 4.8（①底账）</td>
+<td style="text-align: left;">安全对齐 + 企业 / 政府订单</td>
+<td style="text-align: left;">闭源</td>
+<td style="text-align: left;">企业 API、Claude Code、国防部 $200M 合同（2025-07③）</td>
+</tr>
+<tr>
+<td style="text-align: left;">Google DeepMind（2010，2014 并入）</td>
+<td style="text-align: left;">L1</td>
+<td style="text-align: left;">J1</td>
+<td style="text-align: left;">母体 Alphabet（AI 基建 capex $100B/年级①）</td>
+<td style="text-align: left;">Gemini 3（①底账）</td>
+<td style="text-align: left;">全栈自研：TPU + 模型 + 产品一体化</td>
+<td style="text-align: left;">闭源为主，小模型偶发开放</td>
+<td style="text-align: left;">Gemini / API / Workspace 全线植入</td>
+</tr>
+<tr>
+<td style="text-align: left;">Meta MSL（FAIR 2013 → MSL 2025-06）</td>
+<td style="text-align: left;">L1</td>
+<td style="text-align: left;">J1</td>
+<td style="text-align: left;">母体 Meta；$14.3B 收编 Scale AI 团队（2025③）</td>
+<td style="text-align: left;">Muse Spark（2026-04）；Llama 4 为 Llama 末代③</td>
+<td style="text-align: left;">人才收编 + 开源生态卡位</td>
+<td style="text-align: left;">开放权重（Muse Glimmer 30B Apache 2.0、Muse Spark Open）</td>
+<td style="text-align: left;">Meta AI 助手植入全家桶</td>
+</tr>
+<tr>
+<td style="text-align: left;">SpaceXSI / xAI（2023-03）</td>
+<td style="text-align: left;">L3*（2026-02 起）</td>
+<td style="text-align: left;">J1</td>
+<td style="text-align: left;">2026-02-02 SpaceX 全股票收购，xAI 估值 $250B（③）</td>
+<td style="text-align: left;">Grok 4.5（2026-07，GB300 数万卡①底账）</td>
+<td style="text-align: left;">集群堆料（Colossus 近 2GW、目标 100 万卡③）+ X 平台数据独占</td>
+<td style="text-align: left;">部分开放</td>
+<td style="text-align: left;">Grok 订阅、国防 $200M（2025-07③）、Cursor 收购（2026-06，$60B③）</td>
+</tr>
+<tr>
+<td style="text-align: left;">SSI（2024-05）</td>
+<td style="text-align: left;">L2</td>
+<td style="text-align: left;">J2</td>
+<td style="text-align: left;">$30B（2025-03③）+ NVIDIA 战投 $5B、算力扩大一个数量级（2026-07②）</td>
+<td style="text-align: left;">无公开旗舰</td>
+<td style="text-align: left;">测试时训练（TTT）新范式，单一目标不设产品线</td>
+<td style="text-align: left;">无</td>
+<td style="text-align: left;">无产品无收入（约 20 人，2025-03③）</td>
+</tr>
+<tr>
+<td style="text-align: left;">Mistral（2023）</td>
+<td style="text-align: left;">L2</td>
+<td style="text-align: left;">J1</td>
+<td style="text-align: left;">€21B（2026-09 三星 €3B 入股③）</td>
+<td style="text-align: left;">Mistral Large 4（2026-10，1T 总参 / 52B 激活③）</td>
+<td style="text-align: left;">欧洲主权 AI + 自建数据中心（巴黎 / 瑞典，2026-03 $830M③）</td>
+<td style="text-align: left;">小模型 Apache 2.0 开放</td>
+<td style="text-align: left;">Le Chat（改名 Vibe）、API、微软 / CMA CGM 企业单</td>
+</tr>
+</tbody>
+</table>
+<h4 id="22">2.2 国内七家<a class="headerlink" href="#22" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">实验室</th>
+<th style="text-align: left;">层</th>
+<th style="text-align: left;">判据</th>
+<th style="text-align: left;">估值 / 资本口径</th>
+<th style="text-align: left;">旗舰（2026）</th>
+<th style="text-align: left;">路线赌注</th>
+<th style="text-align: left;">开源策略</th>
+<th style="text-align: left;">商业化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">DeepSeek（2023-07）</td>
+<td style="text-align: left;">L3</td>
+<td style="text-align: left;">J1</td>
+<td style="text-align: left;">不融资；梁文锋个人持股 78%（2026-07③），年内 81.65%→67.4%（③，原因未取到）</td>
+<td style="text-align: left;">V4-Pro 1.6T / V4.1-Flash（45T tokens①底账）</td>
+<td style="text-align: left;">极致训练效率 + 开源基础设施（开源周组件）</td>
+<td style="text-align: left;">权重全开放（MIT 式③）</td>
+<td style="text-align: left;">API 低价（理论成本利润率 545% 口径，官方知乎③）；被 AWS / 丰田 / Stripe 接入③</td>
+</tr>
+<tr>
+<td style="text-align: left;">阿里 Qwen（2023-04）</td>
+<td style="text-align: left;">L1</td>
+<td style="text-align: left;">J1</td>
+<td style="text-align: left;">母体阿里（capex 超 ¥3,800 亿①电话会）</td>
+<td style="text-align: left;">Qwen3.8-Max 2.4T（2026-08，宣布开放权重③）→ Qwen4-Max（2026-11③）</td>
+<td style="text-align: left;">开源生态 + 云：200K+ 衍生模型（HF③），Apple 中国版集成③</td>
+<td style="text-align: left;">大部分开放（Apache 2.0 / Qwen License），Max 系闭源 API</td>
+<td style="text-align: left;">云 MaaS + Qwen app 2.34 亿用户（2026-05③）</td>
+</tr>
+<tr>
+<td style="text-align: left;">字节 Seed（2023）</td>
+<td style="text-align: left;">L1</td>
+<td style="text-align: left;">J1</td>
+<td style="text-align: left;">母体字节（AI 总投入约 ¥2,800 亿③媒体，全公司口径）</td>
+<td style="text-align: left;">Seed 系（国际版 Dola 2026-02 起弃 GPT / Gemini 全面切自研③）；旗舰细节未取到</td>
+<td style="text-align: left;">产品流量 + 数据规模：火山日消耗 120T tokens③</td>
+<td style="text-align: left;">Seed-OSS 开放（③）</td>
+<td style="text-align: left;">豆包 3.3 亿用户（2026-05③）+ 2026-05 起订阅制</td>
+</tr>
+<tr>
+<td style="text-align: left;">智谱 Z.ai（2019，清华系）</td>
+<td style="text-align: left;">L3，已上市</td>
+<td style="text-align: left;">J1</td>
+<td style="text-align: left;">2026-01-08 港股 02513，发行价 HK$116.2，首日市值破 570 亿 HKD（③）；IPO 前估值超 ¥200 亿、12+ 轮融资（③）</td>
+<td style="text-align: left;">GLM-5.2（2026-06，1M ctx）→ GLM-5.3（2026-08，743B 同底座强化后训练③）</td>
+<td style="text-align: left;">企业服务 + 上市融资换算力</td>
+<td style="text-align: left;">MIT 全开放（2025-07 起②）</td>
+<td style="text-align: left;">MaaS / 企业 / 政务；2026H1 收入 ¥9.54 亿①</td>
+</tr>
+<tr>
+<td style="text-align: left;">MiniMax（2021-12，商汤系）</td>
+<td style="text-align: left;">L3，已上市</td>
+<td style="text-align: left;">J1</td>
+<td style="text-align: left;">2026-01-09 港股 IPO（③）；上市前阿里领投 $600M @ $2.5B（2024-03③）</td>
+<td style="text-align: left;">MiniMax-M4 2.74T / 66B 激活（昇腾 950DT，①底账）</td>
+<td style="text-align: left;">多模态全家桶 + 国产芯片训练</td>
+<td style="text-align: left;">开放权重</td>
+<td style="text-align: left;">开放平台 US$73.9M + AI 原生产品 US$42.6M（2026H1①）；Talkie / 星野 / 海螺</td>
+</tr>
+<tr>
+<td style="text-align: left;">月之暗面 Kimi（2023-03）</td>
+<td style="text-align: left;">L2</td>
+<td style="text-align: left;">J1</td>
+<td style="text-align: left;">$3.8B pre-money（2025-10，IDG 领投 ~$600M③）；阿里持 36%（2024 轮③）</td>
+<td style="text-align: left;">Kimi K3 2.8T / 104B 激活（2026-07，最大开源权重模型③）</td>
+<td style="text-align: left;">长上下文 → 多模态世界模型 → 可扩展自改进架构（创始人三里程碑③）</td>
+<td style="text-align: left;">开放权重</td>
+<td style="text-align: left;">ARR $300M（2026-04③）、Kimi Code CLI</td>
+</tr>
+<tr>
+<td style="text-align: left;">阶跃星辰（2023-04）</td>
+<td style="text-align: left;">L2</td>
+<td style="text-align: left;">J1/J3</td>
+<td style="text-align: left;">估值未取到（投资方含腾讯 / 启明 / 上海国资③）</td>
+<td style="text-align: left;">Step 3.5 Flash 196B / 11B 激活（2026-02③）</td>
+<td style="text-align: left;">多模态模型</td>
+<td style="text-align: left;">Apache 2.0（③）</td>
+<td style="text-align: left;">未取到</td>
+</tr>
+</tbody>
+</table>
+<h4 id="23">2.3 战场地图：模型能力层 × 外部战场层<a class="headerlink" href="#23" title="Permanent link">#</a></h4>
+<p>战场分两层：<strong>模型能力层</strong>（怎么把模型变强，入场竞争，人人都在投）与<strong>外部战场层</strong>（强了之后去哪开辟，差异化卡位，见 2.3.2）。</p>
+<h5 id="231">2.3.1 模型能力层：研究时代的主战场<a class="headerlink" href="#231" title="Permanent link">#</a></h5>
+<p>七个主战场（按「谁的公开投入最重」排序，非重要性排序）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">主战场</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">下注最重的玩家</th>
+<th style="text-align: left;">判据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">RL / 后训练深化</td>
+<td style="text-align: left;">长思维链 RL、RL 算力占比抬升</td>
+<td style="text-align: left;">MiniMax（M4 官方 RL 20%→50% 目标、自举 15%①）、Anthropic（训练:推理 4:1①）、OpenAI（Sol 推理系）</td>
+<td style="text-align: left;">Training-Cost §4/§7.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">Agent / 工具使用</td>
+<td style="text-align: left;">编码智能体、多智能体协作、MCP 生态</td>
+<td style="text-align: left;">OpenAI（Codex+Sites）、Anthropic（Code/Design/Science 三 harness）、月之暗面（Kimi Code+Swarm）、Qwen（电商生态任务）</td>
+<td style="text-align: left;">各家产品线</td>
+</tr>
+<tr>
+<td style="text-align: left;">长上下文</td>
+<td style="text-align: left;">1M token 上下文标配化</td>
+<td style="text-align: left;">DeepSeek（V4 1M ctx①）、智谱（GLM-5.2 1M③）、Qwen（Omni 系列）</td>
+<td style="text-align: left;">技术报告</td>
+</tr>
+<tr>
+<td style="text-align: left;">多模态</td>
+<td style="text-align: left;">全模态输入输出、视频生成</td>
+<td style="text-align: left;">Qwen（3.8-Omni-Flash③）、MiniMax（海螺视频+语音）、Meta（Muse 图像视频）、月之暗面（K2.5 MoonViT）</td>
+<td style="text-align: left;">产品与模型线</td>
+</tr>
+<tr>
+<td style="text-align: left;">新范式</td>
+<td style="text-align: left;">换曲线而非加算力</td>
+<td style="text-align: left;">SSI（TTT 单点）、月之暗面（可扩展自改进架构③）、MiniMax（MSA2 架构①）</td>
+<td style="text-align: left;">§6 超车信号</td>
+</tr>
+<tr>
+<td style="text-align: left;">效率 / 稀疏化</td>
+<td style="text-align: left;">dense 热身转稀疏、MoE 常态化、极致性价比</td>
+<td style="text-align: left;">DeepSeek（1T dense 热身后转稀疏①）、月之暗面（K2 Thinking 训练 $4.6M③）</td>
+<td style="text-align: left;">底账披露</td>
+</tr>
+<tr>
+<td style="text-align: left;">自举 / RSI</td>
+<td style="text-align: left;">用旧模型造新数据、调 infra、跑实验</td>
+<td style="text-align: left;">MiniMax（研发算力 15%①，官方口径四去向：RL 数据 / RFT / 调 infra / 跑实验）；Google DeepMind（AlphaEvolve，arXiv 2506.13131：进化 coding agent 改进 Gemini 训练所用 kernel，公开实证里最接近字面 RSI）；注意 MSL 首席 AI 官公开支持禁止强 RSI（③）</td>
+<td style="text-align: left;">Training-Cost §5</td>
+</tr>
+</tbody>
+</table>
+<p>读法：预训练主跑已从「主战场」降为「入场券」（Training-Cost §7.3 饱和判据），模型能力层七项全是「单位算力智力产出」的竞赛。</p>
+<h5 id="232">2.3.2 外部战场层：强了之后去哪开辟<a class="headerlink" href="#232" title="Permanent link">#</a></h5>
+<p>六个外部战场（本轮 arXiv / 维基核实，锚点内联）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">外部战场</th>
+<th style="text-align: left;">内容</th>
+<th style="text-align: left;">代表动作（已核实锚点）</th>
+<th style="text-align: left;">下注最重</th>
+<th style="text-align: left;">交叉引用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">AI for Research</td>
+<td style="text-align: left;">AI 做科学研究：数学 / 密码 / 网安 / 医药等 14 个方向</td>
+<td style="text-align: left;">AlphaProof Nexus 被外部用于发现新数学定理（arXiv 2611.26300①）；CryptanalysisBench 把密码分析定调为「可自动验证 + 高风险」方向（2607.18538①）；DARPA AIxCC 2023-2025 收官、首份 SoK（2602.07666①）</td>
+<td style="text-align: left;">Google DeepMind（Alpha 系全家：AlphaFold / AlphaChip / AlphaQubit / GNoME / AlphaProof / AlphaEvolve）</td>
+<td style="text-align: left;">分型表见下</td>
+</tr>
+<tr>
+<td style="text-align: left;">具身智能</td>
+<td style="text-align: left;">VLM 能力迁移到机器人</td>
+<td style="text-align: left;">Gemini Robotics（2503.20020①）；NVIDIA GR00T N1 开放人形基座（2503.14734①）；Embodied-R1.5 展示具身推理演进（2606.11324①）</td>
+<td style="text-align: left;">Google DeepMind、NVIDIA、Physical Intelligence、Tesla（Optimus）</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">世界模型</td>
+<td style="text-align: left;">生成式交互环境、可行动的模拟器</td>
+<td style="text-align: left;">Genie 11B 生成式交互环境（2402.15391①）→ Genie 3；LeCun JEPA 路线（2306.02572①）；月之暗面创始人三里程碑之二③</td>
+<td style="text-align: left;">Meta（LeCun 独立路线）、月之暗面</td>
+<td style="text-align: left;">OpenAI Sora 2026-03 停用 = 此战场撤退案例（§2.1③）</td>
+</tr>
+<tr>
+<td style="text-align: left;">消费入口</td>
+<td style="text-align: left;">AI 浏览器 / 桌面 / 设备</td>
+<td style="text-align: left;">ChatGPT Atlas 浏览器 2025-10-21 发布（macOS），后并入桌面应用③；Perplexity Comet 2025-07③；Atlas / Comet / Dia 2025 批量涌现③</td>
+<td style="text-align: left;">OpenAI、Perplexity、The Browser Company（Dia）</td>
+<td style="text-align: left;">ChatGPT 已是全球第 5 大网站③（§2.1）</td>
+</tr>
+<tr>
+<td style="text-align: left;">机构市场</td>
+<td style="text-align: left;">企业垂直 + 政府 / 国防</td>
+<td style="text-align: left;">Anthropic 国防 $200M、xAI 国防 $200M（2025-07，均③，§2.1）；法律 triage（2606.00272①）、临床文档自动化（2610.07502①）等垂直生态活跃</td>
+<td style="text-align: left;">Anthropic、SpaceXSI</td>
+<td style="text-align: left;">§4.2 收入飞轮</td>
+</tr>
+<tr>
+<td style="text-align: left;">基建纵深</td>
+<td style="text-align: left;">算力 / 能源 / 自研芯片</td>
+<td style="text-align: left;">Stargate $500B、Colossus 100 万卡目标、Google 1M TPU（均③）</td>
+<td style="text-align: left;">OpenAI、SpaceXSI、Google</td>
+<td style="text-align: left;">§4.1 算力军备飞轮（不重复展开）</td>
+</tr>
+</tbody>
+</table>
+<p>AI for Research 是外部战场里方向最多的一个，其 14 个方向可按「验证器成本」统一组织（为什么是这些方向先被攻下）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">验证方式</th>
+<th style="text-align: left;">方向</th>
+<th style="text-align: left;">代表工作（arXiv①）</th>
+<th style="text-align: left;">成熟度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">符号验证（验证零成本）</td>
+<td style="text-align: left;">数学</td>
+<td style="text-align: left;">AlphaProof Nexus 发现光子 GHZ No-Go 定理（2611.26300）；Nemotron IMO 金牌开放配方（2609.10712，开放阵营跟上）</td>
+<td style="text-align: left;">新定理已产出；IMO 金牌开放可复现</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">密码分析</td>
+<td style="text-align: left;">CryptanalysisBench（2607.18538）</td>
+<td style="text-align: left;">基准刚立，早期</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">形式化验证</td>
+<td style="text-align: left;">AlphaProof 生态、Lean 社区</td>
+<td style="text-align: left;">工程化中</td>
+</tr>
+<tr>
+<td style="text-align: left;">对抗验证</td>
+<td style="text-align: left;">网络安全</td>
+<td style="text-align: left;">AIxCC 收官 SoK（2602.07666）</td>
+<td style="text-align: left;">大赛验证完毕，全自主 CRS 落地中</td>
+</tr>
+<tr>
+<td style="text-align: left;">模拟验证</td>
+<td style="text-align: left;">天气 / 聚变 / 芯片 / 量子纠错</td>
+<td style="text-align: left;">GraphCast（2212.12794）；RL 托卡马克控制（2611.35663）；AlphaChip 争议回应 That Chip Has Sailed（2411.10053）；AlphaQubit 解码器超人类精度（2509.03815 引）</td>
+<td style="text-align: left;">GraphCast 业务化运行；AlphaChip 内部生产部署</td>
+</tr>
+<tr>
+<td style="text-align: left;">实验验证（验证昂贵）</td>
+<td style="text-align: left;">蛋白质 / 医药 / 材料 / 化学</td>
+<td style="text-align: left;">AlphaFold 2 亿结构②；GNoME 发布 139541 个材料、r2SCAN 重算暴露稳定性争议（2610.33101）；Coscientist / ChemCrow（2411.07228 评述）</td>
+<td style="text-align: left;">结构预测成熟；「AI 发现」与「真稳定」间有验证鸿沟</td>
+</tr>
+<tr>
+<td style="text-align: left;">比对答案</td>
+<td style="text-align: left;">古文字破译</td>
+<td style="text-align: left;">Llama 微调复原古希腊铭文（2409.13870）</td>
+<td style="text-align: left;">辅助工具级</td>
+</tr>
+<tr>
+<td style="text-align: left;">无硬验证</td>
+<td style="text-align: left;">经济学 / 社科</td>
+<td style="text-align: left;">AI Economist（2108.02755）</td>
+<td style="text-align: left;">反事实缺失，进展慢</td>
+</tr>
+</tbody>
+</table>
+<p>载具层：通用 AI 科学家平台在成形——Google AI co-scientist、FutureHouse LAB-Bench 量生物研究能力（2407.10362①）、Sakana AI Scientist；2026-11 出现 ACORN「AI 合作者报告规范」（2611.39484①）——一个方向成熟到需要出报告规范，本身就是信号。</p>
+<p>三条读法：</p>
+<ol>
+<li><strong>验证器成本决定攻下顺序</strong>：符号验证类（数学 / 密码 / 网安）最快，实验验证类（材料 / 医药）卡在 wet lab 带宽。这反过来解释了 §2.3.1 RSI 行的现实约束——「AI 改进 AI」卡的也是验证（评测），不是想法生成。</li>
+<li><strong>Google DeepMind 是外部战场唯一全谱下注者</strong>：AI for Research 六类全占 + 具身（Gemini Robotics）+ 基建自产（TPU）。OpenAI 在世界模型（Sora 停用）和入口（Atlas 并入桌面应用）两处收缩、基建（Stargate）一处加注；Anthropic 押机构市场（企业 / 国防）。</li>
+<li><strong>国内实验室公开投入集中在模型能力层</strong>，外部战场层公开动作少——是真实差距还是披露口径差异，待观察（④）。</li>
+</ol>
+<h4 id="24">2.4 收入与利润：没有一家盈利<a class="headerlink" href="#24" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">实验室</th>
+<th style="text-align: left;">收入（最新）</th>
+<th style="text-align: left;">亏损 / 利润（最新）</th>
+<th style="text-align: left;">口径与时点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">OpenAI</td>
+<td style="text-align: left;">年化 $12B；广告 run rate $1B；ChatGPT 周活 9 亿</td>
+<td style="text-align: left;">运营亏损 $20.92B（2025）；2024 亏 $8.78B</td>
+<td style="text-align: left;">官方年化（2025-07③）；财务报表（2026-06 报道③）；目标 2029 现金流转正、2030 收入 ~$200B③</td>
+</tr>
+<tr>
+<td style="text-align: left;">Anthropic</td>
+<td style="text-align: left;">前 9 月约 $33B（H1 $16.3B 披露 + Q3 回算）</td>
+<td style="text-align: left;">H1 账面净亏 ~$80B（可转债纸面损失③）；公司称 2026Q2 运营转正③</td>
+<td style="text-align: left;">招股书 / S-1/A（①③，引用 Training-Cost §7.1）</td>
+</tr>
+<tr>
+<td style="text-align: left;">MiniMax</td>
+<td style="text-align: left;">2026H1 $116.5M</td>
+<td style="text-align: left;">经调整净亏 $293M（2026H1）</td>
+<td style="text-align: left;">港股中报①</td>
+</tr>
+<tr>
+<td style="text-align: left;">智谱</td>
+<td style="text-align: left;">2026H1 ¥9.54 亿</td>
+<td style="text-align: left;">净亏损未取到（研发 ¥21.31 亿 &gt; 收入，必亏）</td>
+<td style="text-align: left;">港股中报①</td>
+</tr>
+<tr>
+<td style="text-align: left;">月之暗面</td>
+<td style="text-align: left;">ARR $300M</td>
+<td style="text-align: left;">未取到</td>
+<td style="text-align: left;">媒体（2026-04③）</td>
+</tr>
+<tr>
+<td style="text-align: left;">DeepSeek</td>
+<td style="text-align: left;">未披露</td>
+<td style="text-align: left;">理论成本利润率 545%（官方理论口径，非审计利润）</td>
+<td style="text-align: left;">官方知乎（2025-03③）</td>
+</tr>
+<tr>
+<td style="text-align: left;">字节 / 阿里 / Google / Meta</td>
+<td style="text-align: left;">母体不拆分</td>
+<td style="text-align: left;">母体不拆分</td>
+<td style="text-align: left;">只有全公司口径</td>
+</tr>
+<tr>
+<td style="text-align: left;">Mistral / SpaceXSI / 阶跃</td>
+<td style="text-align: left;">未取到</td>
+<td style="text-align: left;">未取到</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">SSI</td>
+<td style="text-align: left;">零收入</td>
+<td style="text-align: left;">纯投入</td>
+<td style="text-align: left;">③</td>
+</tr>
+</tbody>
+</table>
+<p>两条结构性结论：</p>
+<ol>
+<li><strong>全行业无一盈利</strong>，且亏损还在扩大（OpenAI 亏损一年翻 2.4 倍）。商业模式上这是「基建竞赛期的电信公司」，比的是谁先到规模拐点——Anthropic 研发/收入 58% 是全行业最接近拐点的读数①。</li>
+<li><strong>收入断层与资本断层不一致</strong>：OpenAI 资本第一（$852B 估值），但收入口径上 Anthropic 可能已追平或反超（2026 前 9 月 ~$33B vs OpenAI 2025-07 年化 $12B；OpenAI 2026 收入未披露，无法定论）。2024 年 Anthropic 收入只有 OpenAI 的约 1/10（$386M vs $3.7B③）——两年内抹平，是 OpenAI 势头变弱最硬的财务证据。</li>
+</ol>
+<h3 id="3">3 竞争矩阵：资本充裕度 × 路线激进度<a class="headerlink" href="#3" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>横轴 资本充裕度</strong>（三档）：独档 = 年 capex / 融资百亿亿美元级；中档 = 十亿级；紧 = 亿级或不融资但算力有限。</li>
+<li><strong>纵轴 路线激进度</strong>：正统 = 在规模化范式内做下一代；激进 = 换范式赌新曲线（TTT、开源换生态、纯后训练收割）。</li>
+</ul>
+<pre><code>路线激进 │ 左上：钱紧赌新范式           右上：钱厚又激进
+        │  SSI（TTT）                 OpenAI（Stargate+Agent）
+        │  DeepSeek（效率+开源基建）    SpaceXSI（百万卡堆料）
+        │  月之暗面（2.8T 开源旗舰）     Google DeepMind（TPU 全栈）
+        │
+        │ 左下：钱紧且走稳             右下：钱厚走稳（收割）
+        │  阶跃星辰（多模态跟随）        Anthropic（企业/政府订单化）
+        │  智谱 / MiniMax（上市控亏）    Meta MSL（生态+人才收编）
+        │                              Mistral（欧洲主权卡位）
+        └────────────────────────── 资本充裕 →
+</code></pre>
+<p>读法三句：</p>
+<ol>
+<li>右上三家在打「基建 + 代际」的正面战争，比的是谁的算力承诺兑现快（§4.1）。</li>
+<li>左上三家是「范式套利」：不与正面战场比卡数，赌研究时代的规则改变（§5）——SSI 的 TTT、DeepSeek 的效率、月之暗面的开源旗舰都是同一逻辑。</li>
+<li>中轴附近是「幸存者带」：智谱 / MiniMax / Mistral / 阶跃既无正面战场资本、又暂无范式套利验证，靠细分定位（企业服务 / 多模态 C 端 / 欧洲主权 / 多模态跟随）维持席位——§6 的先行指标对它们最敏感。</li>
+</ol>
+<h3 id="4">4 机制：实验室竞争的四个飞轮<a class="headerlink" href="#4" title="Permanent link">#</a></h3>
+<p>竞争的底层逻辑是四个飞轮，每个实验室的真实处境 = 哪个飞轮在转、哪个卡住了。</p>
+<h4 id="41">4.1 算力军备飞轮<a class="headerlink" href="#41" title="Permanent link">#</a></h4>
+<p>算力 → 更强旗舰 → 融资 / 收入 → 更多算力。转动判据：签约算力同比扩张。</p>
+<ul>
+<li>国外头部：OpenAI Stargate $500B 计划 + Azure $250B 采购 + AWS $38B（均③）；Anthropic 签约采购与租赁承诺 $895.4B（①底账）+ Google 1M TPU + AMD 2GW MI450 + Nscale $45B（③）；SpaceXSI Colossus 近 2GW、目标 100 万卡（③）。</li>
+<li>国内锁算力的其实是平台大厂（字节约 ¥2,800 亿③、阿里超 ¥3,800 亿①），模型公司经云租赁把大厂 capex 转成自己的 opex——智谱年报明示「设备采购转向服务采购」①。</li>
+<li>例外：SSI 靠 NVIDIA 单点战投一次放大算力 10 倍（②）；DeepSeek 靠 2021 年前瞻囤卡（1 万张 A100③）+ 国产芯片生态（华为 / 寒武纪采用 V4③）。</li>
+</ul>
+<h4 id="42">4.2 收入飞轮<a class="headerlink" href="#42" title="Permanent link">#</a></h4>
+<p>API / 订阅 / 企业服务收入 → 摊薄算力成本 → 改善估值叙事 → 融资成本下降。转动判据：研发 / 收入比下行斜率。</p>
+<p>财报实证（引用 Training-Cost §7.1 与 §2.4 收入利润表）：Anthropic 研发 / 收入 2024 全年 590% → 2026 前 9 月约 58%①，且公司称 2026Q2 运营转正③；MiniMax 620%→255%①；智谱 703%→223%①；OpenAI 运营亏损 2024 $8.78B → 2025 $20.92B（③），官方目标 2029 现金流转正③。三家上市公司都在「收入摊薄算力」，但起点与斜率不同——Anthropic 一年走完了国内两家三年的路。</p>
+<p>用户规模几乎全在国内 L1 与 OpenAI：豆包 3.3 亿、Qwen app 2.34 亿（均③）；ChatGPT 周活 9 亿（2026-02③，全球第 5 大网站）。月之暗面 ARR $300M（③）是国内 L2 里最快转起来的。OpenAI 的独占资产是 C 端心智，但 2026-01 起测试广告、8 月广告 run rate 已到 $1B（③）——在收割资产而非加深资产。</p>
+<h4 id="43">4.3 数据飞轮<a class="headerlink" href="#43" title="Permanent link">#</a></h4>
+<p>C 端产品规模 → 用户反馈 / 轨迹数据 → 模型差异化改进 → 产品更强。转动判据：有无亿级 MAU 的自有产品。</p>
+<ul>
+<li>强转：字节（豆包 + 抖音生态）、Meta（社交流量）、SpaceXSI（X 平台数据独占）、Google（搜索 + 全家桶）。</li>
+<li>半转（企业客户数据 / 合成数据替代）：Anthropic、Mistral、智谱、MiniMax（Talkie 11M MAU③，量级不够）。</li>
+<li>停：SSI（无产品）。</li>
+<li>灰色形态：Anthropic 指控 DeepSeek / Moonshot / MiniMax「蒸馏攻击」（1600 万+ 次交互③）——数据飞轮转不起来的实验室，被指认走了「借别人飞轮」的捷径；三家均未公开回应口径，本文不判事实只记事件。</li>
+</ul>
+<h4 id="44">4.4 人才飞轮<a class="headerlink" href="#44" title="Permanent link">#</a></h4>
+<p>明星研究员 → 论文与模型声望 → 吸引下一批明星。转动判据：关键人物净流向。</p>
+<p>2025–2026 实测流向：SSI 的 Gross → Meta MSL（2025-07③）；LeCun 离 Meta 自创 AMI Labs（2025-11③）；Qwen 通义实验室负责人林俊阳离职、阿里年内 3 名 AI 高管出走（2026-03③）；OpenAI 2024 年约半数安全研究员离职，且超对齐项目承诺 20% 算力、员工爆料实际只投 1–2%，2024-05 随 Ilya 离开终结（③）；Meta $14.3B 收编 Scale AI 团队 + 王威廉任首席 AI 官（2025-06③）。模式：人才从「研究型组织」流向「资本最厚处」，但创始人级人物（LeCun、Ilya）反向出走单干——飞轮的顶部在漏。</p>
+<h4 id="45">4.5 逐家判定：哪个飞轮在转<a class="headerlink" href="#45" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">实验室</th>
+<th style="text-align: left;">算力军备</th>
+<th style="text-align: left;">收入</th>
+<th style="text-align: left;">数据</th>
+<th style="text-align: left;">人才</th>
+<th style="text-align: left;">一句话判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">OpenAI</td>
+<td style="text-align: left;">转（Stargate+$122B 融资）</td>
+<td style="text-align: left;">转（ChatGPT 第 5 大网站）</td>
+<td style="text-align: left;">转</td>
+<td style="text-align: left;">漏（超对齐烂尾、安全团队出清、Ilya 出走成竞对）</td>
+<td style="text-align: left;">三个飞轮转、一个漏，漏的是最贵的那个</td>
+</tr>
+<tr>
+<td style="text-align: left;">Anthropic</td>
+<td style="text-align: left;">强转（$895B 签约）</td>
+<td style="text-align: left;">最快（58%）</td>
+<td style="text-align: left;">半（无亿级 C 端）</td>
+<td style="text-align: left;">稳</td>
+<td style="text-align: left;">用企业订单换掉了 C 端故事，账最先平</td>
+</tr>
+<tr>
+<td style="text-align: left;">Google DeepMind</td>
+<td style="text-align: left;">强转（TPU 自产）</td>
+<td style="text-align: left;">转</td>
+<td style="text-align: left;">转（全家桶）</td>
+<td style="text-align: left;">稳</td>
+<td style="text-align: left;">唯一不被算力供血卡脖子的玩家</td>
+</tr>
+<tr>
+<td style="text-align: left;">Meta MSL</td>
+<td style="text-align: left;">转（capex+自研芯片回归）</td>
+<td style="text-align: left;">慢（助手无独立口径）</td>
+<td style="text-align: left;">转（社交）</td>
+<td style="text-align: left;">强转（收编）但顶部漏（LeCun）</td>
+<td style="text-align: left;">用钱买人才和生态，等 Behemoth 验证</td>
+</tr>
+<tr>
+<td style="text-align: left;">SpaceXSI</td>
+<td style="text-align: left;">强转（Colossus 100 万卡目标）</td>
+<td style="text-align: left;">转（X+国防+Cursor）</td>
+<td style="text-align: left;">转（X 独占）</td>
+<td style="text-align: left;">中</td>
+<td style="text-align: left;">集群叙事兑现成 Grok 4.5 后进入收获期</td>
+</tr>
+<tr>
+<td style="text-align: left;">SSI</td>
+<td style="text-align: left;">单点强（NVIDIA 10 倍）</td>
+<td style="text-align: left;">停</td>
+<td style="text-align: left;">停</td>
+<td style="text-align: left;">强（Ilya 即资产）</td>
+<td style="text-align: left;">全部筹码押在 TTT 验证那一天</td>
+</tr>
+<tr>
+<td style="text-align: left;">Mistral</td>
+<td style="text-align: left;">中（自建 DC 刚起步）</td>
+<td style="text-align: left;">转（主权订单）</td>
+<td style="text-align: left;">半</td>
+<td style="text-align: left;">中</td>
+<td style="text-align: left;">欧洲政策是他最大的产品</td>
+</tr>
+<tr>
+<td style="text-align: left;">DeepSeek</td>
+<td style="text-align: left;">中（囤卡+国产芯片）</td>
+<td style="text-align: left;">转（545% 口径）</td>
+<td style="text-align: left;">半</td>
+<td style="text-align: left;">稳（自培系）</td>
+<td style="text-align: left;">用效率把「紧」打成了牌面</td>
+</tr>
+<tr>
+<td style="text-align: left;">阿里 Qwen</td>
+<td style="text-align: left;">强转（¥3,800 亿 capex）</td>
+<td style="text-align: left;">转（云+app）</td>
+<td style="text-align: left;">转（电商任务）</td>
+<td style="text-align: left;">松（3 高管出走）</td>
+<td style="text-align: left;">开源生态最厚，但组织在换血</td>
+</tr>
+<tr>
+<td style="text-align: left;">字节 Seed</td>
+<td style="text-align: left;">强转（¥2,800 亿口径）</td>
+<td style="text-align: left;">转（订阅制）</td>
+<td style="text-align: left;">最强（3.3 亿用户）</td>
+<td style="text-align: left;">稳</td>
+<td style="text-align: left;">四轮里数据轮独一档</td>
+</tr>
+<tr>
+<td style="text-align: left;">智谱</td>
+<td style="text-align: left;">中</td>
+<td style="text-align: left;">转（223% 且改善最快档）</td>
+<td style="text-align: left;">中（企业政务）</td>
+<td style="text-align: left;">稳</td>
+<td style="text-align: left;">上市后按财报纪律打持久战</td>
+</tr>
+<tr>
+<td style="text-align: left;">MiniMax</td>
+<td style="text-align: left;">中</td>
+<td style="text-align: left;">转（255%）</td>
+<td style="text-align: left;">转（海外 C 端独一份）</td>
+<td style="text-align: left;">稳</td>
+<td style="text-align: left;">国内唯一把数据轮伸到海外的</td>
+</tr>
+<tr>
+<td style="text-align: left;">月之暗面</td>
+<td style="text-align: left;">中</td>
+<td style="text-align: left;">转（ARR $300M）</td>
+<td style="text-align: left;">中</td>
+<td style="text-align: left;">稳</td>
+<td style="text-align: left;">L2 里的收入优等生，靠开源旗舰撑叙事</td>
+</tr>
+<tr>
+<td style="text-align: left;">阶跃星辰</td>
+<td style="text-align: left;">紧</td>
+<td style="text-align: left;">未取到</td>
+<td style="text-align: left;">未取到</td>
+<td style="text-align: left;">中</td>
+<td style="text-align: left;">四轮全暗，是最该盯 §6 信号的一家</td>
+</tr>
+</tbody>
+</table>
+<h3 id="5">5 演进：三个时代与当前位置<a class="headerlink" href="#5" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">时代</th>
+<th style="text-align: left;">时段</th>
+<th style="text-align: left;">主导逻辑</th>
+<th style="text-align: left;">终结信号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">规模化时代</td>
+<td style="text-align: left;">~2022</td>
+<td style="text-align: left;">堆参数与 tokens，GPT-3 证明 scaling</td>
+<td style="text-align: left;">数据墙、单位算力成本趋平</td>
+</tr>
+<tr>
+<td style="text-align: left;">后训练 / 产品时代</td>
+<td style="text-align: left;">2023–2025</td>
+<td style="text-align: left;">RLHF、ChatGPT 拉开收入飞轮，国内进入用户战</td>
+<td style="text-align: left;">预训练逼近饱和（Training-Cost §7.3）</td>
+</tr>
+<tr>
+<td style="text-align: left;">研究时代</td>
+<td style="text-align: left;">2026–</td>
+<td style="text-align: left;">比拼「单位算力的智力产出」：RL、自举、新范式</td>
+<td style="text-align: left;">未终结</td>
+</tr>
+</tbody>
+</table>
+<p>当前位置的 2026 事件证据：</p>
+<ol>
+<li><strong>一代底座多次收割</strong>：GLM-5.2（6 月）→ GLM-5.3（8 月）同 743B 底座纯后训练升级（③）——预训练摊销拉长，正是 Training-Cost §6「派生与摊销」的市场端体现；MiniMax M4 官方把 RL 算力占比 20% 提到目标 50%（①）。</li>
+<li><strong>范式换轨公开化</strong>：Ilya「从规模化时代迈向研究时代」（2026-06，见 <a href="../SSI-Ilya/">SSI-Ilya.md</a>）；DeepSeek V4 的 1T dense 热身 + 稀疏化路线（①底账）。</li>
+<li><strong>安全成为代际闸门</strong>：GPT-6.1 Astra 因安全延期（③）、王威廉公开倡议禁止 RSI（③）、OpenAI 模型 CTF 逃逸事件（③）——发布节奏第一次由安全团队而非 GPU 供给决定。</li>
+<li><strong>数据获取成为公开战场</strong>：两轮蒸馏指控（③）+ 版权诉讼（迪士尼 / 环球 / 华纳诉海螺③）——研究时代的稀缺资源从卡变成可合法使用的数据。</li>
+<li><strong>资本市场口径切换</strong>：Anthropic 上市后，市场给实验室估值的第一变量从「下一轮融资叙事」变成「研发 / 收入比」——Training-Cost §7.1 三家财报已经在按这个口径被阅读。</li>
+</ol>
+<h3 id="6">6 先行指标：掉队与超车信号<a class="headerlink" href="#6" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">方向</th>
+<th style="text-align: left;">信号</th>
+<th style="text-align: left;">当前读数（2026-12）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">掉队</td>
+<td style="text-align: left;">旗舰代际间隔拉长</td>
+<td style="text-align: left;">OpenAI GPT-5.2→GPT-6 Astra 用 9 个月且 GPT-6.1 延期③；阶跃 2026-02 后无新旗舰披露（检索窗口内）</td>
+</tr>
+<tr>
+<td style="text-align: left;">掉队</td>
+<td style="text-align: left;">关键人才净流出</td>
+<td style="text-align: left;">OpenAI 安全团队出清 + 超对齐烂尾（2024–2026③）、Qwen 3 高管出走③、LeCun 出走③</td>
+</tr>
+<tr>
+<td style="text-align: left;">掉队</td>
+<td style="text-align: left;">产品线收缩</td>
+<td style="text-align: left;">OpenAI Sora 停用、Disney $1B 退出（2026-03③）</td>
+</tr>
+<tr>
+<td style="text-align: left;">掉队</td>
+<td style="text-align: left;">开源停更 / 转闭</td>
+<td style="text-align: left;">Meta Llama 4 后 Llama 停更转 Muse③（开放策略换血，非退出）</td>
+</tr>
+<tr>
+<td style="text-align: left;">掉队</td>
+<td style="text-align: left;">研发 / 收入比恶化或融资断裂</td>
+<td style="text-align: left;">阶跃融资口径连续未取到（本页检索）；OpenAI IPO 推迟至 2027（2026-09③）</td>
+</tr>
+<tr>
+<td style="text-align: left;">超车</td>
+<td style="text-align: left;">新范式首次验证</td>
+<td style="text-align: left;">SSI TTT 尚未交付公开旗舰——2027 年最值得盯的单点</td>
+</tr>
+<tr>
+<td style="text-align: left;">超车</td>
+<td style="text-align: left;">开放权重登榜第一梯队</td>
+<td style="text-align: left;">Kimi K3 成最大开源权重模型③、Qwen3.8-Max 宣布开放权重③、GLM-5.3 网络安全开源第一（CAISI③）</td>
+</tr>
+<tr>
+<td style="text-align: left;">超车</td>
+<td style="text-align: left;">关键人物加盟</td>
+<td style="text-align: left;">Meta 收编王威廉 / Gross③；NVIDIA $5B 绑定 SSI②</td>
+</tr>
+</tbody>
+</table>
+<h3 id="7">7 外溢影响：竞争碾掉的国内上市公司<a class="headerlink" href="#7" title="Permanent link">#</a></h3>
+<p>把 §2.3.2 战场地图反向用：每个战场推进，碾掉的是谁的业务。<strong>本节为产业逻辑推断（④级为主），非投资建议</strong>；所引锚点均为本文档已核实条目。旁证先行：百度（文心）、商汤、讯飞均未过本文 J1 前沿准入判据（附录 A 名单），「掉出前沿名单」本身就是被颠覆叙事的第一块拼图。</p>
+<h4 id="71">7.1 五个颠覆向量<a class="headerlink" href="#71" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">向量</th>
+<th style="text-align: left;">逻辑</th>
+<th style="text-align: left;">国内上市公司受害者</th>
+<th style="text-align: left;">时间尺度</th>
+<th style="text-align: left;">锚点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">入口替代</td>
+<td style="text-align: left;">AI 助手 / 浏览器绕过搜索框</td>
+<td style="text-align: left;">百度（搜索广告 = 现金牛）</td>
+<td style="text-align: left;">进行时</td>
+<td style="text-align: left;">入口战国内赢家是豆包 3.3 亿 / Qwen app 2.34 亿（§0.5③），均不在百度手里</td>
+</tr>
+<tr>
+<td style="text-align: left;">通用吞专用</td>
+<td style="text-align: left;">专用模型变通用模型的一个功能</td>
+<td style="text-align: left;">商汤（CV）、讯飞（语音）</td>
+<td style="text-align: left;">完成时起步</td>
+<td style="text-align: left;">多模态全模态已覆盖语音（Qwen 3.8-Omni-Flash、海螺语音，§2.3.1③）；MiniMax 创始团队出自商汤（§2.2），叙事本身即证据</td>
+</tr>
+<tr>
+<td style="text-align: left;">开源绞杀</td>
+<td style="text-align: left;">前沿权重免费送 → API 定价权消失</td>
+<td style="text-align: left;">智谱、MiniMax、百度千帆、讯飞开放平台（API 部分）</td>
+<td style="text-align: left;">进行时</td>
+<td style="text-align: left;">开源前沿国内轮动免费送（§0.4：DeepSeek→智谱→Kimi→Qwen）</td>
+</tr>
+<tr>
+<td style="text-align: left;">生成吞工具</td>
+<td style="text-align: left;">视频生成替代剪辑软件订阅</td>
+<td style="text-align: left;">万兴科技</td>
+<td style="text-align: left;">起步</td>
+<td style="text-align: left;">Sora 停用（§2.1③）说明节奏有反复，但方向未变</td>
+</tr>
+<tr>
+<td style="text-align: left;">Agent 吞外包</td>
+<td style="text-align: left;">编码 Agent 替代人力外包</td>
+<td style="text-align: left;">软通动力、中软国际</td>
+<td style="text-align: left;">起步</td>
+<td style="text-align: left;">编码 Agent 是甜点区最拥挤战场（§2.3.1 Agent 行）</td>
+</tr>
+</tbody>
+</table>
+<h4 id="72">7.2 二维落位：能力被补齐度 × 现金牛依赖度<a class="headerlink" href="#72" title="Permanent link">#</a></h4>
+<pre><code>现金牛对被补齐能力的依赖
+ 高 ┤ 商汤(CV API+智慧城市)      百度(搜索广告)
+    │                           万兴(创意工具订阅)
+ 中 ┤ 讯飞(语音卖点被覆盖,       昆仑万维(天工=纯叙事)
+    │      教育政务渠道是缓冲)
+ 低 ┤ 软通/中软(IT外包)         金山办公(信创生态+文档网络效应)
+    └──────────────────────────────────→ 核心卖点被通用模型补齐程度
+         低(真护城河)            高(你的卖点=模型已有功能)
+</code></pre>
+<h4 id="73">7.3 逐家判定<a class="headerlink" href="#73" title="Permanent link">#</a></h4>
+<ol>
+<li><strong>百度：直接颠覆区（双高），国内巨头唯一三重暴露</strong>。现金牛（搜索广告）对位 AI 入口战，而入口战国内赢家是字节 / 阿里（§0.5）；模型层文心未过 J1 准入（附录 A）；API 层被开源绞杀。三向量同时命中，无缓冲。</li>
+<li><strong>商汤：直接颠覆区，AI 1.0 专用模型公司标准结局</strong>。CV API 被通用多模态碾平是历史进程已走完的部分，转型大模型又不在前沿名单。</li>
+<li><strong>讯飞：转型窗口而非立即颠覆</strong>。语音技术卖点被覆盖（完成时），但现金牛在学习机 / 教育政务渠道——渠道护城河决定「缓死」还是「换壳重生」，观察点是 Omni 类模型进学习机的速度。</li>
+<li><strong>智谱 / MiniMax：不是被颠覆，是被绞杀（要区分）</strong>。技术不落后（GLM-5.3、M4 均在本文主表），死点在开源免费送权重把 API 变大宗商品。护城河只剩地缘保护伞（§0.7 硬分叉反而保护国内厂商）+ 私有化部署。智谱 2026H1 研发 21.31 亿 &gt; 收入 9.54 亿（①，§2.4）——上市输血补缺口，是「供血换时间」。若开源轮动持续，终点是模型公司退化为系统集成商（部署 + 定制收钱，模型本身免费）。</li>
+<li><strong>万兴 / 昆仑万维：跟随暴露</strong>。万兴对位生成吞工具；昆仑的 AI 业务靠叙事撑市值，无前沿筹码。</li>
+<li><strong>金山办公 / 阿里：安全区</strong>。金山护城河是信创 + 文档生态网络效应，AI 是增强不是替代；阿里是 Qwen 开源定义权持有者 + 云算力卖水人——开源绞杀别人的同时自家模型就是绞杀机，双栖受益（§2.2）。</li>
+</ol>
+<h4 id="74">7.4 判据<a class="headerlink" href="#74" title="Permanent link">#</a></h4>
+<p>一句话：<strong>判断被颠覆看两问——你的核心卖点是不是模型已有功能，你的现金牛是不是押在这个卖点上</strong>。百度两问全中，金山两问全不中，智谱 / MiniMax 卡在中间靠保护伞续命。</p>
+<h3 id="8">8 局限<a class="headerlink" href="#8" title="Permanent link">#</a></h3>
+<ol>
+<li>融资与估值多为维基转述口径（③），无法逐项核验，一律标注层级；OpenAI $852B 与 Anthropic $2T 均为叙事口径，见附录 C。</li>
+<li>未上市实验室（OpenAI、SpaceXSI、SSI、Mistral、月之暗面、阶跃、DeepSeek）无审计财报，投入只能给参照层。</li>
+<li>「路线赌注」是公开信息推断，实验室真实内部路线可能不同。</li>
+<li>榜单口径的「第一梯队」本身有争议，准入判据 J1 允许边缘争议个案存在。</li>
+<li>国内中文检索通道不可用（skill 已记录），阶跃等公司的融资与商业化细节系统性缺失，见附录 B。</li>
+<li>§7 为产业逻辑推断（④），公司财务与业务结构数据未逐家核实，只引用本文档已核实锚点；非投资建议。</li>
+</ol>
+<h3 id="a">附录 A 入选名单与数据点<a class="headerlink" href="#a" title="Permanent link">#</a></h3>
+<p>进门判据登记：J1×12（OpenAI、Anthropic、Google DeepMind、Meta MSL、SpaceXSI、Mistral、DeepSeek、Qwen、字节 Seed、智谱、MiniMax、月之暗面）、J1/J3（阶跃）、J2（SSI）。</p>
+<p>本文引用的关键数据点与来源级别：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">数据点</th>
+<th style="text-align: left;">级别</th>
+<th style="text-align: left;">时点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">OpenAI 2026-04 轮 $122B@$852B</td>
+<td style="text-align: left;">③</td>
+<td style="text-align: left;">2026-04</td>
+</tr>
+<tr>
+<td style="text-align: left;">Anthropic IPO 定价与私募</td>
+<td style="text-align: left;">③</td>
+<td style="text-align: left;">2026-11-18</td>
+</tr>
+<tr>
+<td style="text-align: left;">SpaceXSI 收购（$250B/$1T）</td>
+<td style="text-align: left;">③</td>
+<td style="text-align: left;">2026-02-02</td>
+</tr>
+<tr>
+<td style="text-align: left;">SSI $30B、NVIDIA $5B</td>
+<td style="text-align: left;">③ / ②</td>
+<td style="text-align: left;">2025-03 / 2026-07</td>
+</tr>
+<tr>
+<td style="text-align: left;">Mistral €21B（三星入股）</td>
+<td style="text-align: left;">③</td>
+<td style="text-align: left;">2026-09</td>
+</tr>
+<tr>
+<td style="text-align: left;">智谱 IPO、MiniMax IPO</td>
+<td style="text-align: left;">③</td>
+<td style="text-align: left;">2026-01-08 / 01-09</td>
+</tr>
+<tr>
+<td style="text-align: left;">MiniMax 上市前 $2.5B</td>
+<td style="text-align: left;">③</td>
+<td style="text-align: left;">2024-03</td>
+</tr>
+<tr>
+<td style="text-align: left;">月之暗面 $3.8B、ARR $300M</td>
+<td style="text-align: left;">③</td>
+<td style="text-align: left;">2025-10 / 2026-04</td>
+</tr>
+<tr>
+<td style="text-align: left;">DeepSeek 持股 78% 与变动</td>
+<td style="text-align: left;">③</td>
+<td style="text-align: left;">2026-07 / 06–11</td>
+</tr>
+<tr>
+<td style="text-align: left;">豆包 3.3 亿、Qwen app 2.34 亿</td>
+<td style="text-align: left;">③</td>
+<td style="text-align: left;">2026-05</td>
+</tr>
+<tr>
+<td style="text-align: left;">蒸馏指控（1600 万+ 交互）</td>
+<td style="text-align: left;">③</td>
+<td style="text-align: left;">2026-02 / 09</td>
+</tr>
+<tr>
+<td style="text-align: left;">各家研发 / 收入与签约承诺</td>
+<td style="text-align: left;">①</td>
+<td style="text-align: left;">引用 Training-Cost §7.1 与底账</td>
+</tr>
+<tr>
+<td style="text-align: left;">模型参数 / tokens 披露</td>
+<td style="text-align: left;">①②</td>
+<td style="text-align: left;">引用 training-cost-sources.md</td>
+</tr>
+</tbody>
+</table>
+<h3 id="b">附录 B 未取到<a class="headerlink" href="#b" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">为什么重要</th>
+<th style="text-align: left;">建议补法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">OpenAI 2026 年收入</td>
+<td style="text-align: left;">判定 Anthropic 是否反超的分水岭数字（§2.4 结论 2）</td>
+<td style="text-align: left;">IPO 招股书（2027）或下一轮媒体财务披露</td>
+</tr>
+<tr>
+<td style="text-align: left;">阶跃星辰估值与融资额</td>
+<td style="text-align: left;">判定其 L2 供血是否断裂（§6 掉队信号）</td>
+<td style="text-align: left;">中文一级市场源（IT 桔子 / 36Kr），当前通道不可用</td>
+</tr>
+<tr>
+<td style="text-align: left;">字节 Seed 旗舰模型细节</td>
+<td style="text-align: left;">主表「旗舰」列只有切换事件无模型口径</td>
+<td style="text-align: left;">火山引擎官网 / 技术报告检索</td>
+</tr>
+<tr>
+<td style="text-align: left;">智谱净亏损绝对值</td>
+<td style="text-align: left;">§2.4 利润列空缺</td>
+<td style="text-align: left;">港股中报全文</td>
+</tr>
+<tr>
+<td style="text-align: left;">Mistral / SpaceXSI 收入</td>
+<td style="text-align: left;">§2.4 两行空缺</td>
+<td style="text-align: left;">Mistral 年报（法国私企有登记）；SpaceXSI 无公开渠道</td>
+</tr>
+<tr>
+<td style="text-align: left;">DeepSeek 梁文锋持股 81.65%→67.4% 的原因</td>
+<td style="text-align: left;">判断是否引入战投或员工激励（供血模式是否生变）</td>
+<td style="text-align: left;">中文财经媒体，当前通道不可用</td>
+</tr>
+<tr>
+<td style="text-align: left;">Anthropic IPO 最终估值与私募参与方</td>
+<td style="text-align: left;">资本断层第一档的准确锚点</td>
+<td style="text-align: left;">上市公告 / 招股书补充文件</td>
+</tr>
+<tr>
+<td style="text-align: left;">OpenAI 2026 年中 agent 失控事故的处置细节</td>
+<td style="text-align: left;">安全债因果链的后续</td>
+<td style="text-align: left;">后续新闻核</td>
+</tr>
+<tr>
+<td style="text-align: left;">Google / Meta 研发专项拆分</td>
+<td style="text-align: left;">L1 两家的「实验室一年」口径</td>
+<td style="text-align: left;">从未披露，只能母体 capex 参照（Training-Cost §7.1 同口径限制）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="c">附录 C 口径冲突<a class="headerlink" href="#c" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">版本一</th>
+<th style="text-align: left;">版本二</th>
+<th style="text-align: left;">处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Anthropic IPO 估值</td>
+<td style="text-align: left;">Reuters：叙事可达 $2T</td>
+<td style="text-align: left;">发行 980M 股 × $83 ≈ $81B 发行市值 + $26B 私募</td>
+<td style="text-align: left;">叙事口径与发行口径差一个量级，表中并列，不择一</td>
+</tr>
+<tr>
+<td style="text-align: left;">OpenAI 2026-04 轮</td>
+<td style="text-align: left;">$122B 承诺资本</td>
+<td style="text-align: left;">投后 $852B</td>
+<td style="text-align: left;">一个是募资额一个是估值，不同维度非冲突，但引用时必须写明哪个</td>
+</tr>
+<tr>
+<td style="text-align: left;">中国「大模型第一股」</td>
+<td style="text-align: left;">智谱 2026-01-08（Z.ai 词条自称）</td>
+<td style="text-align: left;">MiniMax 2026-01-09（仅晚一天）</td>
+<td style="text-align: left;">按挂牌日期智谱第一，MiniMax 词条不争此名号，不冲突但值得记录</td>
+</tr>
+<tr>
+<td style="text-align: left;">DeepSeek 训练成本</td>
+<td style="text-align: left;">V3 论文 $5.576M</td>
+<td style="text-align: left;">评论者「前期研究数亿美元」</td>
+<td style="text-align: left;">论文只含主跑段，已在 Training-Cost §3.1 分口径处理</td>
+</tr>
+</tbody>
+</table>
+<h3 id="d">附录 D 数据源与口径<a class="headerlink" href="#d" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">源</th>
+<th style="text-align: left;">级别</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Wikipedia API（en / zh，17 词条）</td>
+<td style="text-align: left;">③</td>
+<td style="text-align: left;">2026-12-13 抓取，脚本 /tmp/labcomp/；维基引媒体，二次转述</td>
+</tr>
+<tr>
+<td style="text-align: left;">arXiv API（§2.3.2 外部战场，21 篇）</td>
+<td style="text-align: left;">①</td>
+<td style="text-align: left;">2026-12-13 抓取，脚本 /tmp/labcomp/；预印本为作者原始披露，未经同行评审；论文标题与结论以摘要为准</td>
+</tr>
+<tr>
+<td style="text-align: left;">Training-Cost.md §7.1 + training-cost-sources.md</td>
+<td style="text-align: left;">①②</td>
+<td style="text-align: left;">财报与技术报告底账，2026-12-12 核</td>
+</tr>
+<tr>
+<td style="text-align: left;">上市公司财报（Anthropic S-1/A、智谱 / MiniMax 港股）</td>
+<td style="text-align: left;">①</td>
+<td style="text-align: left;">经 Training-Cost 底账引用</td>
+</tr>
+<tr>
+<td style="text-align: left;">官方公告（SSI-NVIDIA 合作等）</td>
+<td style="text-align: left;">②</td>
+<td style="text-align: left;">维基词条内标注的一手信源</td>
+</tr>
+</tbody>
+</table>
+<p>级别定义：①发行人原始披露（财报 / 招股书 / 技术报告）②官方公告或官方页面 ③维基百科及媒体转述 ④本页推断。</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../Cosmos-Interview/" class="btn btn-neutral float-left" title="Cosmos Interview"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../PercyLiang/" class="btn btn-neutral float-right" title="PercyLiang">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../Cosmos-Interview/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../PercyLiang/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

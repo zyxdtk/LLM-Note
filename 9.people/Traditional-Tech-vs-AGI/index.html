@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Traditional Tech vs AGI - 大模型笔记</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../css/custom.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Traditional Tech vs AGI";
+        var mkdocs_page_input_path = "9.people/Traditional-Tech-vs-AGI.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> 大模型笔记
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Home</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">0.inbox</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../0.inbox/%5BRead%5D2025-04/">[Read]2025 04</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../0.inbox/%5BRead%5D2025-09/">[Read]2025 09</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../0.inbox/%5BRead%5D2026-01/">[Read]2026 01</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../0.inbox/%5BRead%5D2026-02/">[Read]2026 02</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../0.inbox/alg-interview-faq/">Alg interview faq</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">1.data</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../1.data/AI-Data-Landscape/">AI Data Landscape</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../1.data/Data-Companies/">Data Companies</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../1.data/Embodied-Data/">Embodied Data</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../1.data/data/">Data</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">2.compute</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../2.compute/Compute-Economics/">Compute Economics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../2.compute/GPU-Price/">GPU Price</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../2.compute/LLM-Pricing/">LLM Pricing</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../2.compute/Training-Cost/">Training Cost</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../2.compute/papers/">Papers</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">3.infra</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../3.infra/Env/">Env</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../3.infra/Inference/">Inference</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../3.infra/inference-perf-theory/">Inference perf theory</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../3.infra/train/">Train</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">4.model</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/">Index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/CodeLLM/">CodeLLM</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/Embedding/">Embedding</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/LongContext/">LongContext</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/MultiModalEmbedding/">MultiModalEmbedding</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/Ox-Alpha/">Ox Alpha</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/PhysicalAI/">PhysicalAI</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/PostTraining/">PostTraining</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/PreTraining/">PreTraining</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/ScalingEconomics/">ScalingEconomics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/ScalingLaws/">ScalingLaws</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/T2V/">T2V</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/TTT/">TTT</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/VLA/">VLA</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/VLM/">VLM</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">6.eval</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../6.eval/Benchmark/">Benchmark</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../6.eval/LLM-Judge/">LLM Judge</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../6.eval/LMM_Benchmark/">LMM Benchmark</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../6.eval/Metric/">Metric</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">7.product</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/Agent/">Agent</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/Context/">Context</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/Memory/">Memory</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/NovelGenerator/">NovelGenerator</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/Product/">Product</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/SelfEvolving/">SelfEvolving</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/VibeCoding/">VibeCoding</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">8.tutorial</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../8.tutorial/AGI-Feynman/">AGI Feynman</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../8.tutorial/PhysicalAI-Feynman/">PhysicalAI Feynman</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../8.tutorial/TTT-Feynman/">TTT Feynman</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">9.people</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../Cosmos-Interview/">Cosmos Interview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../Lab-Competition/">Lab Competition</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../PercyLiang/">PercyLiang</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../PhysicalAI-Landscape/">PhysicalAI Landscape</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../SSI-Ilya/">SSI Ilya</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Traditional Tech vs AGI</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#0">0 摘要</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#1">1 怎么读：六层结构与一条判据</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#11_agi">1.1 AGI 竞争是六个战场，不是一场排名</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#12">1.2 判据：这一层值不值得打</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#13">1.3 三个常见误判</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#14">1.4 可复用判据：一张排除表，加一张定位表</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#_1">排除表：三条任一命中，直接不做自建玩家</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#_2">定位表：六层 × 三个输入</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#_3">复制到别的公司</a>
+    </li>
+        </ul>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2">2 主表：京东在六层的实际位置</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#21">2.1 财务基准：先把自己的尺子量准</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#22">2.2 与前沿实验室的量级对照</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#23">2.3 六层落位的三条结论</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3">3 机制：价值为什么往「执行与负责」漂</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#31">3.1 三个瓶颈，都不在模型公司手里</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#32">3.2 三个不可替代资产 → 三个杠杆</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#33">3.3 投入矩阵：成本压缩幅度 × 独占性</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#34">3.4 单位经济学算例：一次客服会话</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#4">4 竞争格局：真威胁是入口</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#41">4.1 三种威胁排序</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#411">4.1.1 实测时间线：入口的威胁不是预测，是已经发生</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#412_discovery">4.1.2 窗口在哪：discovery 机制还没建成</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#42_agent_seo_agent">4.2 agent 时代的 SEO：把货架搬进 agent 的检索路径</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#5">5 时间窗口：三不做与三必做</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#51">5.1 三不做</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#52">5.2 三必做</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#53">5.3 窗口为什么是现在</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#6">6 先行指标：什么信号说明押错了</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#7_agent">7 自我检验：京东的大模型与个人 agent 动作</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#71">7.1 「做大模型」：三种动作，两种成立</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#72_agent">7.2 「做个人 agent」：三种动作，两种成立</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#73">7.3 资源优先级：把上两节的结果合成一张表</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#74">7.4 组织形态：集中与分散</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#8">8 六个主战场：成本回收测算与验收基准</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#80">8.0 读法：三条公式 + 一个口径约定</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#81">8.1 六环节落位：一张对照表</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#82">8.2 客服：已有算例，补门槛与验收</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#83">8.3 履约调度与风控：按损耗算，不按人力算</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#84">8.4 选品与商家运营：动作越标准，替换越彻底</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#85">8.5 导购：唯一不该按省钱算的环节</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#86">8.6 汇总：并进年度预算的一张表</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#9">9 局限</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#a">附录 A 财务与价格数据点</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#a1_sec_edgar_xbrlcik_000154980220-f">A.1 京东（SEC EDGAR XBRL，CIK 0001549802，20-F）</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#a2_token_pricing_2026-12-12md">A.2 Token 价格分档（pricing_2026-12-12.md 快照，本页分组）</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#b">附录 B 未取到</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#c">附录 C 口径冲突</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#d">附录 D 数据源与口径分级</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#d1_411_2026-12-13">D.1 §4.1.1 的一手来源（抓取日 2026-12-13）</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#e_618_11">附录 E 自查巡检模板：618 / 双 11 前扫一遍现有立项</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#e1">E.1 单项目巡检卡</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#e2">E.2 两种重病的判读</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#e3">E.3 汇总打表：三种处置 + 一张总账</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#e4">E.4 周期建议</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">大模型笔记</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">9.people</li>
+      <li class="breadcrumb-item active">Traditional Tech vs AGI</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h2 id="agi_2026-12">传统互联网公司怎么面对 AGI 竞争：以京东为例（2026-12）<a class="headerlink" href="#agi_2026-12" title="Permanent link">#</a></h2>
+<blockquote>
+<p>本文把「传统互联网公司 vs AGI」当作一个战略定位问题处理：先把 AGI 竞争拆成六层，再用财务口径判定哪些层不该打、哪些层是独档，最后给投入矩阵、可复用排除表与先行指标。
+§7 专章处理「京东也在做大模型、也在做个人 agent」这两个动作：拆成 A/B/C 三类逐一判定，并给资源优先级与组织分工。
+§8 把矩阵右上六环节拆成单位经济表 + 启动门槛 + 验收基准，可直接作为年度预算附件；附录 E 是一张六问立项巡检卡，用于暴露已落在第 7–8 格的项目。
+钱的账（单次 run / 一代前沿 / 年度投入横评）在 <a href="../../2.compute/Training-Cost/">Training-Cost.md</a> §0.2 与 §7.1，本文只引用不重算；token 价格用 <code>data/pricing/processed/pricing_2026-12-12.md</code> 快照现算；agent 电商的时间线为一手官方页面（§4.1.1，附录 D.1）。
+竞争主体层面的分析见 <a href="../Lab-Competition/">Lab-Competition.md</a>：那篇问「谁在打前沿」，这篇问「不打算当前沿的人该站哪」。</p>
+</blockquote>
+<hr />
+<h3 id="0">0 摘要<a class="headerlink" href="#0" title="Permanent link">#</a></h3>
+<ol>
+<li><strong>「面对 AGI 竞争」是伪命题</strong>。AGI 竞争不是一个排名榜，是六层结构；京东在 L0–L2 是客户而非玩家，在 L3 是参与者，在 L4–L5 是独档（§1.1）。</li>
+<li><strong>不打 L1 有硬财务判据</strong>：京东 2025 全年研发开支 $3,179M（SEC 20-F①），而一个前沿实验室一年的算力开销是 $3~14B④——把全公司研发预算全换成算力，才刚摸到中档实验室的下限，且一人不剩（§2.1）。</li>
+<li><strong>瓶颈已从「生成」漂到「责任、履约、上下文」</strong>。2026 年主流可用模型输入价中位 $0.40/M③，模型能力在商品化；剩下三件事都不在模型公司手里（§3.1）。</li>
+<li><strong>京东的三个不可替代资产</strong>：交易权、履约网络、私有行为数据——恰好对应 agent 的「手脚、时效参数、上下文」（§3.2）。</li>
+<li><strong>投入判据是二维矩阵</strong>：成本压缩幅度 × 独占性。客服落在右上角，既是主战场又是数据飞轮入口，主动砍人工座位比被动防守便宜一个数量级（§3.3、§3.4）。</li>
+<li><strong>真威胁不是模型更强，是模型公司变成购物入口——这条已从预测变成事实</strong>。2025-09-29 OpenAI + Stripe 上线 Instant Checkout 并开源 ACP：ChatGPT 内可直接下单、向商家抽佣、是否接入被列为排序因子；ACP 的自动发现机制至今未建成，这是 2026–2027 的占窗口期（§4.1.1、§4.1.2）。</li>
+<li><strong>2026–2027 是窗口</strong>。模型商品化 → 差异化全部回到场景与执行；窗口内先完成流程 agent 化的公司锁定五年成本优势，窗口关上之后同样的改造只能算追赶（§5）。</li>
+<li><strong>「做大模型」合不合理，取决于收口是模型还是业务</strong>。前沿自研（A）不成立，垂域模型（B）成立，能力储备（C）按期权封顶；「做个人 agent」同理：通用入口（A）不成立，自有闭环购物 agent（B）成立，被调用接口（C）必须做——判据是 §1.4 排除表，详见 §7。</li>
+<li><strong>资源顺序是先资产、再执行权、后能力</strong>。L5 资产可读化 → 交易执行权 → 开放接口 → 数据沉淀 → 专用模型 → 内部流程 agent 化；通用 C 端入口与前沿基础模型都在末尾（§7.3）。</li>
+<li><strong>六个战场不能用一把尺</strong>（§8）：客服与选品 / 商家运营按「替换人力」算，履约调度与风控按「损耗差」算，导购不按省钱算、按增量毛利算。硬套统一的 ROI 表会把增收型项目一律毙掉、把替换型项目一律放行——六本账要分开报；导购尤其要跟营销预算一起批，不该跟研发成本中心坐一张表。</li>
+</ol>
+<hr />
+<h3 id="1">1 怎么读：六层结构与一条判据<a class="headerlink" href="#1" title="Permanent link">#</a></h3>
+<h4 id="11_agi">1.1 AGI 竞争是六个战场，不是一场排名<a class="headerlink" href="#11_agi" title="Permanent link">#</a></h4>
+<p>按「谁在这层投入、门槛多高、能不能被替代」切六层。切分轴是技术栈位置，不是公司类型——同一家公司可以同时出现在多层。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">层</th>
+<th style="text-align: left;">做什么</th>
+<th style="text-align: left;">主要玩家</th>
+<th style="text-align: left;">资本门槛（量级）</th>
+<th style="text-align: left;">京东位置</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">L0 芯片与算力</td>
+<td style="text-align: left;">加速器、HBM、封装、数据中心</td>
+<td style="text-align: left;">NVIDIA、昇腾、寒武纪、云厂</td>
+<td style="text-align: left;">千亿美元级 capex</td>
+<td style="text-align: left;">客户</td>
+<td style="text-align: left;">Compute-Economics §5</td>
+</tr>
+<tr>
+<td style="text-align: left;">L1 基础模型</td>
+<td style="text-align: left;">前沿旗舰、开源权重</td>
+<td style="text-align: left;">OpenAI、Anthropic、Google、DeepSeek、阿里、字节</td>
+<td style="text-align: left;">单代 $0.1~0.6B；一家一年 $3~14B</td>
+<td style="text-align: left;">放弃</td>
+<td style="text-align: left;">Training-Cost §0.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">L2 推理与云</td>
+<td style="text-align: left;">万卡调度、MaaS 计费</td>
+<td style="text-align: left;">阿里云、火山、华为云、京东云</td>
+<td style="text-align: left;">万卡起步</td>
+<td style="text-align: left;">半个（混合，不自建超大集群）</td>
+<td style="text-align: left;">Compute-Economics §7.1</td>
+</tr>
+<tr>
+<td style="text-align: left;">L3 Agent 框架</td>
+<td style="text-align: left;">工作流、工具调用、评测</td>
+<td style="text-align: left;">各家自造，无垄断者</td>
+<td style="text-align: left;">无资本门槛，拼工程密度</td>
+<td style="text-align: left;">参与者，主战场之一</td>
+<td style="text-align: left;">§3.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">L4 垂直场景</td>
+<td style="text-align: left;">行业流程、私有数据、责任承担</td>
+<td style="text-align: left;">无全国性玩家</td>
+<td style="text-align: left;">拼闭环深度</td>
+<td style="text-align: left;">强，核心</td>
+<td style="text-align: left;">§3.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">L5 履约与执行</td>
+<td style="text-align: left;">仓、配、安装、售后、赔付</td>
+<td style="text-align: left;">无对手（重资产）</td>
+<td style="text-align: left;">拼网络密度与年限</td>
+<td style="text-align: left;">独档</td>
+<td style="text-align: left;">§3.2</td>
+</tr>
+</tbody>
+</table>
+<p>读这张表的第一件事：<strong>L1 的门槛是「每年重赌一次」，不是「一次性买票」</strong>。一次 run 只要 $16~60M④，但一代前沿是 $0.1~0.6B，一家实验室一年 $3~14B，且代际间隔 9~12 个月——赌输一次就不在牌桌上。用一次性投入的直觉理解 L1，是这类讨论最常见的错。</p>
+<h4 id="12">1.2 判据：这一层值不值得打<a class="headerlink" href="#12" title="Permanent link">#</a></h4>
+<p>一个层值不值得自己打，只看两个乘数：</p>
+<pre><code>                你的可动用资本
+期望值符号 ≈ ────────────────────── × 你的资产在这一层是否稀缺
+              该层年度维持成本
+</code></pre>
+<ul>
+<li>第一项 &lt; 1 且该层是「每年重赌」型 → 打不赢，做客户更划算。</li>
+<li>第二项 = 0（你的资产在这层不稀缺）→ 即使有钱也只是买一张同质化的票。</li>
+</ul>
+<p>用这个式子算 L1：分子是集团年度研发 $3.18B①，分母是中档实验室年度算力 $3~14B④ → 比值 0.23~1.06。也就是说，<strong>要打 L1，得把全部研发预算换成算力，且放弃所有应用层工作</strong>。第二项同时为 0——京东没有独特的算法资产。两个乘数都不利，结论明确。</p>
+<p>同一式子算 L4：分子是对该场景的投入（数量级 $10~100M），分母是小得多——第二项接近 1，因为私有交易数据与执行权只有它有。<strong>同样的钱放在 L4 是 20~100 倍的有效杠杆</strong>。</p>
+<h4 id="13">1.3 三个常见误判<a class="headerlink" href="#13" title="Permanent link">#</a></h4>
+<ol>
+<li><strong>把 AGI 当单一赛道</strong>。表现为问「我们的模型排第几」。真实情况是排名只在 L1 有意义，L4 没有排名，只有闭环深度。</li>
+<li><strong>把模型能力当产品能力</strong>。模型能生成答案，不能承担错误。to C 交易里，「谁赔」比「谁答得漂亮」值钱得多。</li>
+<li><strong>把 capex 当竞争力</strong>。字节 AI 投入约 ¥2,800 亿、阿里资本开支超 ¥3,800 亿④，那是全公司 capex 口径，含基建与折旧；与「研发训练专项」不是一本账（口径陷阱见附录 C）。</li>
+</ol>
+<h4 id="14">1.4 可复用判据：一张排除表，加一张定位表<a class="headerlink" href="#14" title="Permanent link">#</a></h4>
+<p>§1.2 的公式要落成可以开会用的东西。做法是<strong>先排除、再定位</strong>，不要一上来算 ROI。</p>
+<h5 id="_1">排除表：三条任一命中，直接不做自建玩家<a class="headerlink" href="#_1" title="Permanent link">#</a></h5>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">规则</th>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">R1 该层是「每年重赌」型，且年度维持成本 &gt; 你可动用资本</td>
+<td style="text-align: left;">打不赢且不能输</td>
+<td style="text-align: left;">做客户，不自建</td>
+</tr>
+<tr>
+<td style="text-align: left;">R2 你的资产在这一层不稀缺（别人也买得到同样的东西）</td>
+<td style="text-align: left;">花钱只买到同质化</td>
+<td style="text-align: left;">买最优询价，不自建</td>
+</tr>
+<tr>
+<td style="text-align: left;">R3 该层与你的现金流之间没有闭环路径</td>
+<td style="text-align: left;">技术叙事换利润</td>
+<td style="text-align: left;">不做，或只做小额期权</td>
+</tr>
+</tbody>
+</table>
+<p>R1 是硬约束：不是「钱紧」，是<strong>结构性打不赢</strong>——因为你要在同一笔钱里同时支付「重赌成本」和「原本的生意」。
+R2 是最省钱的规则：只要承认不稀缺，省下的就是自建团队整年的工资。
+R3 防叙事漂移：技术不能被用来说明利润时，它的估值只能靠预算大战支撑。</p>
+<h5 id="_2">定位表：六层 × 三个输入<a class="headerlink" href="#_2" title="Permanent link">#</a></h5>
+<p>对京东（可动用资本按 §2.1 全集团研发 $3.18B①为上限、净利润为下界）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">层</th>
+<th style="text-align: center;">R1 是否触发</th>
+<th style="text-align: center;">R2 是否触发</th>
+<th style="text-align: center;">R3 是否触发</th>
+<th style="text-align: left;">输出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">L0 芯片与算力</td>
+<td style="text-align: center;">是</td>
+<td style="text-align: center;">是</td>
+<td style="text-align: center;">否</td>
+<td style="text-align: left;">租用 + 供应商多元化</td>
+</tr>
+<tr>
+<td style="text-align: left;">L1 前沿基础模型</td>
+<td style="text-align: center;">是</td>
+<td style="text-align: center;">是</td>
+<td style="text-align: center;">是</td>
+<td style="text-align: left;">不做自建旗舰</td>
+</tr>
+<tr>
+<td style="text-align: left;">L2 推理与云</td>
+<td style="text-align: center;">否（存量资产）</td>
+<td style="text-align: center;">是</td>
+<td style="text-align: center;">否</td>
+<td style="text-align: left;">保留存量做推理承载，不新建超大集群</td>
+</tr>
+<tr>
+<td style="text-align: left;">L3 Agent 编排与评测</td>
+<td style="text-align: center;">否</td>
+<td style="text-align: center;">否（工程密度稀缺）</td>
+<td style="text-align: center;">否</td>
+<td style="text-align: left;"><strong>自建</strong>，主战场</td>
+</tr>
+<tr>
+<td style="text-align: left;">L4 垂直场景模型</td>
+<td style="text-align: center;">否</td>
+<td style="text-align: center;">否（私有数据稀缺）</td>
+<td style="text-align: center;">否</td>
+<td style="text-align: left;"><strong>自建</strong>，基于开源基座</td>
+</tr>
+<tr>
+<td style="text-align: left;">L5 履约与执行</td>
+<td style="text-align: center;">否</td>
+<td style="text-align: center;">否（网络独档）</td>
+<td style="text-align: center;">否</td>
+<td style="text-align: left;"><strong>资产化开放</strong>，当 API 卖</td>
+</tr>
+</tbody>
+</table>
+<p>读法一：<strong>L1 是三条同时命中的唯一一层</strong>——这是「不做」判定的强度，不是「暂不做」。读法二：L4 与 L1 经常被同一句「我们要做大模型」覆盖，但它们的排除项完全不同（详见 §7.1）。读法三：L5 的动作不是「自建」而是「开放/封装」，即把已有资产变成可被 agent 调用的接口——这是唯一一层「不投入也能出问题」的地方（资产闲置）。</p>
+<h5 id="_3">复制到别的公司<a class="headerlink" href="#_3" title="Permanent link">#</a></h5>
+<p>判据的外输入只有两个数：该层的年度维持成本、本公司的可动用资本。前者可从供应链报价直接拿到（算力、模型 API、人力）；后者看最近一期年报的研发费用与净利润。把京东换成任何一家非模型公司，表的 R1–R3 判定会自己在哪一行不同的地方给出不同结果——<strong>例如一家净利率 25% 的软件公司 R3 可能比 R1 更早触发</strong>。这是这张表的复用方式。</p>
+<hr />
+<h3 id="2">2 主表：京东在六层的实际位置<a class="headerlink" href="#2" title="Permanent link">#</a></h3>
+<h4 id="21">2.1 财务基准：先把自己的尺子量准<a class="headerlink" href="#21" title="Permanent link">#</a></h4>
+<p>一手数据全部取自 SEC EDGAR XBRL（JD.com, CIK 0001549802，20-F 年报，①）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">财年</th>
+<th style="text-align: right;">营收 $B</th>
+<th style="text-align: right;">研发开支 $M</th>
+<th style="text-align: right;">净利润 $M</th>
+<th style="text-align: right;">研发/收入</th>
+<th style="text-align: right;">净利率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">2023</td>
+<td style="text-align: right;">152</td>
+<td style="text-align: right;">2,309</td>
+<td style="text-align: right;">3,275</td>
+<td style="text-align: right;">1.5%</td>
+<td style="text-align: right;">2.2%</td>
+</tr>
+<tr>
+<td style="text-align: left;">2024</td>
+<td style="text-align: right;">158</td>
+<td style="text-align: right;">2,333</td>
+<td style="text-align: right;">6,118</td>
+<td style="text-align: right;">1.5%</td>
+<td style="text-align: right;">3.9%</td>
+</tr>
+<tr>
+<td style="text-align: left;">2025</td>
+<td style="text-align: right;">187</td>
+<td style="text-align: right;">3,179</td>
+<td style="text-align: right;">3,309</td>
+<td style="text-align: right;">1.7%</td>
+<td style="text-align: right;">1.8%</td>
+</tr>
+</tbody>
+</table>
+<p>两个读数：</p>
+<ul>
+<li><strong>研发总额 ≈ 一年净利润</strong>。2025 年研发 $3,179M、净利润 $3,309M，比值 0.96。这意味着任何「自研旗舰」的提案，本质是要求把全年利润全押进去，且不产生当期收入。</li>
+<li><strong>净利率是 2% 量级的生意</strong>。它靠的是周转与规模，不是毛利率。这类生意对「成本曲线」的敏感度远高于对「技术叙事」的敏感度——这决定了 AGI 在这里的正确用法是<strong>降本</strong>，不是<strong>造模型</strong>。</li>
+</ul>
+<h4 id="22">2.2 与前沿实验室的量级对照<a class="headerlink" href="#22" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">口径</th>
+<th style="text-align: left;">金额</th>
+<th style="text-align: left;">京东的对应物</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">一次预训练 run（开源前沿，2026）</td>
+<td style="text-align: left;">$16~60M④</td>
+<td style="text-align: left;">相当于 2025 研发的 0.5%~1.9%</td>
+</tr>
+<tr>
+<td style="text-align: left;">一代前沿（含 RL/自举/评测）</td>
+<td style="text-align: left;">$0.1~0.6B④</td>
+<td style="text-align: left;">相当于 2025 净利润的 3%~18%</td>
+</tr>
+<tr>
+<td style="text-align: left;">一家实验室一年（全部算力）</td>
+<td style="text-align: left;">$3~14B④</td>
+<td style="text-align: left;">相当于京东全年研发（$3.18B）的 1~4.4 倍</td>
+</tr>
+<tr>
+<td style="text-align: left;">Anthropic 2026 年化研发</td>
+<td style="text-align: left;">约 $25~30B④</td>
+<td style="text-align: left;">京东全年研发的 8~9 倍，且只做模型</td>
+</tr>
+<tr>
+<td style="text-align: left;">字节 AI 总投入 / 阿里 capex</td>
+<td style="text-align: left;">¥2,800 亿 / ¥3,800 亿④</td>
+<td style="text-align: left;">全公司 capex，不与研发专项同口径</td>
+</tr>
+</tbody>
+</table>
+<p>这张表要读出的不是「京东钱少」，而是<strong>量级不匹配</strong>：京东的研发预算与「一个实验室的算力开销下限」同量级，而对方把这份钱只花在造模型上、另有收入飞轮供血（Lab-Competition §4.2）。在这种结构下进入 L1，是用 2% 净利率的现金流去补贴 100% 投入的军备竞赛。</p>
+<h4 id="23">2.3 六层落位的三条结论<a class="headerlink" href="#23" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">层</th>
+<th style="text-align: left;">判定</th>
+<th style="text-align: left;">动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">L0 / L1</td>
+<td style="text-align: left;">客户</td>
+<td style="text-align: left;">买最便宜的 token，不做旗舰自研；垂直小模型可做，但不是「基础模型」</td>
+</tr>
+<tr>
+<td style="text-align: left;">L2</td>
+<td style="text-align: left;">半个玩家</td>
+<td style="text-align: left;">存量云资源做推理承载，不为 AI 新建超大集群</td>
+</tr>
+<tr>
+<td style="text-align: left;">L3</td>
+<td style="text-align: left;">参与者</td>
+<td style="text-align: left;">自建 agent 编排与评测，这是唯一「不投就掉队」的层</td>
+</tr>
+<tr>
+<td style="text-align: left;">L4</td>
+<td style="text-align: left;">主场</td>
+<td style="text-align: left;">把交易权交给 agent，让决策闭环</td>
+</tr>
+<tr>
+<td style="text-align: left;">L5</td>
+<td style="text-align: left;">独档</td>
+<td style="text-align: left;">时效作为可调用参数开放给 agent</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="3">3 机制：价值为什么往「执行与负责」漂<a class="headerlink" href="#3" title="Permanent link">#</a></h3>
+<h4 id="31">3.1 三个瓶颈，都不在模型公司手里<a class="headerlink" href="#31" title="Permanent link">#</a></h4>
+<p>2024–2025 的瓶颈是「能不能生成对的东西」。2026 年这个瓶颈基本过去了，证据是价格：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">分档（本页按模型名分组，③快照 2026-12-12）</th>
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">输入 $/M 中位</th>
+<th style="text-align: right;">最低</th>
+<th style="text-align: right;">最高</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">闭源前沿档（GPT-6/Astra、Claude Opus-5/Fable-5、Mythos）</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">8.00</td>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">30.00</td>
+</tr>
+<tr>
+<td style="text-align: left;">中端通用档（其余非 batch 条目）</td>
+<td style="text-align: right;">133</td>
+<td style="text-align: right;">0.40</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">21.00</td>
+</tr>
+<tr>
+<td style="text-align: left;">国产与开源档（GLM、Qwen、Kimi、DeepSeek、MiniMax）</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">0.30</td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">4.00</td>
+</tr>
+<tr>
+<td style="text-align: left;">batch 全量</td>
+<td style="text-align: right;">76</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">0.02</td>
+<td style="text-align: right;">15.00</td>
+</tr>
+</tbody>
+</table>
+<p>参照点：2023-03 GPT-4 公开定价 $30/M 输入、$60/M 输出①。三年降了一个数量级以上，中端档已经到「够用且便宜」区间。</p>
+<p>口径提醒：四档的档内方差都很大（前沿档 $0.10~30、国产档 $0.01~4.00），因为同一档里混着上一代旗舰与当期小模型。<strong>中位数只用来标量级，不能用来比单条模型贵不贵</strong>；跨厂商比价时逐条取数，见附录 A.2。</p>
+<p>于是瓶颈换成三件事：</p>
+<ol>
+<li><strong>责任</strong>——谁承担错误的后果。模型能写「这笔退货该批」，承担不了批错的成本。</li>
+<li><strong>履约</strong>——谁保证执行真的到位。「48 小时送到、送不到赔付」只有对物理网络负责的主体能给。</li>
+<li><strong>上下文</strong>——谁掌握没公开的信息。订单历史、退货理由、客服对话、商品参数，通用模型拿不到。</li>
+</ol>
+<p>三件事的共同点：它们都是<strong>组织能力</strong>，不是<strong>模型能力</strong>。这决定了价值分配会在 AGI 时代往「最后一段」漂——不是模型有多强，是谁能对结果负责。</p>
+<h4 id="32">3.2 三个不可替代资产 → 三个杠杆<a class="headerlink" href="#32" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">资产</th>
+<th style="text-align: left;">物理形态</th>
+<th style="text-align: left;">agent 时代的角色</th>
+<th style="text-align: left;">杠杆动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">交易闭环</td>
+<td style="text-align: left;">下单、支付、退款、改派、售后权限</td>
+<td style="text-align: left;"><strong>手脚</strong></td>
+<td style="text-align: left;">让 agent 有权执行，不只是给建议</td>
+</tr>
+<tr>
+<td style="text-align: left;">履约网络</td>
+<td style="text-align: left;">仓、配、时效承诺、赔付规则</td>
+<td style="text-align: left;"><strong>确定性参数</strong></td>
+<td style="text-align: left;">把时效做成 agent 可调用字段</td>
+</tr>
+<tr>
+<td style="text-align: left;">私有行为数据</td>
+<td style="text-align: left;">搜-逛-加购-退货-客服全链路</td>
+<td style="text-align: left;"><strong>上下文</strong></td>
+<td style="text-align: left;">沉淀为可检索的知识与专用模型</td>
+</tr>
+</tbody>
+</table>
+<p>第一条最容易被低估。多数公司的 agent 停在「给建议」，因为它的 agent 没有交易权；有交易权的 agent 才能闭环。这个差距在体验上是数量级的，不是百分比的。</p>
+<p>第三条是唯一有窗口期的。通用模型今年拿不到内部数据，明年也拿不到，但如果自己不沉淀，五年后它就是一堆日志。</p>
+<h4 id="33">3.3 投入矩阵：成本压缩幅度 × 独占性<a class="headerlink" href="#33" title="Permanent link">#</a></h4>
+<p>横轴 = AGI 对该环节成本的压缩幅度；纵轴 = 该环节是否有独占数据或执行权。</p>
+<pre><code>高压缩 │  左上：纯成本出清              右上：主战场
+       │  买 API，不投研发              客服、导购、履约调度、
+       │  文案 / 代码 / BI / 翻译        风控、选品、商家运营
+       │
+低压缩 │  左下：不管                    右下：护城河，别用 AGI 乱动
+       │                              仓储自动化、供应链金融
+       └──────────────────────────────────────────────
+            无独占                        有独占
+</code></pre>
+<p>投入顺序：<strong>右上 &gt; 右下（保护）&gt; 左上（买便宜的）&gt; 左下（放弃）</strong>。</p>
+<p>两个读法：</p>
+<ul>
+<li>左上不是「不投」，是「不自己造」。买最便宜的中端模型（$0.3~0.4/M③）即可，自研在这格是纯浪费。</li>
+<li>右下不是「不碰」，是「别用通用模型替换掉已验证的机制」。仓储调度与供应链金融的正确做法是增强，不是重写。</li>
+</ul>
+<h4 id="34">3.4 单位经济学算例：一次客服会话<a class="headerlink" href="#34" title="Permanent link">#</a></h4>
+<p>客服落在右上角，值得单独算一笔（本页粗算④，假设明列）：</p>
+<p>假设：一次会话 8 轮；每轮系统提示含订单与商品上下文 2,000 tokens、用户输入 80 tokens；模型输出 250 tokens；中端模型 $0.40/M 输入、$2.00/M 输出（③中位档）。</p>
+<pre><code>token 量：输入 8 × 2,080 ≈ 16.6K；输出 8 × 250 = 2K
+模型成本：16.6K/1M × $0.40 + 2K/1M × $2.00 = $0.0067 + $0.0040 = $0.0107 ≈ ¥0.077
+人工成本：月薪 ¥6,000 × 社保系数 1.3 ÷ (21.75 工作日 × 200 会话/日) ≈ ¥1.79
+</code></pre>
+<p>单会话比值约 23 倍。若 agent 自助解决率为 60%、其余转人工：</p>
+<pre><code>0.077 + 0.4 × 1.79 = ¥0.79/会话，较全人工降 56%
+</code></pre>
+<p>这个算例的作用不是给出精确数，而是标定「成本压缩幅度」这一轴：客服是<strong>一个数量级</strong>的压缩，所以它在矩阵右上的横轴端点是最高那档。同一份钱投在这里的回收期以月计，投在 L1 以「代」计。</p>
+<hr />
+<h3 id="4">4 竞争格局：真威胁是入口<a class="headerlink" href="#4" title="Permanent link">#</a></h3>
+<h4 id="41">4.1 三种威胁排序<a class="headerlink" href="#41" title="Permanent link">#</a></h4>
+<p>按危险程度排，不按讨论热度排：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">排序</th>
+<th style="text-align: left;">威胁</th>
+<th style="text-align: left;">机制</th>
+<th style="text-align: left;">状态（2026-12 实测，见 §4.1.1）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">模型公司成为购物入口</td>
+<td style="text-align: left;">用户对 agent 说需求，交易在你这里完成、意图在它那里产生</td>
+<td style="text-align: left;"><strong>已坐实</strong>：2025-09-29 起 ChatGPT 内可直接下单，且对商家抽佣①</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">Agent 吞掉搜索与 APP 时长</td>
+<td style="text-align: left;">入口从「打开 APP 搜」变成「对一个 agent 说」</td>
+<td style="text-align: left;">未到临界，但协议层已经铺好①</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">模型能力被对手直接买到</td>
+<td style="text-align: left;">中端模型 $0.3/M③，能力可平价获得</td>
+<td style="text-align: left;">不是威胁：能力平价对场景持有者有利</td>
+</tr>
+</tbody>
+</table>
+<p>第 1 条是唯一结构性的威胁。它的后果不是「少卖货」，而是<strong>身份降级</strong>：从面向消费者的品牌，变成面向 agent 的供应链——就像今天的内容平台变成搜索引擎的原料供应商。而且这次降级还附带一个新条款：<strong>入口方对成交抽佣</strong>。</p>
+<h5 id="411">4.1.1 实测时间线：入口的威胁不是预测，是已经发生<a class="headerlink" href="#411" title="Permanent link">#</a></h5>
+<p>全部为官方一手页面①，抓取时间 2026-12-13：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">时间</th>
+<th style="text-align: left;">主体</th>
+<th style="text-align: left;">动作</th>
+<th style="text-align: left;">关键条款</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">2024-11-25</td>
+<td style="text-align: left;">Anthropic</td>
+<td style="text-align: left;">开源 Model Context Protocol</td>
+<td style="text-align: left;">统一「agent 接企业数据源」的协议层</td>
+</tr>
+<tr>
+<td style="text-align: left;">2025-09</td>
+<td style="text-align: left;">Google Cloud</td>
+<td style="text-align: left;">发布 Agent Payments Protocol (AP2)</td>
+<td style="text-align: left;">Intent Mandate / Cart Mandate；支持「委托式购买」（人不在场，agent 达条件即自动成交）；合作方含 Stripe、PayPal、Ant International 等</td>
+</tr>
+<tr>
+<td style="text-align: left;">2025-09-29</td>
+<td style="text-align: left;">OpenAI + Stripe</td>
+<td style="text-align: left;">上线 Instant Checkout，并开源 Agentic Commerce Protocol</td>
+<td style="text-align: left;">美国 ChatGPT 免费/Plus/Pro 用户可直接向美国 Etsy 卖家购买；百万级 Shopify 商户（Glossier、SKIMS、Spanx、Vuori）随后接入；<strong>商家按成交付小额费用</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">2026-11—12</td>
+<td style="text-align: left;">OpenAI</td>
+<td style="text-align: left;">Business Plugins 全面铺开</td>
+<td style="text-align: left;">55 个企业插件，含 <strong>Shopify、Salesforce、Stripe、DocuSign、Atlassian、Canva</strong>，ChatGPT 企业账号内可直接调用</td>
+</tr>
+</tbody>
+</table>
+<p>原文给判断提供最硬的三句话①：</p>
+<ol>
+<li><strong>「ChatGPT doesn't just help you find what to buy, it also helps you buy it」</strong> ——官方自己把定位写清楚了：不止导购，直接成交。</li>
+<li><strong>「Merchants pay a small fee on completed purchases」</strong> ——入口方抽佣，交易利润被分走一层。</li>
+<li><strong>「…whether Instant Checkout is enabled…」被列为同款多商家排序的考虑因素</strong> ——接不接入，影响你在结果里的位置。<strong>这就是 agent 时代的 SEO 的第一份成文规则。</strong></li>
+</ol>
+<p>一个反向细节要同时记录：ACP 把商家定义为 merchant of record，客户关系和售后归商家；即当前阶段 OpenAI 要的是「入口 + 抽佣」，还不想担「零售责任」。这与 §3.1 的判断一致——责任与履约这段，模型公司目前仍不碰。</p>
+<h5 id="412_discovery">4.1.2 窗口在哪：discovery 机制还没建成<a class="headerlink" href="#412_discovery" title="Permanent link">#</a></h5>
+<p>ACP 官方 FAQ 截至抓取日仍写着①：</p>
+<ul>
+<li>「Does implementing the protocol mean my products will automatically be listed through AI agents? <strong>No</strong>, each AI platform will manage their own process…you'll need to apply.」——不是自动收录，是申请制；</li>
+<li>「<strong>We're working to create discovery mechanisms</strong> for AI platforms to identify businesses that have implemented ACP.」——自动发现机制还没做出来；</li>
+<li>「OpenAI is the <strong>first</strong> AI platform to implement ACP」——目前只有一个入口在用这套协议。</li>
+</ul>
+<p>连起来读：<strong>收录的闸门刚开，规则还在写，而排序公式里已经有了「是否接入」这一项。这是窗口期的定义。</strong></p>
+<h4 id="42_agent_seo_agent">4.2 agent 时代的 SEO：把货架搬进 agent 的检索路径<a class="headerlink" href="#42_agent_seo_agent" title="Permanent link">#</a></h4>
+<p>第 1 条只有一个应对方向：<strong>让商品、库存、价格、时效成为 agent 最容易调用的结构化能力</strong>（工具协议、商品目录、履约承诺字段），并争取「默认供应商」位置。</p>
+<p>这件事的性质与当年的 SEO 相同：
+- SEO 决定「搜索时你在不在结果里」；agent 时代决定「agent 规划时你在不在候选集里」。
+- SEO 的成本是内容与结构化标记；agent 时代的成本是接口与数据质量。
+- SEO 有窗口期；这个也有，而且更短。</p>
+<p>关键差异：SEO 是<strong>流量采买</strong>，agent 接口是<strong>能力暴露</strong>。前者可以买，后者必须先有才能暴露——库存不准、时效不可承诺的商品，接进 agent 只会放大投诉。所以这项工作的前置条件是 §3.2 的三项资产做到「可被机器信任」。</p>
+<hr />
+<h3 id="5">5 时间窗口：三不做与三必做<a class="headerlink" href="#5" title="Permanent link">#</a></h3>
+<h4 id="51">5.1 三不做<a class="headerlink" href="#51" title="Permanent link">#</a></h4>
+<ol>
+<li><strong>不自研基础模型旗舰</strong>。判据在 §1.2：两个乘数都不利。</li>
+<li><strong>不做通用 C 端 agent 入口</strong>。流量入口的竞争由已有亿级 MAU 的玩家主导（Lab-Competition §4.3），传统公司在这里没有数据飞轮起点。</li>
+<li><strong>不追 AGI 叙事</strong>。市值故事解决不了履约成本，且会诱导组织把预算从右下角挪到左上角。</li>
+</ol>
+<h4 id="52">5.2 三必做<a class="headerlink" href="#52" title="Permanent link">#</a></h4>
+<ol>
+<li><strong>交易权开放给 agent</strong>。给执行权，不只是给建议。这是与所有「只会聊天」的竞品的分水岭。</li>
+<li><strong>时效与库存作为可调用参数</strong>。把履约确定性变成机器可读的承诺，这是 L5 独档的变现方式。</li>
+<li><strong>私有数据沉淀为知识与专用模型</strong>。客服与售后对话是最高密度的场景知识来源，也是唯一会随时间增值的资产。</li>
+</ol>
+<h4 id="53">5.3 窗口为什么是现在<a class="headerlink" href="#53" title="Permanent link">#</a></h4>
+<p>模型商品化（§3.1）意味着两件事同时成立：能力可平价获得、差异化只能来自场景。这两件事同时成立的时间窗口不会太长——一旦 agent 入口格局稳定，后进入者的场景再深也只能做供应商。</p>
+<p>窗口的第二个证据来自 §4.1.2：ACP 的自动发现机制还没写出来、商户仍靠申请制，而排序公式里已经放着「是否接入」。<strong>规则刚起草完但还没执行——这个状态不会保持三年。</strong></p>
+<hr />
+<h3 id="6">6 先行指标：什么信号说明押错了<a class="headerlink" href="#6" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">方向</th>
+<th style="text-align: left;">信号</th>
+<th style="text-align: left;">当前读数（2026-12）</th>
+<th style="text-align: left;">应对</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">威胁兑现</td>
+<td style="text-align: left;">前沿模型公司上架直接成交的入口</td>
+<td style="text-align: left;"><strong>已发生（2025-09-29①）</strong></td>
+<td style="text-align: left;">看后续三个量：接入商户数、agent 成交占比、是否改 merchant of record</td>
+</tr>
+<tr>
+<td style="text-align: left;">威胁兑现</td>
+<td style="text-align: left;">ACP 自动发现机制建成</td>
+<td style="text-align: left;">未建成（官方 FAQ①）</td>
+<td style="text-align: left;">建成日 = 窗口关闭日；建成前完成接入与目录建设</td>
+</tr>
+<tr>
+<td style="text-align: left;">威胁兑现</td>
+<td style="text-align: left;">agent 对话式购物占比超过搜索</td>
+<td style="text-align: left;">未取到</td>
+<td style="text-align: left;">同上，且加速接口化</td>
+</tr>
+<tr>
+<td style="text-align: left;">成本反转</td>
+<td style="text-align: left;">token 价格停止下降或反弹</td>
+<td style="text-align: left;">仍在降（中端 $0.40/M③）</td>
+<td style="text-align: left;">反弹则自建推理算力时间表提前</td>
+</tr>
+<tr>
+<td style="text-align: left;">能力平价</td>
+<td style="text-align: left;">开源权重模型在垂直任务上追平闭源</td>
+<td style="text-align: left;">已部分成立（国产档 $0.30/M③）</td>
+<td style="text-align: left;">加速把闭源依赖换成开源+自训</td>
+</tr>
+<tr>
+<td style="text-align: left;">押错信号</td>
+<td style="text-align: left;">内部 agent 项目只做「问答」不做「执行」</td>
+<td style="text-align: left;">需自查</td>
+<td style="text-align: left;">视为方向错误，立即纠偏</td>
+</tr>
+<tr>
+<td style="text-align: left;">押错信号</td>
+<td style="text-align: left;">内部模型项目按外部榜单验收，说不出替掉多少 API 调用</td>
+<td style="text-align: left;">需自查</td>
+<td style="text-align: left;">B 类已退化为 A 类，按 §7.1 降级为 C 类预算</td>
+</tr>
+</tbody>
+</table>
+<p>最后一条是自查指标，不是外部信号：如果一个 agent 项目上线半年仍然只输出建议、不触发任何交易动作，它就落在矩阵左上角——那本该是买 API 的格子，不该有研发投入。</p>
+<hr />
+<h3 id="7_agent">7 自我检验：京东的大模型与个人 agent 动作<a class="headerlink" href="#7_agent" title="Permanent link">#</a></h3>
+<p>用户命题：京东也在做大模型，也在做个人 agent。这两个动作不能整体评价——<strong>同一个名字下面藏着至少三种完全不同的事，其中两种必须做，一种不能碰</strong>。先用 §1.4 的排除表把它们剥开，再给资源排序。</p>
+<h4 id="71">7.1 「做大模型」：三种动作，两种成立<a class="headerlink" href="#71" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">动作</th>
+<th style="text-align: left;">实质</th>
+<th style="text-align: center;">R1</th>
+<th style="text-align: center;">R2</th>
+<th style="text-align: center;">R3</th>
+<th style="text-align: left;">判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">A. 前沿基础模型</td>
+<td style="text-align: left;">与前沿 lab 同代比拼通用能力</td>
+<td style="text-align: center;">是</td>
+<td style="text-align: center;">是</td>
+<td style="text-align: center;">是</td>
+<td style="text-align: left;"><strong>不成立</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">B. 垂直场景模型</td>
+<td style="text-align: left;">拿开源基座做 cPT / SFT / RL，服务自有业务</td>
+<td style="text-align: center;">否</td>
+<td style="text-align: center;">否</td>
+<td style="text-align: center;">否</td>
+<td style="text-align: left;"><strong>成立</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">C. 能力储备 / 影子研发</td>
+<td style="text-align: left;">跟踪前沿、防止供应链与人才断裂</td>
+<td style="text-align: center;">否</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">弱</td>
+<td style="text-align: left;"><strong>期权</strong>，预算封顶</td>
+</tr>
+</tbody>
+</table>
+<p>A 不成立的强度已经在 §1.4 给过：三项同时命中，是「不做」而不是「暂缓」。它还有第二个代价，常被忽略——<strong>组织注意力</strong>。A 一旦立项，集团内团队的评价指标会被拉成「对标外部榜单」，而榜单不是利润表。这是 R3 失守的典型路径。</p>
+<p>B 成立的硬性前提：<strong>产出必须被自有业务优先吃完</strong>。具体来说，一个垂直模型的验收不该看它在通用基准上分比开源高了几个点，该看三件事——它替掉了多少商业 API 调用（省钱）、它把哪条业务线的指标抬了多少（赚钱）、它独有的数据是否下一轮也在用（壁垒）。如果三个问题的答案都是「没有」，那 B 实际退化成 C，只能按 C 的预算口径给。</p>
+<p>C 的唯一合法形态是「保持判断力」：跟踪代际能力、会做后训练、能在必要时接得住开源权重。按期权给预算，不按战略给预算。</p>
+<p><strong>这条区分最重要的一句话</strong>：京东做大模型成立不成立，不取决于「京东做不做」，而取决于<strong>收口是模型还是业务</strong>。收口是模型 → A → 不成立；收口是业务 → B → 成立。</p>
+<p>公开形态里，京东的模型类工作以言犀（面向企业与场景服务）为代表，按公开定位属本节 B 类。因此此处的重点不是「B 类应不该做」，而是<strong>B 类在执行里有没有滑下去</strong>：一年后再来评这件事，先问 §6 最后一条自查信号——如果验收口径变成了外部通用榜单，B 已经在事实上变成 A 了。</p>
+<h4 id="72_agent">7.2 「做个人 agent」：三种动作，两种成立<a class="headerlink" href="#72_agent" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">动作</th>
+<th style="text-align: left;">实质</th>
+<th style="text-align: left;">判据</th>
+<th style="text-align: left;">判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">A. 通用 C 端 agent 入口</td>
+<td style="text-align: left;">对标通用助手，争夺通用用户时长</td>
+<td style="text-align: left;">没有亿级 MAU 的数据飞轮起点（Lab-Competition §4.3）</td>
+<td style="text-align: left;"><strong>不成立</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">B. 自有场景的购物 agent</td>
+<td style="text-align: left;">在自有闭环中执行：找货、下单、改派、退款</td>
+<td style="text-align: left;">有交易权 → 与无交易权的 agent 差一个数量级（§3.2）</td>
+<td style="text-align: left;"><strong>成立</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">C. 外部 agent 的被调用方</td>
+<td style="text-align: left;">ACP / MCP 接口、商品目录、时效参数</td>
+<td style="text-align: left;">§4.1.2：discovery 机制未建成，窗口开着</td>
+<td style="text-align: left;"><strong>必须做</strong></td>
+</tr>
+</tbody>
+</table>
+<p>A 不成立的原因不是流量少，而是<strong>飞轮转不起来</strong>。通用 agent 的差异化靠「越用越懂你」，它的起量是亿级 MAU 上的轨迹数据。新进入者从零开始时只能拿到「被用户当作第二个选择时剩下的半问题」，这部分数据非但不厚，还系统性偏斜（Lab-Competition §4.3 的「半转」判定就是这种情况）。流量采买能买时长，买不到轨迹。</p>
+<p>B 成立的关键条款：<strong>必须有执行权</strong>。一个只能推荐不能下单的购物 agent，跟把搜索结果换成自然语言没有区别——这种版本的价值完全被模型能力决定，并无自营优势。有执行权的版本反过来：「退款 30 秒到账」、「改派到明天上午」、「晚 8 点前送达，不到赔付」——模型公司给不了这些，即使它们有更强的模型。</p>
+<p>C 是最容易在内部获批时被误砍的一条：它看起来是「给别人做嫁衣」。但 §4.1.1 的第三条事实写清楚了——<strong>是否接入已经是排序因子。现在做的不是流量采买，是占规则的位。</strong></p>
+<h4 id="73">7.3 资源优先级：把上两节的结果合成一张表<a class="headerlink" href="#73" title="Permanent link">#</a></h4>
+<p>排序原则三条：先升资产可读性（别的工作都依赖它），再拿执行权（分水岭），最后补能力（可平价的晚点买）。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">优先级</th>
+<th style="text-align: left;">战场</th>
+<th style="text-align: left;">动作</th>
+<th style="text-align: left;">不投的代价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">L5 资产化</td>
+<td style="text-align: left;">库存、时效、售后规则的机器可读化</td>
+<td style="text-align: left;">后续任何事都做不动</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">L3+L5 交易执行</td>
+<td style="text-align: left;">给 agent 真实执行权（下单、改派、退款、承诺时效）</td>
+<td style="text-align: left;">与「只会聊天」的竞品拉不开差距</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">L5 接口开放</td>
+<td style="text-align: left;">ACP / MCP 接入、商品与履约目录</td>
+<td style="text-align: left;">错过 discovery 窗口（§4.1.2）</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">L4 数据沉淀</td>
+<td style="text-align: left;">客服与售后对话入库为结构知识</td>
+<td style="text-align: left;">五年后只剩日志，且训练不出专用模型</td>
+</tr>
+<tr>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">L4 专用模型</td>
+<td style="text-align: left;">私有数据做 cPT / RL，替换商业 API</td>
+<td style="text-align: left;">长期买 token 而不是攒资产</td>
+</tr>
+<tr>
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">内部流程 agent 化</td>
+<td style="text-align: left;">矩阵右上各环节（§3.3）</td>
+<td style="text-align: left;">成本曲线优化慢于竞对</td>
+</tr>
+<tr>
+<td style="text-align: left;">7</td>
+<td style="text-align: left;">通用 C 端 agent</td>
+<td style="text-align: left;">「我们也不能少」的那一块</td>
+<td style="text-align: left;">不投的代价是舆论，不是业务</td>
+</tr>
+<tr>
+<td style="text-align: left;">8</td>
+<td style="text-align: left;">前沿基础模型</td>
+<td style="text-align: left;">自建旗舰</td>
+<td style="text-align: left;">本条本身就是代价</td>
+</tr>
+</tbody>
+</table>
+<p>两个用法：</p>
+<ul>
+<li><strong>排序按不按 1→8 的顺序做都行，但不能倒过来做</strong>。第 8 条前置的唯一结果，是把第 1–5 条的组织带宽抽干。</li>
+<li><strong>按表格给预算时，别按条目均分</strong>。前三条是「资产」条目，后三条是「项目」条目；资产条目允许长期回报，项目条目必须按月交账。</li>
+</ul>
+<h4 id="74">7.4 组织形态：集中与分散<a class="headerlink" href="#74" title="Permanent link">#</a></h4>
+<p>一个隐含但影响很大的判断：<strong>L3 和 L4 必须集中，L5 可以按场景分散</strong>。</p>
+<ul>
+<li>L3 的编排与评测属工程密度，分散到各 BU 直接变薄，而且评测口径必须一致才有意义。</li>
+<li>L4 的核心是数据沉淀，分散沉淀 = 五年后多份互不能查的日志；可以分团队训不同场景模型，但数据底座必须是同一份。</li>
+<li>L5 的执行动作必须贴业务，分散才落得了地。</li>
+</ul>
+<p>这套分工的常见反例是「每个业务线各建一个模型加 agent 团队」——结果是 L3 重复造、L4 分家，恰好把两种该集中的都分散了。</p>
+<h3 id="8">8 六个主战场：成本回收测算与验收基准<a class="headerlink" href="#8" title="Permanent link">#</a></h3>
+<p>§3.3 的矩阵定了投哪里，本章定怎么算账。<strong>六个环节不能用同一张 ROI 表</strong>——有的省钱、有的省损耗、有的增量赚钱。把尺子先分清。</p>
+<h4 id="80">8.0 读法：三条公式 + 一个口径约定<a class="headerlink" href="#80" title="Permanent link">#</a></h4>
+<p>替换类（客服、审核、选品、运营）：</p>
+<pre><code>单位动作成本 = (input_tokens × p_in + output_tokens × p_out) / 1M × fx
+净节省      = 被替换人力成本 − 模型成本 − 残余人工成本 − 纠错成本
+回收期（月） = 一次性改建成本 / 月净节省
+</code></pre>
+<p>损耗类（履约调度、风控）的多一项——损耗下降不经由「替换人力」生效，所以分母要写成损耗差：</p>
+<pre><code>净节省 = 基准损耗率差 × 业务规模 − 模型成本 − 改建成本摊销
+</code></pre>
+<p>增收类（导购）不经由成本公式，只看增量毛利：<code>增量毛利 = ΔGMV × 毛利率 − 模型成本 − 采买流量摊销</code>。这条判据单独放 §8.5。</p>
+<p>口径约定：本章的所有具体数值除引自 §2.1（①）与 §3.1（③）外，均为④假设，仅用于把公式落成可填的表格；年度预算时把业务量、人力单价、自助率换成实际数即可，公式不变。</p>
+<h4 id="81">8.1 六环节落位：一张对照表<a class="headerlink" href="#81" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">环节</th>
+<th style="text-align: left;">尺子</th>
+<th style="text-align: left;">AGI 换掉什么</th>
+<th style="text-align: left;">启动门槛（④建议值）</th>
+<th style="text-align: left;">验收主指标</th>
+<th style="text-align: left;">失败模式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">客服</td>
+<td style="text-align: left;">替换</td>
+<td style="text-align: left;">人工会话工时</td>
+<td style="text-align: left;">自助率 ≥60%、错误赔付率 ≤人工</td>
+<td style="text-align: left;">单次会话成本、自助率、转人工率</td>
+<td style="text-align: left;">自助率上不去 → 退化为纯成本</td>
+</tr>
+<tr>
+<td style="text-align: left;">履约调度</td>
+<td style="text-align: left;">损耗</td>
+<td style="text-align: left;">缺货 / 超卖 / 空驶</td>
+<td style="text-align: left;">调度建议不出现「不可能执行」</td>
+<td style="text-align: left;">缺货率、周转天数、单均里程</td>
+<td style="text-align: left;">模型不懂仓内约束 → 建议废纸</td>
+</tr>
+<tr>
+<td style="text-align: left;">风控</td>
+<td style="text-align: left;">损耗</td>
+<td style="text-align: left;">人工复核工时 + 漏判损失</td>
+<td style="text-align: left;">召回持平且误杀率不升</td>
+<td style="text-align: left;">人工复核占比、欺诈损失率、误杀率</td>
+<td style="text-align: left;">误杀灭活用户 → 反向亏损</td>
+</tr>
+<tr>
+<td style="text-align: left;">选品</td>
+<td style="text-align: left;">替换</td>
+<td style="text-align: left;">候选池筛选工时</td>
+<td style="text-align: left;">候选准确率 ≥人工初筛</td>
+<td style="text-align: left;">千次筛选成本、入围采纳率</td>
+<td style="text-align: left;">模型投票流于一堆「平均分」</td>
+</tr>
+<tr>
+<td style="text-align: left;">商家运营</td>
+<td style="text-align: left;">替换</td>
+<td style="text-align: left;">标准化工时（答疑 / 素材 / 规则解读）</td>
+<td style="text-align: left;">商家满意度不下降</td>
+<td style="text-align: left;">商家覆盖数 / 人、单次动作成本</td>
+<td style="text-align: left;">覆盖上去了但商家没增长</td>
+</tr>
+<tr>
+<td style="text-align: left;">导购</td>
+<td style="text-align: left;">增收</td>
+<td style="text-align: left;">——不换人，换流量效率</td>
+<td style="text-align: left;">增量毛利 &gt; 模型 + 流量成本</td>
+<td style="text-align: left;">ΔGMV × 毛利率、复访率</td>
+<td style="text-align: left;">拿「省钱」口径验收 → 必死</td>
+</tr>
+</tbody>
+</table>
+<h4 id="82">8.2 客服：已有算例，补门槛与验收<a class="headerlink" href="#82" title="Permanent link">#</a></h4>
+<p>§3.4 给出的单会话成本是 ¥0.077 模型 vs ¥1.79 人工。单位经济表标准化为「每万次会话」，方便乘业务量：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: right;">数值（④假设：§3.4 口径）</th>
+<th style="text-align: left;">公式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">全模型处理</td>
+<td style="text-align: right;">¥770</td>
+<td style="text-align: left;">10,000 × 0.077</td>
+</tr>
+<tr>
+<td style="text-align: left;">全人工处理</td>
+<td style="text-align: right;">¥17,930</td>
+<td style="text-align: left;">10,000 × 1.793</td>
+</tr>
+<tr>
+<td style="text-align: left;">60% 自助 + 40% 转人工</td>
+<td style="text-align: right;">¥7,940</td>
+<td style="text-align: left;">10,000 × (0.077 + 0.4×1.793)</td>
+</tr>
+<tr>
+<td style="text-align: left;">净节省 vs 全人工</td>
+<td style="text-align: right;">¥9,990</td>
+<td style="text-align: left;">降幅 56%</td>
+</tr>
+</tbody>
+</table>
+<p>启动门槛比价格更重要（全部④算自 §3.4 公式）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">自助率</th>
+<th style="text-align: right;">万会话成本</th>
+<th style="text-align: right;">较全人工降幅</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">0%</td>
+<td style="text-align: right;">¥18,700</td>
+<td style="text-align: right;"><strong>−4.3%（更贵，模型 token 照付、人工一分没省）</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">20%</td>
+<td style="text-align: right;">¥15,114</td>
+<td style="text-align: right;">+15.7%</td>
+</tr>
+<tr>
+<td style="text-align: left;">40%（复审线）</td>
+<td style="text-align: right;">¥11,528</td>
+<td style="text-align: right;">+35.7%</td>
+</tr>
+<tr>
+<td style="text-align: left;">60%（启动线）</td>
+<td style="text-align: right;">¥7,940</td>
+<td style="text-align: right;">+55.7%</td>
+</tr>
+</tbody>
+</table>
+<p>两条硬规矩：<strong>自助率低于 40% 直接停下来查数据与流程</strong>，不要试图靠更强的模型顶过去——这条线的瓶颈几乎从不在模型；<strong>自助率为 0 的项目不是「还没生效」，是「正在反向亏损」</strong>，被这一条命中的项目应立即转入降级流程（附录 E）。</p>
+<p>因此客服 agent 化在 §7.3 排第 6、而客服数据沉淀排第 4——顺序不是保守，是有数学：<strong>先把自助率推到 40% 以上再扩投资源，是客服这条线唯一不会亏的顺序</strong>。20% 与 60% 之间通常不是模型问题，而是能不能把订单、时效、售后规则读成结构化上下文（§7.3 第 1 条）。</p>
+<p>验收基准：离线看三轮能力集（意图识别、多轮约束一致性、幻觉率），线上看两个数（自助率、转人工后的最终解决率）；不要把「用户给的好评率」作首指标——好评率与自助率同时高时自助率才有意义，否则是用户懒得转人工。</p>
+<h4 id="83">8.3 履约调度与风控：按损耗算，不按人力算<a class="headerlink" href="#83" title="Permanent link">#</a></h4>
+<p>这两条的共同点是<strong>错误成本远高于人力成本</strong>：一个调度决策错了要赔缺货损失 + 改派成本；一笔风控放过了要赔涉案金额。所以它们的 ROI 大头是损耗率差。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">环节</th>
+<th style="text-align: left;">单位</th>
+<th style="text-align: left;">公式</th>
+<th style="text-align: left;">关键的分母</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">履约调度</td>
+<td style="text-align: left;">每万次调度建议</td>
+<td style="text-align: left;">(Δ缺货率 × 单笔缺货损失 + Δ周转天数 × 资金成本 − 调度成本)</td>
+<td style="text-align: left;">单笔缺货损失与库存规模</td>
+</tr>
+<tr>
+<td style="text-align: left;">风控</td>
+<td style="text-align: left;">每万次审核</td>
+<td style="text-align: left;">被替换人工复核成本 + 漏判损失差 − 误杀损失差 − 模型成本</td>
+<td style="text-align: left;">欺诈金额 × 漏判率差</td>
+</tr>
+</tbody>
+</table>
+<p>两条强制约束：
+1. <strong>模型输出必须可执行</strong>。履约调度不是问答，每条建议最后要落到货位、时间窗、车辆三样东西。不能发布的建议等于做题，应判退场。
+2. <strong>误杀成本要进公式的正项</strong>。风控里「误杀率不升」不是良心约束，是收入约束：误杀 100 个正常用户的损失可能抵掉一次成功拦截的收益。</p>
+<p>验收基准：离线用近 6 个月的真实单回跑（传统的 backtesting，不需要新基准）；线上必须 A/B，且 A/B 分桶按 SKU / 地区，不按用户——用户级分桶会串货。</p>
+<h4 id="84">8.4 选品与商家运营：动作越标准，替换越彻底<a class="headerlink" href="#84" title="Permanent link">#</a></h4>
+<p>这两条的结构相近：单位动作是「在已有素材与规则上做一次判断或生成」，不靠物理执行，纯认知。它们和客服的区别是<strong>序列更长而单动作更小</strong>——所以最优形态不是一次性大模型回答，是「多轮小模型流水线 + 大模型复核」。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">环节</th>
+<th style="text-align: left;">单位动作</th>
+<th style="text-align: left;">量级指引（④建议值）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">选品</td>
+<td style="text-align: left;">一次候选评分</td>
+<td style="text-align: left;">数千 input tokens，5–20 out；可用国产开源档（§3.1）</td>
+</tr>
+<tr>
+<td style="text-align: left;">商家运营</td>
+<td style="text-align: left;">一次答疑 / 一次素材生成 / 一次规则解读</td>
+<td style="text-align: left;">答疑同客服；素材生成按图/文分项定价</td>
+</tr>
+</tbody>
+</table>
+<p>判据：<strong>先做「标准动作覆盖率」，再做「模型选型」</strong>。这两类场景里，模型性能经常不是瓶颈——瓶颈是「公司能不能说清楚什么动作算标准动作」；标准动作没定义就上大模型，产出的都是 demo，不是产能。</p>
+<h4 id="85">8.5 导购：唯一不该按省钱算的环节<a class="headerlink" href="#85" title="Permanent link">#</a></h4>
+<p>导购的核心是<strong>增产不省力</strong>：好的导购 agent 替代的不是某个岗位，而是「搜索框」。把导购的 ROI 塞进 §8.0 的替换公式等于默认它应该省钱，它省不了，于是会一律被财务毙掉。</p>
+<p>正确的验收入口有三个：
+1. 同一商品流量的 Δ转化率 × 毛利率；
+2. 同结构用户（是否被 agent 触达）的次日 / 7 日复访率差；
+3. 跨类目连带率。</p>
+<p>三条都不动 + 自助率再高也没用——这就是判<strong>「导购做砸了」</strong>的标准，而不是看模型有多聪明。</p>
+<h4 id="86">8.6 汇总：并进年度预算的一张表<a class="headerlink" href="#86" title="Permanent link">#</a></h4>
+<p>钱和规模一项不填，空格留给口径主导部门；右两列是研发要给出来的。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">优先级</th>
+<th style="text-align: left;">环节</th>
+<th style="text-align: left;">单位动作成本水位（④）</th>
+<th style="text-align: left;">启动门槛</th>
+<th style="text-align: left;">回收期口径</th>
+<th style="text-align: left;">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">客服数据沉淀</td>
+<td style="text-align: left;">按知识条数计价</td>
+<td style="text-align: left;">见 §7.3 第 4 条</td>
+<td style="text-align: left;">长期资产账</td>
+<td style="text-align: left;">决定后面所有替换类场景的天花板</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">客服自助</td>
+<td style="text-align: left;">¥770 / 万会话</td>
+<td style="text-align: left;">自助 ≥60%</td>
+<td style="text-align: left;">一次性改建 / 月净节省</td>
+<td style="text-align: left;">§8.2</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">履约调度</td>
+<td style="text-align: left;">按损耗差计价</td>
+<td style="text-align: left;">建议可执行</td>
+<td style="text-align: left;">损耗改善 / 改建摊销</td>
+<td style="text-align: left;">§8.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">风控</td>
+<td style="text-align: left;">同上</td>
+<td style="text-align: left;">误杀不升</td>
+<td style="text-align: left;">同上</td>
+<td style="text-align: left;">§8.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">选品</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">覆盖动作已定义</td>
+<td style="text-align: left;">人工替换净节省</td>
+<td style="text-align: left;">§8.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">商家运营</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">标准动作已定义</td>
+<td style="text-align: left;">同上</td>
+<td style="text-align: left;">§8.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">7</td>
+<td style="text-align: left;">导购</td>
+<td style="text-align: left;">不按省钱受理</td>
+<td style="text-align: left;">ΔGMV×毛利 &gt; 成本</td>
+<td style="text-align: left;">增量毛利口径</td>
+<td style="text-align: left;">§8.5</td>
+</tr>
+</tbody>
+</table>
+<p>最后一行不是排低，是<strong>换一套账本</strong>：导购要跟营销预算一起批，不该跟研发成本中心坐一张表。</p>
+<h3 id="9">9 局限<a class="headerlink" href="#9" title="Permanent link">#</a></h3>
+<ol>
+<li>本文的「六层」是分析用的切法，不是行业公认分类；层间有交叉（如 L2 的推理服务同时供给 L4 场景）。</li>
+<li>京东的研发开支是全公司口径（含物流技术、零售系统），不是 AI 专项；文中用它做「上限推断」，即「即使全部投入也不够」，结论方向不受此影响，但金额不可当 AI 预算读。</li>
+<li>客服算例的假设（8 轮、2,000 token 上下文、200 会话/日）为行业常见量级，未取京东实际值；结论对假设的敏感度见 §3.4，压缩幅度在 5~30 倍区间内都支持「一个数量级」的判断。</li>
+<li>威胁排序中的「agent 对话式购物占比」无公开口径，只能作定性判断；§4.1.1 的事实仅限英文生态，中国主体的接入与人民币结算未涉及。</li>
+<li>本文只分析「传统互联网公司」，不含国资/制造/能源等非互联网主体；那些主体的 L5 资产形态不同，需另写。</li>
+<li>§7 对京东自身动作的判定建立在<strong>动作类型</strong>上（A/B/C），不是对具体立项的定位判断；一个项目实际立项时若目标是 B 而执行滑向 A（见 §6 最后一条自查信号），判定随之改变。</li>
+<li>§7.1 提到「言犀」仅指公开存在的垂直模型产品形态，未取其参数与训练成本；文中把它归为 B 类，是因为其公开定位为企业与场景服务，不是对其能力的评价。</li>
+</ol>
+<hr />
+<h3 id="a">附录 A 财务与价格数据点<a class="headerlink" href="#a" title="Permanent link">#</a></h3>
+<h4 id="a1_sec_edgar_xbrlcik_000154980220-f">A.1 京东（SEC EDGAR XBRL，CIK 0001549802，20-F）<a class="headerlink" href="#a1_sec_edgar_xbrlcik_000154980220-f" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: right;">2023</th>
+<th style="text-align: right;">2024</th>
+<th style="text-align: right;">2025</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">营收 $B</td>
+<td style="text-align: right;">152</td>
+<td style="text-align: right;">158</td>
+<td style="text-align: right;">187</td>
+</tr>
+<tr>
+<td style="text-align: left;">研发开支 $M</td>
+<td style="text-align: right;">2,309</td>
+<td style="text-align: right;">2,333</td>
+<td style="text-align: right;">3,179</td>
+</tr>
+<tr>
+<td style="text-align: left;">净利润 $M</td>
+<td style="text-align: right;">3,275</td>
+<td style="text-align: right;">6,118</td>
+<td style="text-align: right;">3,309</td>
+</tr>
+<tr>
+<td style="text-align: left;">经营利润 $M</td>
+<td style="text-align: right;">3,665</td>
+<td style="text-align: right;">5,307</td>
+<td style="text-align: right;">397</td>
+</tr>
+</tbody>
+</table>
+<p>取数接口：<code>data.sec.gov/api/xbrl/companyconcept/CIK0001549802/us-gaap/{ResearchAndDevelopmentExpense,RevenueFromContractWithCustomerExcludingAssessedTax,ProfitLoss,OperatingIncomeLoss}.json</code>，筛 <code>form == "20-F"</code>。</p>
+<h4 id="a2_token_pricing_2026-12-12md">A.2 Token 价格分档（<code>pricing_2026-12-12.md</code> 快照，本页分组）<a class="headerlink" href="#a2_token_pricing_2026-12-12md" title="Permanent link">#</a></h4>
+<p>分组规则：含 <code>:batch</code> 归 batch；命中 GPT-6/Astra、Claude Opus-5/Fable-5/Mythos、GPT-5.4-pro/5.5-pro 归前沿档；命中 GLM/Qwen/Kimi/DeepSeek/MiniMax 归国产开源档；其余归中端档。样本 283 条（含 batch）。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">分档</th>
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">输入中位 $/M</th>
+<th style="text-align: right;">输入最低 $/M</th>
+<th style="text-align: right;">输入最高 $/M</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">闭源前沿</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">8.00</td>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">30.00</td>
+</tr>
+<tr>
+<td style="text-align: left;">中端通用</td>
+<td style="text-align: right;">133</td>
+<td style="text-align: right;">0.40</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">21.00</td>
+</tr>
+<tr>
+<td style="text-align: left;">国产开源</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">0.30</td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">4.00</td>
+</tr>
+<tr>
+<td style="text-align: left;">batch</td>
+<td style="text-align: right;">76</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">0.02</td>
+<td style="text-align: right;">15.00</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="b">附录 B 未取到<a class="headerlink" href="#b" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">为什么重要</th>
+<th style="text-align: left;">建议补法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">京东 AI 专项预算</td>
+<td style="text-align: left;">本文只能用全公司研发做上限推断</td>
+<td style="text-align: left;">内部口径；公开渠道无</td>
+</tr>
+<tr>
+<td style="text-align: left;">京东客服会话量与自助率</td>
+<td style="text-align: left;">决定 §3.4 算例的实际节省额</td>
+<td style="text-align: left;">内部运营口径</td>
+</tr>
+<tr>
+<td style="text-align: left;">agent 对话式购物占比</td>
+<td style="text-align: left;">威胁 2 的量化判据</td>
+<td style="text-align: left;">无公开统计；可自建抽样</td>
+</tr>
+<tr>
+<td style="text-align: left;">ChatGPT Instant Checkout 的接入商户数与成交规模</td>
+<td style="text-align: left;">决定威胁 1 从现在起以多快变成收入结构问题</td>
+<td style="text-align: left;">官方未披露；只能跟踪季度公告或商户侧反推</td>
+</tr>
+<tr>
+<td style="text-align: left;">Instant Checkout 的抽佣费率</td>
+<td style="text-align: left;">判断「入口降级」到底损失多少利润</td>
+<td style="text-align: left;">官方仅写 small fee；需商户侧口径</td>
+</tr>
+<tr>
+<td style="text-align: left;">中国主体在 ACP / AP2 / MCP 生态内的官方动作</td>
+<td style="text-align: left;">决定国内窗口是否同样开着、谁先进去</td>
+<td style="text-align: left;">中文检索通道不可用（本仓 skill 记录）；已知唯一相关一手信号是 Ant International 列为 AP2 合作方①</td>
+</tr>
+<tr>
+<td style="text-align: left;">京东言犀模型参数与训练成本</td>
+<td style="text-align: left;">判断 §7.1 B 类的实际投入强度</td>
+<td style="text-align: left;">官方未披露</td>
+</tr>
+<tr>
+<td style="text-align: left;">淘宝、抖音、拼多多的 agent 入口形态</td>
+<td style="text-align: left;">决定国内竞争是「谁先接」还是「谁先推自己的入口」</td>
+<td style="text-align: left;">产品观测，无公开口径；建议人工巡检三条线（导购、下单、售后）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="c">附录 C 口径冲突<a class="headerlink" href="#c" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">冲突</th>
+<th style="text-align: left;">两个口径</th>
+<th style="text-align: left;">处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">训练成本</td>
+<td style="text-align: left;">媒体「$5.6M 训出 V3」vs「OpenAI 一年烧 $200 亿」</td>
+<td style="text-align: left;">差两个数量级，是「一次 run / 一代前沿 / 一家一年」三把尺子（Training-Cost §0.2），不可混比</td>
+</tr>
+<tr>
+<td style="text-align: left;">大厂 AI 投入</td>
+<td style="text-align: left;">字节 ¥2,800 亿、阿里 ¥3,800 亿 vs 实验室研发开支</td>
+<td style="text-align: left;">前者是全公司 capex（含基建折旧），后者是研发专项；本文只作参照层，不入排名</td>
+</tr>
+<tr>
+<td style="text-align: left;">研发/收入比</td>
+<td style="text-align: left;">Anthropic 2026 前 9 月 58% vs 2024 全年 590%</td>
+<td style="text-align: left;">同一家公司不同期间，起点与斜率差一个数量级（Training-Cost §7.1）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="d">附录 D 数据源与口径分级<a class="headerlink" href="#d" title="Permanent link">#</a></h3>
+<ul>
+<li>① 一手披露：SEC EDGAR XBRL（京东 20-F）、公司财报、官方博客与协议文档。</li>
+<li>② 官方口径转引：模型技术报告、公司博客被引用部分。</li>
+<li>③ 第三方快照与榜单：<code>data/pricing/processed/*.md</code>、OpenRouter 类聚合、媒体转述。</li>
+<li>④ 本页或本仓估算：公式与假设明列，结论按量级使用。</li>
+</ul>
+<h4 id="d1_411_2026-12-13">D.1 §4.1.1 的一手来源（抓取日 2026-12-13）<a class="headerlink" href="#d1_411_2026-12-13" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">事实</th>
+<th style="text-align: left;">URL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Instant Checkout 上线与 ACP 开源、抽佣、排序因子</td>
+<td style="text-align: left;"><code>https://openai.com/index/buy-it-in-chatgpt/</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">ACP 申请制、发现机制在建、OpenAI 是唯一接入平台、商户为 merchant of record</td>
+<td style="text-align: left;"><code>https://agenticcommerce.dev/</code>（含 FAQ、REST/MCP 兼容、Apache 2.0）</td>
+</tr>
+<tr>
+<td style="text-align: left;">AP2 协议与 Mandate 机制、Ant International 等合作方</td>
+<td style="text-align: left;"><code>https://cloud.google.com/blog/products/ai-machine-learning/announcing-agents-to-payments-ap2-protocol</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">MCP 发布（2024-11-25）</td>
+<td style="text-align: left;"><code>https://www.anthropic.com/news/model-context-protocol</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Business Plugins 55 个（含 Shopify、Salesforce、Stripe 等）</td>
+<td style="text-align: left;"><code>https://openai.com/business/plugins/shopify/</code>（同类插件同路径）</td>
+</tr>
+</tbody>
+</table>
+<p>交叉引用约定：本节内用 <code>§N</code>，跨文档写「文件名 §N」，不用「上文」「下文」。</p>
+<hr />
+<h3 id="e_618_11">附录 E 自查巡检模板：618 / 双 11 前扫一遍现有立项<a class="headerlink" href="#e_618_11" title="Permanent link">#</a></h3>
+<p>用法：一张卡对应一个项目，六问十分钟答完；产出只有三种处置。<strong>巡检不是流程，目的是让落在第 7、8 格的项目暴露出来</strong>（§7.3）。</p>
+<h4 id="e1">E.1 单项目巡检卡<a class="headerlink" href="#e1" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">问</th>
+<th style="text-align: left;">答法</th>
+<th style="text-align: left;">判读</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Q1</td>
+<td style="text-align: left;">上线 6 个月，它有没有<strong>触发过业务动作</strong>（下单、改派、退款、调价、发券、审核结论置生效）？</td>
+<td style="text-align: left;">只报动作类型与次数</td>
+<td style="text-align: left;">0 次 = 落在矩阵左上，该买 API 不该有研发（§3.3）</td>
+</tr>
+<tr>
+<td style="text-align: left;">Q2</td>
+<td style="text-align: left;">验收表里第一条写的是「业务指标」还是「模型指标」？</td>
+<td style="text-align: left;">抄第一条原文</td>
+<td style="text-align: left;">写外部榜单或人评打分 → 倾向 A 类（§7.1）</td>
+</tr>
+<tr>
+<td style="text-align: left;">Q3</td>
+<td style="text-align: left;">它替掉的商业 API 调用 / 人力工时，<strong>具体多少，按什么口径算的</strong>？</td>
+<td style="text-align: left;">给数与口径</td>
+<td style="text-align: left;">答不出 → B 类已退化（§6 自查信号）</td>
+</tr>
+<tr>
+<td style="text-align: left;">Q4</td>
+<td style="text-align: left;">训练 / 检索用的数据，下一轮还归自己所有吗？会不会被系统定期清掉？</td>
+<td style="text-align: left;">看数据归属与生命周期</td>
+<td style="text-align: left;">不知道 / 会被清 → L4 数据沉淀没做（§7.3 第 4 条）</td>
+</tr>
+<tr>
+<td style="text-align: left;">Q5</td>
+<td style="text-align: left;">立项理由写的是「拉平与竞争对手能力」还是「自己的业务差了什么」？</td>
+<td style="text-align: left;">抄原文</td>
+<td style="text-align: left;">前者 → R3 失守（§1.3 误判 2）</td>
+</tr>
+<tr>
+<td style="text-align: left;">Q6</td>
+<td style="text-align: left;">跨部门复用品（编排、评测、知识库）是集中提供的还是各 BU 自己再写一份？</td>
+<td style="text-align: left;">看目录与调用方</td>
+<td style="text-align: left;">自己再写 → 触发 §7.4 的反例</td>
+</tr>
+</tbody>
+</table>
+<h4 id="e2">E.2 两种重病的判读<a class="headerlink" href="#e2" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">组合</th>
+<th style="text-align: left;">喷出的病</th>
+<th style="text-align: left;">处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Q1=0 且 Q2=模型指标</td>
+<td style="text-align: left;">已在第 7–8 格，但作第 1–6 格验收</td>
+<td style="text-align: left;">停止增加预算，项目负责人换成业务方主导</td>
+</tr>
+<tr>
+<td style="text-align: left;">Q3 答不出 且 Q4 不知道</td>
+<td style="text-align: left;">模型在跑、资产没沉淀、飞轮没转（§4.3 半转的风险内化）</td>
+<td style="text-align: left;">补数据归属与归档处置，再谈继续加人</td>
+</tr>
+<tr>
+<td style="text-align: left;">Q5=拉平对手 且 Q6 自己再写</td>
+<td style="text-align: left;">结构性重复投入</td>
+<td style="text-align: left;">立项截止新任务，先并入集中层</td>
+</tr>
+</tbody>
+</table>
+<p>没有以上三种组合的项目，正常进年度预算表（§8.6），照 §8.0 的公式算账。</p>
+<h4 id="e3">E.3 汇总打表：三种处置 + 一张总账<a class="headerlink" href="#e3" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">处置</th>
+<th style="text-align: left;">触发</th>
+<th style="text-align: left;">动作</th>
+<th style="text-align: left;">谁签字</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">保留并扩投</td>
+<td style="text-align: left;">六问均正、且 §8.6 的对应行门槛已达</td>
+<td style="text-align: left;">进年度预算，按单位经济填报</td>
+<td style="text-align: left;">业务 + 研发</td>
+</tr>
+<tr>
+<td style="text-align: left;">改造后复审</td>
+<td style="text-align: left;">只有 Q3 / Q4 出问题</td>
+<td style="text-align: left;">3 个月内补沉淀与口径，否则自动转降级</td>
+<td style="text-align: left;">研发负责人</td>
+</tr>
+<tr>
+<td style="text-align: left;">降级为 C 类或终止</td>
+<td style="text-align: left;">Q1=0 且 Q2=模型指标；或 Q5 与 Q6 同时出问题</td>
+<td style="text-align: left;">预算封顶，停止按 A/B 类扩招</td>
+<td style="text-align: left;">集团口径主导部门</td>
+</tr>
+</tbody>
+</table>
+<p>汇总时新增一张两列表：<strong>降级释放出的年预算 vs §7.3 前四条缺口</strong>。这表的作用是让大家看到「降级不是收缩」，是把弹药从第 7–8 格搬回第 1–4 格。</p>
+<h4 id="e4">E.4 周期建议<a class="headerlink" href="#e4" title="Permanent link">#</a></h4>
+<ul>
+<li>巡检节奏与大促前对齐：<strong>618、双 11 前各一次</strong>，常规季度一次看 Q3–Q6。</li>
+<li>参与者必须含业务方，不要只走研发自评；六问里有四问的答案在业务侧。</li>
+<li>这张卡不要新增字段：六问已经覆盖 §6 的两条自查信号，越加字段越没人填。</li>
+</ul>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../SSI-Ilya/" class="btn btn-neutral float-left" title="SSI Ilya"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../SSI-Ilya/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

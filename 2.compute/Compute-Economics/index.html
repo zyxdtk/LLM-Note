@@ -1,0 +1,3162 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Compute Economics - 大模型笔记</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../css/custom.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Compute Economics";
+        var mkdocs_page_input_path = "2.compute/Compute-Economics.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> 大模型笔记
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Home</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">0.inbox</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../0.inbox/%5BRead%5D2025-04/">[Read]2025 04</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../0.inbox/%5BRead%5D2025-09/">[Read]2025 09</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../0.inbox/%5BRead%5D2026-01/">[Read]2026 01</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../0.inbox/%5BRead%5D2026-02/">[Read]2026 02</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../0.inbox/alg-interview-faq/">Alg interview faq</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">1.data</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../1.data/AI-Data-Landscape/">AI Data Landscape</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../1.data/Data-Companies/">Data Companies</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../1.data/Embodied-Data/">Embodied Data</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../1.data/data/">Data</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">2.compute</span></p>
+              <ul class="current">
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Compute Economics</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#0">0 两条公式（总纲）</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#01">0.1 资本回报公式（建不建、值多少）</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#02">0.2 智能成本公式（产一单位智能花多少钱）</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#03">0.3 两条公式的关系</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#1">1 因子分析（机制、量级、坑）</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#11">1.1 产出侧因子</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#12">1.2 成本侧因子</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#13">1.3 收入侧因子</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#14_token">1.4 证据：从峰值算力到有效 Token（因子落到数字上的校验）</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2_2026-12">2 基准数值（2026-12）</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#21">2.1 单位成本线（按规模）</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#22_1000_h100_1_mw">2.2 算例：1,000 张 H100 级卡 ≈ 1 MW</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#23_20_h">2.3 敏感性（售价 2.0 美元/卡·h 示例）</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#24_roi">2.4 ROI 口径摆幅（同一座机房，全部合规）</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#25">2.5 优秀 / 正常 / 危险三档</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3">3 商业模式推演：四种玩家各能赚多少</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#31">3.1 卖卡时（二房东）</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#32_tokenai">3.2 卖 token（AI 工厂）</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#33_asic_token">3.3 自研 ASIC + 卖 token（垂直整合）</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#34">3.4 运营商云（资源租金）</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#35">3.5 一图对照</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#4">4 总量与形态：全球吉瓦级、中国多站堆</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#41">4.1 全球：头部已从「万卡」进入「吉瓦」</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#42">4.2 装机与需求：总量够大，但结构不对</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#43">4.3 芯片出货：替代率的三条曲线</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#44_160">4.4 供给缺口：160 万颗从哪来</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#45">4.5 三处结构错配</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#5_l0l6">5 供应链：六层档案 L0–L6</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#50">5.0 总览矩阵：一层一层的卡点、钱与标的</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#501_20">5.0.1 换个切法：20 个环节的四象限</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#51_l0">5.1 L0 电力与散热：最早被解决的一层，也是最容易被忽略的天花板</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#52_l1">5.2 L1 芯片与显存：唯一真正决定生死的窗口</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#53_l2">5.3 L2 整机与超节点：国产追得最快的一层</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#54_l3">5.4 L3 网络与光互联：被低估的第二瓶颈</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#55_l4">5.5 L4 存储：最后一环，也是最慢的一环</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#56_l5">5.6 L5 软件栈：从「能不能跑」到「跑得好不好」</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#57_l6_token">5.7 L6 运营与需求：上架率与 Token 工厂</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#6">6 玩家与份额：份额、营收、利润、增长</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#61_2026q3synergy">6.1 全球云基础设施份额（2026Q3，Synergy 口径经媒体转引）</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#62_2025_120669">6.2 中国公有云份额（2025 全年，总额 1,206.69 亿元）</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#63_ai_maas">6.3 AI 云 / MaaS 份额（另一条赛道）</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#64">6.4 份额的采信规则</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#65_2026">6.5 全球公司财务对照（2026 年最新可得季度）</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#66_2026">6.6 中国公司财务对照（2026 年最新可得季度）</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#67_gw">6.7 算力规模：从万卡到 GW</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#68">6.8 三个读数</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#7">7 决策规则</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#71">7.1 自建 / 托管 / 租用</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#72_vs">7.2 训练 vs 推理</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#73_token">7.3 何时把计费改成 token</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#74_vs_nv_vs_8">7.4 国产 vs NV、超节点 vs 8 卡</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#75">7.5 押注顺序：已经兑现 / 正在兑现 / 还没兑现</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#76">7.6 止损点（任一出现就换逻辑）</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#8">8 演进与情景：未来两年因子会怎么动</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#81_ai">8.1 三情景（份额指中国 AI 加速卡国产颗数份额）</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#82">8.2 六个先行指标（按可观测性排序）</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#83_roi_20272028">8.3 ROI 会怎么变（2027–2028）</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#84_2027">8.4 2027 年最可能的四个变化</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#a">附录 A 公式卡</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#b">附录 B 算例假设与口径</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#c_2026-12">附录 C 国内站点明细（2026-12）</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#d">附录 D 企业进度总表：做到什么程度算「成了」</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#e">附录 E 钱的一览表：各环节市场规模（按可信度排序）</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#e1_hbm">E.1 三个环节的钱：光模块、HBM、液冷、组网（细口径）</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#f">附录 F 数据源</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#g">附录 G 未取到清单（不估算、不填充）</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#h">附录 H 已知的口径冲突与采信</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#h99">H.99 三个必须先说清的口径坑（兼新旧合并的口径说明）</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#i_2026-12">附录 I 旧编号对照（2026-12 合并前 → 合并后）</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../GPU-Price/">GPU Price</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../LLM-Pricing/">LLM Pricing</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../Training-Cost/">Training Cost</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../papers/">Papers</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">3.infra</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../3.infra/Env/">Env</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../3.infra/Inference/">Inference</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../3.infra/inference-perf-theory/">Inference perf theory</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../3.infra/train/">Train</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">4.model</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/">Index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/CodeLLM/">CodeLLM</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/Embedding/">Embedding</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/LongContext/">LongContext</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/MultiModalEmbedding/">MultiModalEmbedding</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/Ox-Alpha/">Ox Alpha</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/PhysicalAI/">PhysicalAI</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/PostTraining/">PostTraining</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/PreTraining/">PreTraining</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/ScalingEconomics/">ScalingEconomics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/ScalingLaws/">ScalingLaws</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/T2V/">T2V</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/TTT/">TTT</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/VLA/">VLA</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/VLM/">VLM</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">6.eval</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../6.eval/Benchmark/">Benchmark</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../6.eval/LLM-Judge/">LLM Judge</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../6.eval/LMM_Benchmark/">LMM Benchmark</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../6.eval/Metric/">Metric</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">7.product</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/Agent/">Agent</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/Context/">Context</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/Memory/">Memory</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/NovelGenerator/">NovelGenerator</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/Product/">Product</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/SelfEvolving/">SelfEvolving</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/VibeCoding/">VibeCoding</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">8.tutorial</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../8.tutorial/AGI-Feynman/">AGI Feynman</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../8.tutorial/PhysicalAI-Feynman/">PhysicalAI Feynman</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../8.tutorial/TTT-Feynman/">TTT Feynman</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">9.people</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../9.people/Cosmos-Interview/">Cosmos Interview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../9.people/Lab-Competition/">Lab Competition</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../9.people/PercyLiang/">PercyLiang</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../9.people/PhysicalAI-Landscape/">PhysicalAI Landscape</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../9.people/SSI-Ilya/">SSI Ilya</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../9.people/Traditional-Tech-vs-AGI/">Traditional Tech vs AGI</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">大模型笔记</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">2.compute</li>
+      <li class="breadcrumb-item active">Compute Economics</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h2 id="2026-12">算力经济学：一座工厂的两本账（2026-12）<a class="headerlink" href="#2026-12" title="Permanent link">#</a></h2>
+<blockquote>
+<p>整理日期：2026-12-12 | 结构：§0 公式 → §1 因子 → §2 数值 → §3 商业模式 → §4 总量 → §5 供应链 → §6 玩家 → §7 决策 → §8 演进
+视角：经营算力的人（建 / 租 / 运营）+ 跟踪国产替代的投资人，<strong>同一条算力工厂的两本账</strong>
+数据纪律：每个数字标口径（官方 / 机构 / 媒体转引 / 本页粗算）；来源不明的进 §6.4 采信规则；取不到的进附录 G
+配套：<code>GPU-Price.md</code>（单卡价格）、<code>src/pricing/selfhost_h200.py</code>（自部署算例）、<code>src/pricing/fetch_gpu_rental.py</code>（云租金快照）
+技术变量的论文底账（利用率 / 能效 / 调度 / 网络）见 <a href="../papers/">papers.md</a> §8 与 §2</p>
+</blockquote>
+<h3 id="0">0 两条公式（总纲）<a class="headerlink" href="#0" title="Permanent link">#</a></h3>
+<h4 id="01">0.1 资本回报公式（建不建、值多少）<a class="headerlink" href="#01" title="Permanent link">#</a></h4>
+<pre><code>年有效收入 − 年折旧 − 年运营成本
+ROI = ─────────────────────────────
+             投入资本
+</code></pre>
+<p>嵌套展开：</p>
+<pre><code>年有效收入 = 卡数 × 8760 × 上架率 × 可用率 × 利用率 × 单价
+             单价 = 计量方式(卡时 / P月 / token)
+                    × 合同结构(长约折扣 −10%–20% / 现货溢价 +20%–50% / 批发打包)
+                    × 客户分级折扣(大客户 −10%–30%)
+             上架率 = 已装机 ÷ 已建成（电到位但卡没到位是最大的漏损）
+             可用率 = SLA 内可用时间（99.9% / 99.5% / 95%）
+             利用率 = 实际售出 ÷ 可售出（最敏感的单一变量）
+
+四项连乘的实际结果：1 × 0.714 × 0.999 × 0.71 × 0.8 ≈ **0.405**——挂牌打四折才是实际收入。
+这就是为什么按挂牌价算 ROI 永远过度乐观。
+
+年运营成本 = 电费 + 制冷 + 人力 + 托管 + 备件 + 网络 + 迁移人力
+             电费 = IT 功率 × PUE × 8760 × 利用率 × 电价
+             制冷 = 电费 × 25%–40%
+             人力 = FTE × 人均成本（小集群 ≥0.5 FTE/节点，大集群 1–2 FTE/站点）
+             网络 = 组网投资 ÷ 折旧年限（万卡集群组网占总投资 15%–25%）
+             备件 = capex × 1%–4%（年故障率 5%–10%，多数是保修换新）
+             迁移人力 = 每代号际迁移的工时成本（被低估，常 ≥1 FTE/年）
+
+年折旧     = IT capex ÷ IT 折旧年限 + 设施 capex ÷ 设施折旧年限
+             IT 折旧年限 = 3–6 年（行业惯例 5 年，最激进的口径）
+             设施折旧年限 = 14 年（行业惯例）
+
+校验：Epoch AI 给的 1 GW 美国站点完整 TCO ≈ **850 万美元/MW/年** ≈ IT 折旧 760 万 + opex 90 万——
+与本页拆解口径一致（IT 按 5 年摊到每 MW）。
+
+投入资本   = IT capex + 设施 capex（+ 在建工程）
+             IT capex = 卡数 × 单卡成本
+             设施 capex = IT 功率 × 单位设施成本（含液冷溢价 ~305 万美元/MW）
+</code></pre>
+<h4 id="02">0.2 智能成本公式（产一单位智能花多少钱）<a class="headerlink" href="#02" title="Permanent link">#</a></h4>
+<pre><code>                              硬件折旧 + 电费 + 机房 + 网络 + 运维 + 迁移人力
+每百万 Token 成本 = ──────────────────────────────────────────────────────
+                     峰值算力 × MFU × 线性扩展率 × 可用率 × 利用率
+</code></pre>
+<p>嵌套展开：</p>
+<pre><code>峰值算力 = 卡数 × 单卡 PFLOPS（分 FP8/FP16/FP4，dense/sparse）
+MFU = 实际有效算力 ÷ 峰值算力
+      训练常规 30–40%；国产 4.5%–27%；前沿实验室 42–52%
+线性扩展率 = ≥1,000 卡时的并行效率（超节点 vs 8 卡柜的核心差异）
+可用率 / 利用率 = 与 0.1 同义，但口径分别从「可对外承诺」与「实际售出」度量
+</code></pre>
+<h4 id="03">0.3 两条公式的关系<a class="headerlink" href="#03" title="Permanent link">#</a></h4>
+<p>ROI 看「<strong>一笔钱多久回本</strong>」——资本视角；每百万 Token 成本看「<strong>产一单位智能花多少钱</strong>」——成本视角。同一座工厂的两本账。</p>
+<ul>
+<li><strong>卖卡时 / P·月</strong>：只有 ROI 公式。MFU 是客户的事，你不用管。</li>
+<li><strong>卖 token</strong>：两条必须同时算。收入端也要过 MFU——客户买的是 token，你的产出量由 MFU 决定，所以 MFU 直接改写分母。</li>
+<li><strong>MFU 是从「卖资源」转为「卖智能」的财务分界线</strong>：卖资源时利用率决定毛利；卖智能时 MFU 决定毛利。</li>
+</ul>
+<h3 id="1">1 因子分析（机制、量级、坑）<a class="headerlink" href="#1" title="Permanent link">#</a></h3>
+<h4 id="11">1.1 产出侧因子<a class="headerlink" href="#11" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">因子</th>
+<th style="text-align: left;">2026 数值区间</th>
+<th style="text-align: left;">量级</th>
+<th style="text-align: left;">坑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>卡数</strong></td>
+<td style="text-align: left;">规模效应拐点在百卡级</td>
+<td style="text-align: left;">8 卡→100 卡成本线 −69%；100 卡→1,000 卡再 −11%；再往上边际收益很小</td>
+<td style="text-align: left;">一开始就把万卡当拐点会高估收益</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>上架率</strong></td>
+<td style="text-align: left;">中国行业均值 71.4%</td>
+<td style="text-align: left;">电到位但卡没到位就是 +29% 漏损</td>
+<td style="text-align: left;">常被占地指标掩盖</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>利用率</strong></td>
+<td style="text-align: left;">60%–85%</td>
+<td style="text-align: left;">每 +10pt = ±10pt EBIT margin</td>
+<td style="text-align: left;">追利用率会牺牲 SLA 与大客户议价</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>峰值算力</strong></td>
+<td style="text-align: left;">单卡 H100 ≈1 PFLOPS FP8 / B300 ≈15 PFLOPS FP4</td>
+<td style="text-align: left;">只看 PFLOPS 不看 MFU 是估值陷阱</td>
+<td style="text-align: left;">跨卡比较必须同精度</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>MFU</strong></td>
+<td style="text-align: left;">训练 30%–40% / 国产 4.5%–27% / 前沿 42%–52%</td>
+<td style="text-align: left;">11%→30% = 单位 token 成本降至 37%</td>
+<td style="text-align: left;">厂商口径常虚高，要第三方实测</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>线性扩展率</strong></td>
+<td style="text-align: left;">8 卡 vs 万卡集群：超节点域内带宽差 9 倍（昇腾 950 超节点 vs NVL72）</td>
+<td style="text-align: left;">单集群 &gt;1,000 卡且要求扩展率 &gt;80% 才值得上超节点</td>
+<td style="text-align: left;">跨节点 all-reduce 被低估</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>可用率</strong></td>
+<td style="text-align: left;">99.9% / 99.5% / 95%</td>
+<td style="text-align: left;">训练客户不容忍中断，99.5% 就拒单</td>
+<td style="text-align: left;">一次性爬坡折断整条流水线</td>
+</tr>
+</tbody>
+</table>
+<h4 id="12">1.2 成本侧因子<a class="headerlink" href="#12" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">因子</th>
+<th style="text-align: left;">2026 数值</th>
+<th style="text-align: left;">量级</th>
+<th style="text-align: left;">坑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>IT capex</strong></td>
+<td style="text-align: left;">H100 单卡 ~$32k；H200 中国渠道 ~$117k</td>
+<td style="text-align: left;">单卡成本占总 capex 的 70%–85%</td>
+<td style="text-align: left;">中国 H200 溢价是美国口径的 3×，不能用国际算法算中国 ROI</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>设施 capex</strong></td>
+<td style="text-align: left;">含液冷溢价 ~305 万美元/MW</td>
+<td style="text-align: left;">设施约占总 capex 的 16%</td>
+<td style="text-align: left;">含液冷、变配电、改造；常被低估</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>折旧年限</strong></td>
+<td style="text-align: left;">IT 3–6 年，设施 14 年</td>
+<td style="text-align: left;"><strong>5 年→3 年：年折旧 +63%，EBIT 从 +33% 变 −2%</strong></td>
+<td style="text-align: left;">行业最大单一变量，财报附注里藏着</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>电价</strong></td>
+<td style="text-align: left;">0.30–0.65 元/度（西部 vs 东部）</td>
+<td style="text-align: left;">0.30→0.65 = EBEL margin −8pt</td>
+<td style="text-align: left;"><strong>被高估</strong>：排在折旧与利用率之后</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>PUE</strong></td>
+<td style="text-align: left;">1.05（浸没）–1.3（老旧风冷）</td>
+<td style="text-align: left;">1.3→1.1 = 电费 −15%</td>
+<td style="text-align: left;">与电价同方向</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>人力</strong></td>
+<td style="text-align: left;">7.5–10 万美元/FTE·年</td>
+<td style="text-align: left;">小集群人力占 opex 大头；大集群几乎可忽略</td>
+<td style="text-align: left;">规模效应的拐点在百卡级就是这个原因</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>网络</strong></td>
+<td style="text-align: left;">万卡集群占总投资的 15%–25%</td>
+<td style="text-align: left;">跨节点 all-reduce 对带宽要求呈几何级数增长</td>
+<td style="text-align: left;">中国集采里网络便宜是因为它在性能预算里</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>备件</strong></td>
+<td style="text-align: left;">capex 的 1%–4%/年</td>
+<td style="text-align: left;">年故障率 5%–10%，多数保修换新</td>
+<td style="text-align: left;">残值预期下移时备件算什么</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>迁移人力</strong></td>
+<td style="text-align: left;">每代号际 ≥1 FTE/年</td>
+<td style="text-align: left;">国产卡框架迁移工时普遍被低估</td>
+<td style="text-align: left;">卖 token 时格外重要</td>
+</tr>
+</tbody>
+</table>
+<h4 id="13">1.3 收入侧因子<a class="headerlink" href="#13" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">因子</th>
+<th style="text-align: left;">2026 口径</th>
+<th style="text-align: left;">量级</th>
+<th style="text-align: left;">坑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>计量方式</strong></td>
+<td style="text-align: left;">卡时 / P月 / token</td>
+<td style="text-align: left;">决定 MFU 在你的账上还是客户账上</td>
+<td style="text-align: left;">三种计量毛利上限差别 2–3 倍</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>合同结构</strong></td>
+<td style="text-align: left;">长约 3–5 年（折价 10%–20%）/ 现货（溢价 20%–50%）/ 批发打包</td>
+<td style="text-align: left;">长约换确定性、现货换溢价</td>
+<td style="text-align: left;">backlog ≠ 收入（要折现）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>客户分级</strong></td>
+<td style="text-align: left;">大客户折扣 10%–30%</td>
+<td style="text-align: left;">挂牌打四折才是实际成交</td>
+<td style="text-align: left;">用挂牌价算 ROI 永远过度乐观</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>批发转租</strong></td>
+<td style="text-align: left;">xAI 租给 Google 11.6–15.8 美元/卡·h</td>
+<td style="text-align: left;">把算力资产证券化，现金流稳</td>
+<td style="text-align: left;">本质是把经营风险换成财务风险</td>
+</tr>
+</tbody>
+</table>
+<h4 id="14_token">1.4 证据：从峰值算力到有效 Token（因子落到数字上的校验）<a class="headerlink" href="#14_token" title="Permanent link">#</a></h4>
+<p><strong>四个效率量（别只看第一个）</strong>
+| 效率量 | 定义 | 国产现状 | 国际对标 |
+|:--|:--|:--|:--|
+| ①峰值算力 | TFLOPS（FP8/FP4 dense） | 950DT FP8 1P / FP4 2P；960 DT FP8 2P / FP4 4P | B300 FP8 5P / FP4 15P；Rubin FP8 25P |
+| ②MFU | 模型算力利用率 | 传统 8 卡集群约 30%；超节点集群可到 2.75 倍水平 | 同等量级 |
+| ③线性扩展率 | 千卡→万卡扩展损耗 | 摩尔 KUAE 95%（损耗 &lt;5%）；昆仑天池 256 有效训练率 97% | DGX SuperPOD 约 95% |
+| ④单位 Token 成本 | ¥/百万 token（含全部摊销） | 天数 IXL144 自测比国际主流方案低约 40%（公司口径） | 基准 |</p>
+<p>注意 ②③④ 都是<strong>系统级</strong>指标，靠超节点、互联、调度拿到，不靠 die 面积。国产卡在 ① 上差 2–5 倍，在 ②③ 上基本追平，这是最值得记住的一组事实。</p>
+<p><strong>昇腾实测（唯一可复现的第三方参照）</strong>
+2026-12-01 DeepSeek 开源 DeepInfer 昇腾生产级推理代码，并公布 12-01 16:00–18:00 线上数据（平台：昇腾 950DT-PC16 UBL128 机型）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">指标</th>
+<th style="text-align: right;">昇腾 950DT</th>
+<th style="text-align: right;">对照（SM100）</th>
+<th style="text-align: right;">相对值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">单卡每小时收入（闲时价、Prefill 80% 负载）</td>
+<td style="text-align: right;">¥117.9（≈$17.6）</td>
+<td style="text-align: right;">$47.5</td>
+<td style="text-align: right;"><strong>约 37%</strong>（公告折算口径；按 ¥7.1/$ 计约 35%）</td>
+</tr>
+<tr>
+<td style="text-align: left;">单卡 Prefill 吞吐（含缓存满载）</td>
+<td style="text-align: right;">929.6K tok/s</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">33%</td>
+</tr>
+<tr>
+<td style="text-align: left;">单卡 Decode 吞吐</td>
+<td style="text-align: right;">7.409K tok/s</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">42%</td>
+</tr>
+<tr>
+<td style="text-align: left;">低并发单路输出速度</td>
+<td style="text-align: right;">137.9 tok/s</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><strong>94%</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">P50 / P90 首字时延</td>
+<td style="text-align: right;">277 / 459 ms</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">平均输入长度</td>
+<td style="text-align: right;">98.44K tokens</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">缓存命中率</td>
+<td style="text-align: right;">97.20%</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">隐藏前提</td>
+</tr>
+<tr>
+<td style="text-align: left;">Prefill : Decode 卡比</td>
+<td style="text-align: right;">1.24 : 1</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">KV Cache 不活跃保留</td>
+<td style="text-align: right;">&gt;72 小时</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+</tbody>
+</table>
+<p>三条必须带上的口径：<strong>①</strong> 收入不是利润，不含折旧/电力/网络/运维；<strong>②</strong> 97.2% 缓存命中率是这组数字成立的隐藏前提，短上下文低命中场景不能直接套用；<strong>③</strong> 「9 万元/月」是八卡集群不是单卡，外界据此把成本高估约 8 倍。</p>
+<p>这份数据的真正价值：它是国产卡第一次在<strong>付费用户 SLA</strong> 下给出的可复现基准，而不是跑分或厂商 PPT。结论也很清楚——<strong>吞吐差 2–3 倍，单用户体感只差 6%</strong>。对推理业务，这意味着国产卡在「低并发高 SLA」场景已经可用，在「高并发拼单位成本」场景还差一截。</p>
+<p><strong>差距归因排序</strong>
+| 因子 | 对有效算力的影响 | 国产状态 |
+|:--|:--|:--|
+| HBM 容量/带宽/配给 | 决定能不能喂饱计算单元，decoder 阶段直接决定吞吐 | 950DT 144GB/4TB/s、960 288GB/9.6TB/s；长鑫 HBM3 刚试产 |
+| 先进封装（2.5D/CoWoS 级） | 决定单封装能塞几颗 die + 几颗 HBM | 华为单片式避让、长电/通富/盛合晶微爬坡 |
+| 软件栈 MFU | 同等硬件 30% ↔ 60% 的差距 | CANN 开源、DeepInfer 补位、智谱 Infra Agent 3× |
+| 互联/SerDes IP | 决定 scale-up 域能做多大 | 自研 ICN/OISA/MetaXLink 起步，224G 缺位 |
+| 制程节点 | 峰值算力与能效，差距 1–1.5 代 | 中芯 N+2/N+3；台积电 2026-12 起断供先进节点 |
+| 功耗/散热 | 决定单柜能装多少卡 | 液冷全链国产可替代 |</p>
+<p>一句话：<strong>制程被高估，HBM 与封装被低估，软件栈被严重低估。</strong></p>
+<p><strong>效率杠杆的性价比排序</strong>
+| 杠杆 | 典型收益 | 代价 | 周期 |
+|:--|:--|:--|:--|
+| 软件/调度优化 | 吞吐 2–3×（智谱 10 万卡实测 3×） | 人力，几乎无 CapEx | 周–月 |
+| 超节点（scale-up 域） | MFU 30% → 2.75 倍水平；单柜算力密度 ×3–8 | 整柜 CapEx、机房改造 | 季 |
+| HBM 代际 | decode 吞吐线性提升 | 采购配额，钱买不到产能 | 年 |
+| 制程升级 | 峰值 +30%、能效 +20% | 拿不到先进节点 | 2–3 年 |
+| 电网友好调度 | 同功率 +24% token 吞吐（NVIDIA DSX MaxLPS × Lambda 实测） | 需电网侧配合 | 季 |</p>
+<p>对买方最实际的动作：<strong>先把软件和调度榨干，再谈换卡</strong>。国产集群今天 MFU 只有 30%，把这一项做到 45% 等于白得 50% 算力。</p>
+<h3 id="2_2026-12">2 基准数值（2026-12）<a class="headerlink" href="#2_2026-12" title="Permanent link">#</a></h3>
+<h4 id="21">2.1 单位成本线（按规模）<a class="headerlink" href="#21" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">规模</th>
+<th style="text-align: right;">单位成本线</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">8 卡</td>
+<td style="text-align: right;">4.8 美元/卡·h</td>
+<td style="text-align: left;">人力 0.5 FTE，托管 1.2–2.4 万/节点·年，几乎全被固定成本吃掉</td>
+</tr>
+<tr>
+<td style="text-align: left;">100 卡</td>
+<td style="text-align: right;">1.5 美元/卡·h</td>
+<td style="text-align: left;">人力 1 FTE 摊薄，规模效应陡降</td>
+</tr>
+<tr>
+<td style="text-align: left;">1,000 卡</td>
+<td style="text-align: right;">1.34 美元/卡·h</td>
+<td style="text-align: left;">电力 + 设施 + 人力 1.5 FTE 比例改善</td>
+</tr>
+<tr>
+<td style="text-align: left;">10,000 卡</td>
+<td style="text-align: right;">~1.30 美元/卡·h</td>
+<td style="text-align: left;">边际收益很小，拐点已过</td>
+</tr>
+</tbody>
+</table>
+<p>市场成交锚：H200 3.5、B300 9.7、昇腾 ≈16.5 美元/卡·h；xAI 批发 11.6–15.8。<strong>成本线 2–4 倍的租价区间就是健康的</strong>。</p>
+<h4 id="22_1000_h100_1_mw">2.2 算例：1,000 张 H100 级卡 ≈ 1 MW<a class="headerlink" href="#22_1000_h100_1_mw" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">假设</th>
+<th style="text-align: left;">取值</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">capex</td>
+<td style="text-align: left;">3,800 万美元</td>
+<td style="text-align: left;">Epoch AI 3.8 万美元/kW 口径</td>
+</tr>
+<tr>
+<td style="text-align: left;">折旧</td>
+<td style="text-align: left;">683 万/年</td>
+<td style="text-align: left;">IT 5 年 + 设施 14 年</td>
+</tr>
+<tr>
+<td style="text-align: left;">电费 + 制冷</td>
+<td style="text-align: left;">62.6 万 + 18.8 万</td>
+<td style="text-align: left;">0.0834 美元/度、PUE 1.14</td>
+</tr>
+<tr>
+<td style="text-align: left;">人力</td>
+<td style="text-align: left;">13 万</td>
+<td style="text-align: left;">1.5 FTE</td>
+</tr>
+<tr>
+<td style="text-align: left;">备件 + 网络</td>
+<td style="text-align: left;">38 万 + 20 万</td>
+<td style="text-align: left;">capex 1% + 带宽</td>
+</tr>
+<tr>
+<td style="text-align: left;">年 opex</td>
+<td style="text-align: left;">153 万</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">有效卡时</td>
+<td style="text-align: left;">622 万卡·h</td>
+<td style="text-align: left;">1,000 × 8,760 × 71%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>单位成本线</strong></td>
+<td style="text-align: left;"><strong>1.34 美元/卡·h</strong></td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<h4 id="23_20_h">2.3 敏感性（售价 2.0 美元/卡·h 示例）<a class="headerlink" href="#23_20_h" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">变量</th>
+<th style="text-align: left;">取值</th>
+<th style="text-align: left;">EBIT margin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">利用率</td>
+<td style="text-align: left;">60% / 71% / 85%</td>
+<td style="text-align: left;">21% / 33% / 44%</td>
+</tr>
+<tr>
+<td style="text-align: left;">折旧年限</td>
+<td style="text-align: left;">3 / 5 / 6 年</td>
+<td style="text-align: left;">−2% / 33% / 41%</td>
+</tr>
+<tr>
+<td style="text-align: left;">电价</td>
+<td style="text-align: left;">0.042 / 0.083 / 0.091 美元/度</td>
+<td style="text-align: left;">36% / 33% / 25%</td>
+</tr>
+<tr>
+<td style="text-align: left;">规模</td>
+<td style="text-align: left;">8 / 100 / 1,000 卡</td>
+<td style="text-align: left;">成本线 4.8 / 1.5 / 1.34 美元/卡·h</td>
+</tr>
+</tbody>
+</table>
+<p><strong>结论排序</strong>：折旧年限 &gt; 利用率 &gt; 规模 &gt; 电价。但<strong>运营上每天能动的是利用率</strong>，折旧年限是一次性口径选择。</p>
+<h4 id="24_roi">2.4 ROI 口径摆幅（同一座机房，全部合规）<a class="headerlink" href="#24_roi" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">口径组合</th>
+<th style="text-align: right;">分子</th>
+<th style="text-align: right;">分母</th>
+<th style="text-align: right;">ROI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">IT 折旧 3 年</td>
+<td style="text-align: right;">0.24M</td>
+<td style="text-align: right;">32M</td>
+<td style="text-align: right;"><strong>0.8%</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">IT 5 年 + 设施 14 年（全口径）</td>
+<td style="text-align: right;">4.08M</td>
+<td style="text-align: right;">38M</td>
+<td style="text-align: right;">10.7%</td>
+</tr>
+<tr>
+<td style="text-align: left;">IT 5 年、设施算集团投入</td>
+<td style="text-align: right;">4.51M</td>
+<td style="text-align: right;">32M</td>
+<td style="text-align: right;">14.1%</td>
+</tr>
+<tr>
+<td style="text-align: left;">IT 折旧 6 年</td>
+<td style="text-align: right;">5.58M</td>
+<td style="text-align: right;">32M</td>
+<td style="text-align: right;">17.4%</td>
+</tr>
+<tr>
+<td style="text-align: left;">EBITDA − 维护性 capex 1%</td>
+<td style="text-align: right;">10.53M</td>
+<td style="text-align: right;">38M</td>
+<td style="text-align: right;">27.7%</td>
+</tr>
+<tr>
+<td style="text-align: left;">EBITDA（不减折旧）</td>
+<td style="text-align: right;">10.91M</td>
+<td style="text-align: right;">38M</td>
+<td style="text-align: right;"><strong>28.7%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>36 倍摆动全部合规。<strong>折旧年限贡献 0.8 ↔ 17.4、capex 归属贡献 10.7 ↔ 14.1、EBIT vs EBITDA 贡献 10.7 ↔ 28.7。</strong>看别人 ROI 只问三件事：折旧几年、设施算谁头上、EBIT 还是 EBITDA。</p>
+<h4 id="25">2.5 优秀 / 正常 / 危险三档<a class="headerlink" href="#25" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">指标</th>
+<th style="text-align: left;">优秀</th>
+<th style="text-align: left;">正常</th>
+<th style="text-align: left;">危险</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">EBIT margin（云分部）</td>
+<td style="text-align: left;">25%–35%</td>
+<td style="text-align: left;">10%–20%</td>
+<td style="text-align: left;">&lt;5%</td>
+</tr>
+<tr>
+<td style="text-align: left;">EBITDA margin</td>
+<td style="text-align: left;">55%–65%</td>
+<td style="text-align: left;">40%–50%</td>
+<td style="text-align: left;">&lt;30%</td>
+</tr>
+<tr>
+<td style="text-align: left;">上架率</td>
+<td style="text-align: left;">85%</td>
+<td style="text-align: left;">71%</td>
+<td style="text-align: left;">&lt;65%</td>
+</tr>
+<tr>
+<td style="text-align: left;">PUE</td>
+<td style="text-align: left;">≤1.1</td>
+<td style="text-align: left;">1.2</td>
+<td style="text-align: left;">&gt;1.3</td>
+</tr>
+<tr>
+<td style="text-align: left;">MFU（训练）</td>
+<td style="text-align: left;">40%–50%</td>
+<td style="text-align: left;">30%</td>
+<td style="text-align: left;">&lt;15%</td>
+</tr>
+<tr>
+<td style="text-align: left;">capex / 收入</td>
+<td style="text-align: left;">&lt;40%</td>
+<td style="text-align: left;">50%–70%</td>
+<td style="text-align: left;">&gt;80%</td>
+</tr>
+<tr>
+<td style="text-align: left;">债务 / 调整后 EBITDA</td>
+<td style="text-align: left;">&lt;3×</td>
+<td style="text-align: left;">3–4×</td>
+<td style="text-align: left;">&gt;4×</td>
+</tr>
+</tbody>
+</table>
+<p>注：本表为<strong>本页经验区间</strong>，非机构口径，用于快速判断项目。</p>
+<h3 id="3">3 商业模式推演：四种玩家各能赚多少<a class="headerlink" href="#3" title="Permanent link">#</a></h3>
+<h4 id="31">3.1 卖卡时（二房东）<a class="headerlink" href="#31" title="Permanent link">#</a></h4>
+<p>收入 = 卡数 × 8,760 × 利用率 × 单价
+成本 = IT 折旧 + 设施折旧 + 运营</p>
+<p>EBIT margin ≈ <strong>10%–30%</strong>（折旧口径 + 利用率主导的窄区间）</p>
+<p>证据：CoreWeave 单季营收 +168% 但净亏 7 亿美元，新云 EBITDA 口径好看、EBIT 口径承压。资产周转率与折旧年限是命门。</p>
+<h4 id="32_tokenai">3.2 卖 token（AI 工厂）<a class="headerlink" href="#32_tokenai" title="Permanent link">#</a></h4>
+<p>收入 = 调用量 × 单价（收入端要过 MFU）
+成本 = 折旧 + 运营 + <strong>MFU 折扣</strong></p>
+<p>EBIT margin ≈ <strong>20%–50%（取决于 MFU）</strong>：
+- MFU ≥30% → 单位 token 成本降至 MFU 15% 时的 50%，毛利 ≈50%
+- MFU 15%–30% → 临界
+- MFU &lt;15% → 卖 token 比卖卡时更亏</p>
+<p><strong>分水岭</strong>：你的 MFU 是否显著高于客户自建。否则只是把客户的风险接到自己身上。</p>
+<h4 id="33_asic_token">3.3 自研 ASIC + 卖 token（垂直整合）<a class="headerlink" href="#33_asic_token" title="Permanent link">#</a></h4>
+<p>成本 − 30%–50%（BOM 从谈判价变成本价）
+EBIT margin ≈ <strong>40%–60%</strong></p>
+<p>证据：Google TPU + Anthropic 5GW 协议；亚马逊 Trainium2 → 100 万颗 Rainier 集群。条件是自研量要足够摊平流片与软件栈。</p>
+<h4 id="34">3.4 运营商云（资源租金）<a class="headerlink" href="#34" title="Permanent link">#</a></h4>
+<p>收入 = 资源租售 × 电力 + 政策
+成本 = 电力指标 + 属地资源 + 体制成本</p>
+<p>EBIT margin ≈ <strong>5%–15%</strong>（低毛利、稳定、靠规模与政策）</p>
+<p>证据：中国三运营商云份额上升但财务薄；移动云 AIDC +486% 是收入不是利润。</p>
+<h4 id="35">3.5 一图对照<a class="headerlink" href="#35" title="Permanent link">#</a></h4>
+<pre><code>                  卖卡时(10–30%) → 卖 token(20–50%) → 自研+卖token(40–60%)
+                  门槛：利用率   → 门槛：MFU ≥30%   → 门槛：自研规模
+                  客户风险承担   → 云厂商承担       → 云厂商承担+技术栈
+运营商云(5–15%)：横跨所有形态的最低毛利档
+</code></pre>
+<h3 id="4">4 总量与形态：全球吉瓦级、中国多站堆<a class="headerlink" href="#4" title="Permanent link">#</a></h3>
+<blockquote>
+<p>这一节回答：为什么 §1 的「卡数、capex、利用率」是这个数值区间，而不是别的。</p>
+</blockquote>
+<h4 id="41">4.1 全球：头部已从「万卡」进入「吉瓦」<a class="headerlink" href="#41" title="Permanent link">#</a></h4>
+<p>2026 年这一层的变化不是「谁又买了多少卡」，而是<strong>计量单位换了</strong>：从「万卡集群」变成「GW 级园区」，且合同期限拉到 2028–2030。下表只收有公开金额或卡数的项目，口径各自标注。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">站点/项目</th>
+<th style="text-align: left;">业主</th>
+<th style="text-align: left;">加速器规模</th>
+<th style="text-align: left;">功率</th>
+<th style="text-align: left;">状态与时间</th>
+<th style="text-align: left;">口径 / 来源日期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Colossus 1（孟菲斯）</td>
+<td style="text-align: left;">xAI</td>
+<td style="text-align: left;">约 23 万颗（15 万 H100、5 万 H200、3 万 GB200）</td>
+<td style="text-align: left;">数百 MW</td>
+<td style="text-align: left;">2024 投运</td>
+<td style="text-align: left;">公司披露，本站 2026-10 整理</td>
+</tr>
+<tr>
+<td style="text-align: left;">Colossus 2（孟菲斯）</td>
+<td style="text-align: left;">xAI</td>
+<td style="text-align: left;">55 万颗 GB200/GB300（11 万 GB200 + 44 万 GB300，2026-09-25 披露）；年底目标约 121 万颗；含 Colossus 1 园区合计约 144 万颗</td>
+<td style="text-align: left;">初始 1 GW，目标 2 GW；单集群 210–220 MW（91 天 / 64 天建成）</td>
+<td style="text-align: left;">2026-01 投运，分三批扩建</td>
+<td style="text-align: left;">公司披露 + Epoch AI 估算 capex 358 亿美元（满建 580 亿）</td>
+</tr>
+<tr>
+<td style="text-align: left;">Fairwater（威斯康星 + 亚特兰大）</td>
+<td style="text-align: left;">微软 / OpenAI</td>
+<td style="text-align: left;">数十万颗 GB200/GB300，单机架 72 颗 NVLink 域</td>
+<td style="text-align: left;">未披露；已签近 5 GW 天然气协议</td>
+<td style="text-align: left;">威州园区 2026-06-23 全面投运，亚特兰大 2025-10</td>
+<td style="text-align: left;">微软官方，本站 2026-10</td>
+</tr>
+<tr>
+<td style="text-align: left;">OpenAI 合约算力（跨站点合计）</td>
+<td style="text-align: left;">OpenAI</td>
+<td style="text-align: left;">NVIDIA 10 GW（首期 1 GW，2026H2 交付 Vera Rubin）+ AMD 6 GW + Broadcom 自研 ASIC 10 GW（2026H2 起部署，2029 年底完成）</td>
+<td style="text-align: left;">合计约 26 GW 合同量</td>
+<td style="text-align: left;">在建、分年交付</td>
+<td style="text-align: left;">三方公告，2026-10</td>
+</tr>
+<tr>
+<td style="text-align: left;">Anthropic（跨云三线）</td>
+<td style="text-align: left;">Anthropic</td>
+<td style="text-align: left;">Google TPU 最高 100 万颗（2026 内 &gt;1 GW）+ AWS Trainium 5 GW（Project Rainier 百万颗）+ AMD 最高 2 GW</td>
+<td style="text-align: left;">2026 年底目标约 5 GW 可用</td>
+<td style="text-align: left;">在建、分年交付</td>
+<td style="text-align: left;">公司公告，2026-10</td>
+</tr>
+<tr>
+<td style="text-align: left;">Meta（自建 + 外采）</td>
+<td style="text-align: left;">Meta</td>
+<td style="text-align: left;">AMD Instinct 最高 6 GW（首批 1 GW 2026H2）+ 自研 MTIA + 租用 TPU</td>
+<td style="text-align: left;">6 GW 为计划上限</td>
+<td style="text-align: left;">首批 Helios 已进机房测试</td>
+<td style="text-align: left;">AMD/Meta 联合公告 2026-10-27</td>
+</tr>
+<tr>
+<td style="text-align: left;">Project Rainier</td>
+<td style="text-align: left;">AWS / Anthropic</td>
+<td style="text-align: left;">约 100 万颗 Trainium2</td>
+<td style="text-align: left;">未取到</td>
+<td style="text-align: left;">2025 起分批上线</td>
+<td style="text-align: left;">媒体转述</td>
+</tr>
+<tr>
+<td style="text-align: left;">Oracle 云区域</td>
+<td style="text-align: left;">Oracle</td>
+<td style="text-align: left;">5 万颗 MI450 + Stargate 站点承建</td>
+<td style="text-align: left;">未取到</td>
+<td style="text-align: left;">2026–2027</td>
+<td style="text-align: left;">媒体转述</td>
+</tr>
+</tbody>
+</table>
+<p><strong>全球总量锚</strong>：AI 服务器 2026 年营收 4,790 亿美元（占服务器总盘 6,392 亿的 75%），2027 年近 9,200 亿（占 81%）、出货 +36%；九大 CSP 资本开支 2026 年 9,570 亿美元（+106%）→ 2027 年 &gt;1.5 万亿美元（+60%）（TrendForce 2026-10）。这两个数比任何单站卡数都更能说明「总量在哪」。</p>
+<p><strong>五个读数（跨站比较的规矩）</strong></p>
+<ol>
+<li><strong>计量单位换了</strong>：美国头部单站已到 1–2 GW（Colossus 2 目标 2 GW、OpenAI 合同量 26 GW），中国最大单点是十万卡（对应几十 MW 级）。差的是一个数量级的电力获取能力，不是芯片数量。</li>
+<li><strong>形态不同</strong>：中国是「42 个万卡站 + 少数十万卡站」的分布式网状结构，美国是「少数超级单点 + 跨州组网」（微软 Fairwater 用跨州光纤把两站拼成一台机器）。前者抗单点风险、便于就近服务；后者追求单集群规模效率。</li>
+<li><strong>规模 ≠ 有效算力</strong>：xAI 集群 MFU 约 11%（内部备忘录称「低得尴尬」），国产 8 卡集群 MFU 约 30%。谁的软件栈和调度更好，谁的每瓦 token 就更高——这一层的差距比芯片制程更容易被低估。</li>
+<li><strong>电力是第一约束</strong>：xAI 自备 100 万千瓦级天然气电厂 + 约 2000 MW / 3.3 GWh 储能，微软签近 5 GW 气电。国内对应的是「东数西算」枢纽的就近绿电 + 电网配套，约束从「拿不到卡」变成「拿不到电和变电站」。</li>
+<li><strong>商业模式在变</strong>：Colossus 2 已对外批发（Google 租 11 万颗约 9.2 亿美元/月，Anthropic 近 12.5 亿美元/月，合同至 2029 年）。训练设施变成算力房东，这是「算力=重资产基础设施」的直接证据。</li>
+</ol>
+<h4 id="42">4.2 装机与需求：总量够大，但结构不对<a class="headerlink" href="#42" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">指标</th>
+<th style="text-align: right;">数值</th>
+<th style="text-align: left;">时点</th>
+<th style="text-align: left;">来源口径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">中国智能算力规模</td>
+<td style="text-align: right;">1,590 EFLOPS</td>
+<td style="text-align: left;">2025 年底</td>
+<td style="text-align: left;">工信部</td>
+</tr>
+<tr>
+<td style="text-align: left;">中国智能算力规模</td>
+<td style="text-align: right;">2,185 EFLOPS（+177%）</td>
+<td style="text-align: left;">2026-06 底</td>
+<td style="text-align: left;">工信部</td>
+</tr>
+<tr>
+<td style="text-align: left;">中国智能算力规模（预测）</td>
+<td style="text-align: right;">2,576.5 EFLOPS（+87.9%）</td>
+<td style="text-align: left;">2026 全年</td>
+<td style="text-align: left;">IDC</td>
+</tr>
+<tr>
+<td style="text-align: left;">2030 目标</td>
+<td style="text-align: right;">9,800 EFLOPS（相对 2025 年底 1,590 EFLOPS 为 6.2×，即「增长 5 倍以上」）</td>
+<td style="text-align: left;">2030</td>
+<td style="text-align: left;">工信部「十五五」规划</td>
+</tr>
+<tr>
+<td style="text-align: left;">全国算力设施上架率</td>
+<td style="text-align: right;">71.4%</td>
+<td style="text-align: left;">2026-06</td>
+<td style="text-align: left;">工信部</td>
+</tr>
+<tr>
+<td style="text-align: left;">万卡级智算集群</td>
+<td style="text-align: right;">42 个</td>
+<td style="text-align: left;">2026 上半年</td>
+<td style="text-align: left;">工信部</td>
+</tr>
+<tr>
+<td style="text-align: left;">全国产十万卡集群</td>
+<td style="text-align: right;">曙光 8000（郑州），首例</td>
+<td style="text-align: left;">2026-07</td>
+<td style="text-align: left;">官方发布</td>
+</tr>
+<tr>
+<td style="text-align: left;">先进存力</td>
+<td style="text-align: right;">当前约 32% 占比 / 2,021 EB 总存力 → 2030 目标 1,700 EB</td>
+<td style="text-align: left;">2026-06 / 2030</td>
+<td style="text-align: left;">工信部</td>
+</tr>
+<tr>
+<td style="text-align: left;">信息基础设施五年投资</td>
+<td style="text-align: right;">3.8 万亿元</td>
+<td style="text-align: left;">2026–2030</td>
+<td style="text-align: left;">工信部</td>
+</tr>
+<tr>
+<td style="text-align: left;">新建大型算力设施 PUE</td>
+<td style="text-align: right;">&lt; 1.2（「十四五」末为 1.25）</td>
+<td style="text-align: left;">2030</td>
+<td style="text-align: left;">工信部</td>
+</tr>
+</tbody>
+</table>
+<p>两个数字放在一起看最有信息量：<strong>+87.9% 的增速</strong> 与 <strong>71.4% 的上架率</strong>。增速说明需求真在爆发，上架率说明供给的结构不对——已建成的算力里近三成找不到负载，而真正紧俏的高端训练算力一直在排队。</p>
+<h4 id="43">4.3 芯片出货：替代率的三条曲线<a class="headerlink" href="#43" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">口径</th>
+<th style="text-align: left;">2025</th>
+<th style="text-align: left;">2026H1</th>
+<th style="text-align: left;">2027（预测）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">中国 AI 加速卡总出货</td>
+<td style="text-align: left;">约 400 万张</td>
+<td style="text-align: left;">约 200 万颗（半年）</td>
+<td style="text-align: left;">未取到</td>
+</tr>
+<tr>
+<td style="text-align: left;">国产品牌出货</td>
+<td style="text-align: left;">约 165 万张</td>
+<td style="text-align: left;">约 100 万颗+</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">国产份额（颗数）</td>
+<td style="text-align: left;">约 41%</td>
+<td style="text-align: left;"><strong>50%（首次过半，IDC）</strong></td>
+<td style="text-align: left;">60–70%（券商/产业口径）</td>
+</tr>
+<tr>
+<td style="text-align: left;">英伟达在华份额（颗数）</td>
+<td style="text-align: left;">约 55%</td>
+<td style="text-align: left;">34%（67.8 万颗，-44% YoY）</td>
+<td style="text-align: left;">25–30%（本页中性判断）</td>
+</tr>
+<tr>
+<td style="text-align: left;">国产份额（收入，年底预测）</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">昇腾约 50%、英伟达约 8%（Bernstein 2026-09）</td>
+</tr>
+</tbody>
+</table>
+<p>三组数字不要混用：IDC 的 34%/50% 是<strong>出货量实测</strong>；Bernstein 的 8%/50% 是<strong>收入口径年底预测</strong>；徐直军在全联接大会说「昇腾中国份额已超英伟达」是<strong>厂商自述</strong>。三者都成立，因为分母不同。</p>
+<h4 id="44_160">4.4 供给缺口：160 万颗从哪来<a class="headerlink" href="#44_160" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: right;">数值</th>
+<th style="text-align: left;">口径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">2026 年国产 AI 芯片需求</td>
+<td style="text-align: right;">约 420 万颗</td>
+<td style="text-align: left;">彭博行业研究</td>
+</tr>
+<tr>
+<td style="text-align: left;">2026 年国产 AI 芯片供给</td>
+<td style="text-align: right;">约 260 万颗</td>
+<td style="text-align: left;">同上</td>
+</tr>
+<tr>
+<td style="text-align: left;">缺口</td>
+<td style="text-align: right;"><strong>约 160 万颗（38%）</strong></td>
+<td style="text-align: left;">同上</td>
+</tr>
+<tr>
+<td style="text-align: left;">缺口主因</td>
+<td style="text-align: right;">HBM 配给</td>
+<td style="text-align: left;">同上</td>
+</tr>
+<tr>
+<td style="text-align: left;">涨价佐证</td>
+<td style="text-align: right;">950DT ¥25 万+（两月最多 +50%）、910C ¥11 万+、MLU690 +20~30%</td>
+<td style="text-align: left;">渠道/媒体口径，见 <code>GPU-Price.md</code> §1</td>
+</tr>
+<tr>
+<td style="text-align: left;">备货佐证</td>
+<td style="text-align: right;">寒武纪存货 116.65 亿元（+136%）、摩尔 33.63 亿元（+152%）</td>
+<td style="text-align: left;">Q3 财报</td>
+</tr>
+</tbody>
+</table>
+<p>这个缺口解释了 2026 年一切反常现象：为什么国产卡敢涨价、为什么财报里存货和预付款翻倍、为什么互联网大厂开始接受「国产卡 + 长协」。<strong>谁能锁到 HBM，谁就能交付。</strong></p>
+<h4 id="45">4.5 三处结构错配<a class="headerlink" href="#45" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">错配</th>
+<th style="text-align: left;">现状</th>
+<th style="text-align: left;">谁在填</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">品类错配</td>
+<td style="text-align: left;">高端训练算力紧、推理算力放量、大显存/高带宽紧</td>
+<td style="text-align: left;">超节点（训练）、国产推理卡（950PR/M100/S5000）</td>
+</tr>
+<tr>
+<td style="text-align: left;">区域错配</td>
+<td style="text-align: left;">部分智算中心「重建设轻运营」，同质化算力无负载</td>
+<td style="text-align: left;">东数西算调度、词元出海（汕头→东南亚）</td>
+</tr>
+<tr>
+<td style="text-align: left;">代际错配</td>
+<td style="text-align: left;">存量 H20/H100 跑旧模型，新模型要 FP8/FP4 + 大显存</td>
+<td style="text-align: left;">不是换卡就是换架构，中间没有平滑路径</td>
+</tr>
+</tbody>
+</table>
+<h3 id="5_l0l6">5 供应链：六层档案 L0–L6<a class="headerlink" href="#5_l0l6" title="Permanent link">#</a></h3>
+<blockquote>
+<p>这一节回答：§1 各因子受什么供给约束、市场在哪些环节、对应哪些标的。</p>
+</blockquote>
+<h4 id="50">5.0 总览矩阵：一层一层的卡点、钱与标的<a class="headerlink" href="#50" title="Permanent link">#</a></h4>
+<p>先看这张表。它把「卡得多狠」「替代得多快」「钱在哪」「谁在赚」「盯什么」压在一行里；下面 4.1–4.7 逐层展开，金额的完整清单在附录 A。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">层</th>
+<th style="text-align: left;">环节</th>
+<th style="text-align: left;">卡点强度</th>
+<th style="text-align: left;">替代进度（2026-12）</th>
+<th style="text-align: left;">市场规模 / 单价（2026）</th>
+<th style="text-align: left;">代表标的</th>
+<th style="text-align: left;">这一层盯什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">L0</td>
+<td style="text-align: left;">电力与散热</td>
+<td style="text-align: left;">低（工程与材料）</td>
+<td style="text-align: left;">已替代，可出口</td>
+<td style="text-align: left;">液冷 450–520 万美元/MW vs 风冷 180 万；GB200 单柜液冷件 9.9 万美元；中国金额未取到</td>
+<td style="text-align: left;">英维克、申菱环境、高澜股份；科华数据、麦格米特、中恒电气；润泽科技、万国数据、世纪互联</td>
+<td style="text-align: left;">单柜 140→230→600 kW 能不能扛；PUE ≤1.1；变压器交期</td>
+</tr>
+<tr>
+<td style="text-align: left;">L1</td>
+<td style="text-align: left;">芯片与显存</td>
+<td style="text-align: left;">高（制造 + 配额）</td>
+<td style="text-align: left;">颗数过半，HBM 未破</td>
+<td style="text-align: left;">中国 AI 芯片 3,039 亿元（2025）→1.6 万亿（2030）；HBM 全球 546 亿美元</td>
+<td style="text-align: left;">华为昇腾、寒武纪、海光、昆仑芯、平头哥、沐曦、摩尔线程、燧原、天数、壁仞；长鑫存储</td>
+<td style="text-align: left;">中芯 7nm 产能与良率；长鑫 HBM3；集采单价</td>
+</tr>
+<tr>
+<td style="text-align: left;">L2</td>
+<td style="text-align: left;">整机与超节点</td>
+<td style="text-align: left;">中（系统工程）</td>
+<td style="text-align: left;">形态追平，规模交付</td>
+<td style="text-align: left;">超节点 3,414 亿元（2028，CAGR 194%）；集采 57 万元/卡、491 万元/台</td>
+<td style="text-align: left;">中科曙光、浪潮信息、新华三、联想、工业富联、中兴通讯</td>
+<td style="text-align: left;">交付台数；柜内互联是否自研；联调能否出指标</td>
+</tr>
+<tr>
+<td style="text-align: left;">L3</td>
+<td style="text-align: left;">网络与光互联</td>
+<td style="text-align: left;">中高（IP + 工艺）</td>
+<td style="text-align: left;">光模块强，交换芯片弱</td>
+<td style="text-align: left;">光模块约 100 亿美元/季（年化 ~400 亿）；2030 DC 光模块 880 亿美元；交换芯片未取到</td>
+<td style="text-align: left;">中际旭创、新易盛、天孚通信、光迅科技；盛科通信；澜起科技</td>
+<td style="text-align: left;">800G/1.6T 结构；CPO/NPO 路线；1.6T 缺口</td>
+</tr>
+<tr>
+<td style="text-align: left;">L4</td>
+<td style="text-align: left;">存储</td>
+<td style="text-align: left;">中（制造）</td>
+<td style="text-align: left;">标准存储可替，HBM 在爬</td>
+<td style="text-align: left;">先进存力 2,021 EB（先进占 32%）→ 1,700 EB（2030）</td>
+<td style="text-align: left;">长江存储、长鑫存储、江波龙、佰维存储；华为 OceanStor、曙光 ParaStor</td>
+<td style="text-align: left;">KV Cache 分级能力；SSD/DRAM 涨价</td>
+</tr>
+<tr>
+<td style="text-align: left;">L5</td>
+<td style="text-align: left;">软件栈</td>
+<td style="text-align: left;">低卡点、高差距</td>
+<td style="text-align: left;">生态靠时间堆，不能并购换来</td>
+<td style="text-align: left;">无独立口径（隐含在整机溢价与云毛利）</td>
+<td style="text-align: left;">华为 CANN、寒武纪 Neuware、燧原 TopsRider；无问芯穹、硅基流动</td>
+<td style="text-align: left;">第三方实测 MFU；Day-0 支持数；迁移人天</td>
+</tr>
+<tr>
+<td style="text-align: left;">L6</td>
+<td style="text-align: left;">运营与需求</td>
+<td style="text-align: left;">低（商业）</td>
+<td style="text-align: left;">建设快、上架慢</td>
+<td style="text-align: left;">智能算力 2,576.5 EFLOPS（+87.9%）；上架率 71.4%；五年投资 3.8 万亿</td>
+<td style="text-align: left;">阿里云、腾讯云、火山引擎、三大运营商；并行科技、青云；智谱、月之暗面</td>
+<td style="text-align: left;">上架率；Token 日调用；租赁毛利</td>
+</tr>
+</tbody>
+</table>
+<p>读法三条：<strong>L0/L1 决定能不能交付，L2/L3 决定能交多少，L5/L6 决定赚不赚钱。</strong>红区（L1 的 HBM 与大封装）卡的是交付，绿区（L0、L3 的光模块）是出口项不是短板。<strong>同一家公司常横跨多层</strong>（华为同时占 L1/L2/L5/L6，阿里同时占 L1/L2/L6），按层看是看卡点，按公司看是看兑现。</p>
+<h4 id="501_20">5.0.1 换个切法：20 个环节的四象限<a class="headerlink" href="#501_20" title="Permanent link">#</a></h4>
+<p>按「卡得多狠」和「替代得多快」两个轴，把 20 个环节放进四个象限。4.0 是「按层看」，这张是「按环节看」。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">象限</th>
+<th style="text-align: left;">含义</th>
+<th style="text-align: left;">环节</th>
+<th style="text-align: left;">2027 判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">红（又卡又慢）</td>
+<td style="text-align: left;">被管制 + 短期无解</td>
+<td style="text-align: left;">HBM3/HBM4 颗粒、CoWoS-L 级大封装、224G SerDes IP、先进节点 EDA</td>
+<td style="text-align: left;">仍是硬约束，靠库存与降代对冲</td>
+</tr>
+<tr>
+<td style="text-align: left;">黄（卡但在追）</td>
+<td style="text-align: left;">有路径，进度看产能</td>
+<td style="text-align: left;">7nm 级逻辑代工（中芯 N+2/N+3）、交换芯片、光模块 DSP、HBM 配套（TSV/混合键合）</td>
+<td style="text-align: left;">2027 部分缓解，2028 才谈得上松</td>
+</tr>
+<tr>
+<td style="text-align: left;">绿（不卡且已替代）</td>
+<td style="text-align: left;">可国产、可出口</td>
+<td style="text-align: left;">液冷（冷板/CDU/快接头）、电源、机柜、PCB、服务器整机、光模块封装</td>
+<td style="text-align: left;">已进入海外核心 BOM，是出口项不是短板</td>
+</tr>
+<tr>
+<td style="text-align: left;">灰（不卡但没做）</td>
+<td style="text-align: left;">有能力没投入</td>
+<td style="text-align: left;">部分推理 ASIC 设计、GDDR 大显存路线、风冷改存量机房</td>
+<td style="text-align: left;">商业选择问题，不是技术问题</td>
+</tr>
+</tbody>
+</table>
+<p>一个常见错误是把这四类混成一个「国产化率」报数字。正确读法：<strong>红区决定能不能交付，黄区决定能交多少，绿区决定赚不赚钱。</strong></p>
+<h4 id="51_l0">5.1 L0 电力与散热：最早被解决的一层，也是最容易被忽略的天花板<a class="headerlink" href="#51_l0" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">数据</th>
+<th style="text-align: left;">口径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">单卡 TDP 演进</td>
+<td style="text-align: left;">H100 700W → GB300 ~1400W → Rubin R200 2300W</td>
+<td style="text-align: left;">厂商规格</td>
+</tr>
+<tr>
+<td style="text-align: left;">机柜功耗演进</td>
+<td style="text-align: left;">传统 5–15kW → GB300 NVL72 ~140kW → VR200 NVL72 190–230kW → Rubin Ultra NVL576 600kW</td>
+<td style="text-align: left;">Thunder Compute 汇总</td>
+</tr>
+<tr>
+<td style="text-align: left;">风冷物理上限</td>
+<td style="text-align: left;">25–40kW/柜（业界共识）；100kW+ 彻底失效</td>
+<td style="text-align: left;">行业经验值</td>
+</tr>
+<tr>
+<td style="text-align: left;">冷板</td>
+<td style="text-align: left;">60–100kW/柜，PUE 1.1–1.2</td>
+<td style="text-align: left;">同上</td>
+</tr>
+<tr>
+<td style="text-align: left;">浸没式</td>
+<td style="text-align: left;">单相 &gt;100kW，两相 &gt;200kW，PUE ≤1.05</td>
+<td style="text-align: left;">同上</td>
+</tr>
+<tr>
+<td style="text-align: left;">成本锚点</td>
+<td style="text-align: left;">GB200 NVL72 一柜液冷部件约 $9.9 万（冷板+CDU 占 3/4）；100kW 浸没系统 $9–18 万；机房改造 $400–800 万/MW，周期约 18 个月</td>
+<td style="text-align: left;">公开测算</td>
+</tr>
+<tr>
+<td style="text-align: left;">价值量增长</td>
+<td style="text-align: left;">Rubin 液冷系统价值量比 GB300 +40%；800VDC 后电源 BOM +30%；PSU 5.5kW→18.3kW</td>
+<td style="text-align: left;">供应链调研</td>
+</tr>
+<tr>
+<td style="text-align: left;">全球液冷渗透</td>
+<td style="text-align: left;">2024 约 20% → 2025 约 37% → 2029 &gt;45%</td>
+<td style="text-align: left;">Omdia</td>
+</tr>
+<tr>
+<td style="text-align: left;">中国政策约束</td>
+<td style="text-align: left;">新建大型算力设施 PUE &lt; 1.2</td>
+<td style="text-align: left;">工信部</td>
+</tr>
+<tr>
+<td style="text-align: left;">国产位置</td>
+<td style="text-align: left;">英维克 26H1 海外收入占比 71.4%；飞龙液冷泵小功率平台订单 &gt;5 万台；快接头/冷板已进海外云供应链</td>
+<td style="text-align: left;">公司/媒体口径</td>
+</tr>
+</tbody>
+</table>
+<p>判断：这是国产替代<strong>完成度最高</strong>的一层，且已经变成「卖给别人」而不是「自己够用」。真正的天花板不在散热技术，在<strong>电力</strong>——Anthropic 规划 5GW、OpenAI 10GW 量级，中国移动 2027 年算力投资 1,000 亿元以上。当单柜 600kW 时，选址、承重（液冷机柜可达 3.2 吨）、并网排队、水耗才是硬约束。电网友好型调度（同功率 +24% 吞吐）会从「加分项」变成「准入门槛」。</p>
+<p><strong>钱</strong>：液冷设施 450–520 万美元/MW，风冷约 180 万美元/MW，<strong>液冷溢价约 305 万美元/MW</strong>；机房改造 400–800 万美元/MW、周期约 18 个月；GB200 NVL72 单柜液冷部件约 9.9 万美元（CDU 3 万、歧管与快接头各 1.2 万）；Rubin 世代液冷边界扩到 CPU/DPU/交换机/光模块，系统价值量 +40%、电源 BOM +30%。渗透率全球 37%（2025，Omdia）→ &gt;45%（2029），中国 2026 年破 20%。<strong>中国液冷市场规模金额仍未取到</strong>（附录 D 第 7 条）。</p>
+<p><strong>该层信号</strong>：单柜功率 140 kW（GB300）→ 190–230 kW（VR200）→ 600 kW（NVL576）能不能扛；PUE 能否稳在 1.1 以下；变压器与 UPS 交期。</p>
+<h4 id="52_l1">5.2 L1 芯片与显存：唯一真正决定生死的窗口<a class="headerlink" href="#52_l1" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">厂商</th>
+<th style="text-align: left;">主力/新品</th>
+<th style="text-align: left;">关键规格</th>
+<th style="text-align: left;">制造</th>
+<th style="text-align: left;">做到什么程度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">华为昇腾</td>
+<td style="text-align: left;">950PR（推理，2026-04 量产）</td>
+<td style="text-align: left;">128GB HiBL 1.0 / 1.6TB/s / FP8 1P</td>
+<td style="text-align: left;">中芯 N+3，单片式避 CoWoS</td>
+<td style="text-align: left;">官方称全年目标 120 万颗（与「月产能 50–60 万」矛盾，待核）；字节 56 亿美元锁 35 万片，腾讯/阿里/百度合计 40 万片</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">950DT（训推，2026-Q4）</td>
+<td style="text-align: left;">144GB HiZQ 2.0 / 4TB/s / FP8 1P / FP4 2P</td>
+<td style="text-align: left;">同上</td>
+<td style="text-align: left;">汕头 16 卡首商用，处小批量验证</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">960DT/PR（2027 Q1 ready / Q2 上市）</td>
+<td style="text-align: left;">288GB / 9.6TB/s / FP8 2P / FP4 4P</td>
+<td style="text-align: left;">中芯 N+3 演进</td>
+<td style="text-align: left;">官宣规格，未交付</td>
+</tr>
+<tr>
+<td style="text-align: left;">寒武纪</td>
+<td style="text-align: left;">590 / 690（2026H2 量产）</td>
+<td style="text-align: left;">590 等效 A100 约 80%</td>
+<td style="text-align: left;">590 台积电 7nm（存量）、690 转中芯</td>
+<td style="text-align: left;">Q3 营收 95.26 亿（+106.8%）、净利 37.15 亿；存货 116.65 亿</td>
+</tr>
+<tr>
+<td style="text-align: left;">摩尔线程</td>
+<td style="text-align: left;">MTT S5000</td>
+<td style="text-align: left;">80GB / 1.6TB/s / 稠密算力 1000 TFLOPS（公司口径）</td>
+<td style="text-align: left;">台积电为主</td>
+<td style="text-align: left;">Q3 扣非转正；京东云 10 万卡；S6000 已回片未发布</td>
+</tr>
+<tr>
+<td style="text-align: left;">昆仑芯</td>
+<td style="text-align: left;">P800 / M100（2026Q2 起供货）</td>
+<td style="text-align: left;">M100 64GB / 250W / 约 ¥6 万</td>
+<td style="text-align: left;">7nm 级（M100 国产线）</td>
+<td style="text-align: left;">P800 2025 出货约 15 万颗、2026 目标 20 万；32/64 卡超节点已量产交付</td>
+</tr>
+<tr>
+<td style="text-align: left;">平头哥</td>
+<td style="text-align: left;">真武 M890 / V900（2027Q3）</td>
+<td style="text-align: left;">M890 144GB / 800GB/s / ICN 自研互联</td>
+<td style="text-align: left;">台积电转国内</td>
+<td style="text-align: left;">真武系列累计出货 56 万片（至 2026-04）</td>
+</tr>
+<tr>
+<td style="text-align: left;">沐曦</td>
+<td style="text-align: left;">曦云 C600</td>
+<td style="text-align: left;">全国产工艺，已量产</td>
+<td style="text-align: left;">国内 7nm 级</td>
+<td style="text-align: left;">Q3 营收 15 亿超上半年总和；前三季 28.24 亿（+128.5%），扭亏</td>
+</tr>
+<tr>
+<td style="text-align: left;">海光</td>
+<td style="text-align: left;">深算 DCU 系列</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">GF/国内</td>
+<td style="text-align: left;">前三季 149.55 亿（+57.6%）、净利 28.47 亿</td>
+</tr>
+<tr>
+<td style="text-align: left;">燧原</td>
+<td style="text-align: left;">邃思 + ESL64-O 超节点</td>
+<td style="text-align: left;">DSA 路线</td>
+<td style="text-align: left;">台积电存量</td>
+<td style="text-align: left;">科创板上市（首日 +188%、市值 1,764 亿）；与中兴联合整机</td>
+</tr>
+<tr>
+<td style="text-align: left;">天数智芯</td>
+<td style="text-align: left;">天垓 300 / IXL144</td>
+<td style="text-align: left;">144 GPU+18 CPU/柜，约 10.1TB 显存</td>
+<td style="text-align: left;">台积电 / 国内</td>
+<td style="text-align: left;">港股上市；万卡级部署、380 余家客户</td>
+</tr>
+<tr>
+<td style="text-align: left;">壁仞</td>
+<td style="text-align: left;">BR20X</td>
+<td style="text-align: left;">押注推理</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">港股 18C 募 55.83 亿港元，10 个月累计募约 170 亿港元</td>
+</tr>
+<tr>
+<td style="text-align: left;">长鑫存储</td>
+<td style="text-align: left;">HBM3 / G5 DRAM</td>
+<td style="text-align: left;">HBM3 2026-09 试产，年底小批量月产能目标 6 万片；DRAM 35 万片/月→2028 50 万片</td>
+<td style="text-align: left;">自建</td>
+<td style="text-align: left;">DRAM 全球第 4、份额 9.5%；HBM 落后头部约 3–4 年</td>
+</tr>
+</tbody>
+</table>
+<p><strong>卡脖子清单（按硬度排）</strong>：
+1. HBM 颗粒——SK 海力士 50% / 三星 33% / 美光 18% 收入份额；HBM4 已进「三倍报价」时代；长鑫 HBM3 刚试产。国产只能靠「代际差异竞争」（华为自研 HiBL/HiZQ、摩尔走 GDDR6X 绕开排队）对冲。
+2. 先进封装——2.5D 大封装产能集中在台积电 CoWoS 体系，扩产周期 18–24 个月；国内在长电/通富/盛合晶微 + 华为自建，追赶周期短于前道，是「现实性更强」的切入点。
+3. 先进节点代工——2026-12 台积电暂停大陆先进制程订单，只能走中芯 N+2/N+3；网传部分设计公司被引导回 28nm/40nm。
+4. 224G SerDes / HBM PHY IP——国产 112G 起步，224G 缺位；HBM PHY 靠 Synopsys/三星授权。</p>
+<p><strong>钱</strong>：中国 AI 芯片市场 3,039 亿元（2025）→ 近 1.6 万亿元（2030，CAGR 77.9%，二手整合口径）；全球 HBM 546 亿美元（2026，+58%），占 DRAM 近四成，HBM4 单价 4–5 美元/Gb ≈ HBM3E 三倍（TrendForce）；HBM 份额 SK 50% / 三星 33% / 美光 18%。注意分母打架：TrendForce 另称 3Q26 全球 DRAM 单季营收 192.6 亿美元，与「HBM 占近四成」不自洽，本文只采信自洽的那组（附录 E）。</p>
+<p><strong>该层信号</strong>：中芯 7nm 等效月产能与良率、长鑫 HBM3 月产能、运营商集采单价、国产卡交期。</p>
+<h4 id="53_l2">5.3 L2 整机与超节点：国产追得最快的一层<a class="headerlink" href="#53_l2" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">厂商</th>
+<th style="text-align: left;">方案</th>
+<th style="text-align: left;">规模</th>
+<th style="text-align: left;">状态（2026-10）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">华为</td>
+<td style="text-align: left;">Atlas 950 / 960 超节点</td>
+<td style="text-align: left;">950：8,192 卡上限，1024 卡版 16 柜×64 卡、FP8 1 EFLOPS；960：4,096 卡、8 EFLOPS FP8 / 16 EFLOPS FP4、1PB HBM、RTT 2μs</td>
+<td style="text-align: left;">950 规模供货推迟至年底/明年初；960 规划 2027 Q2</td>
+</tr>
+<tr>
+<td style="text-align: left;">阿里</td>
+<td style="text-align: left;">磐久 AL128 / AL144 / AL64</td>
+<td style="text-align: left;">单柜 128 / 144 / 64 卡</td>
+<td style="text-align: left;">已发布，真武 M890 + 自研 ICN Switch</td>
+</tr>
+<tr>
+<td style="text-align: left;">昆仑芯</td>
+<td style="text-align: left;">32/64 卡超节点</td>
+<td style="text-align: left;">单柜 32/64 卡</td>
+<td style="text-align: left;"><strong>已量产交付</strong>（国内最早），天池 256/512、三万卡自研集群</td>
+</tr>
+<tr>
+<td style="text-align: left;">天数智芯</td>
+<td style="text-align: left;">天垓 300 IXL144</td>
+<td style="text-align: left;">144 GPU + 18 CPU/柜，约 10.1TB 显存</td>
+<td style="text-align: left;">工博会首展，适配现有机房</td>
+</tr>
+<tr>
+<td style="text-align: left;">沐曦</td>
+<td style="text-align: left;">曦景 S600</td>
+<td style="text-align: left;">64 卡全互连，可横向扩至万卡</td>
+<td style="text-align: left;">WAIC 首发</td>
+</tr>
+<tr>
+<td style="text-align: left;">燧原</td>
+<td style="text-align: left;">云燧 ESL64-O</td>
+<td style="text-align: left;">64 卡，正交零线缆，与中兴联合</td>
+<td style="text-align: left;">展示</td>
+</tr>
+</tbody>
+</table>
+<p>市场规模：<strong>2028 年中国超节点架构市场 3,414 亿元，2026–2028 复合增速 194%（华泰证券测算）</strong>。这是本文里唯一有明确金额与增速的环节，因为超节点是「柜」为单位计价，天然有单价可算。</p>
+<p>真实的商业信号来自集采（2026-11）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">采购方</th>
+<th style="text-align: left;">规模</th>
+<th style="text-align: left;">金额</th>
+<th style="text-align: left;">单价口径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">中国移动（第一批，10 月底公示）</td>
+<td style="text-align: left;">20,480 卡</td>
+<td style="text-align: left;">不含税 115.99–117.02 亿元</td>
+<td style="text-align: left;">约 <strong>57 万元/卡</strong>（含配套交换机/存储）</td>
+</tr>
+<tr>
+<td style="text-align: left;">中国移动（第二批，11-20 发标）</td>
+<td style="text-align: left;">52,160 卡（两批累计 &gt;7.26 万卡）</td>
+<td style="text-align: left;">设最高限价，未披露</td>
+<td style="text-align: left;">每家每配置承诺 ≥30% 供货量</td>
+</tr>
+<tr>
+<td style="text-align: left;">中国电信（N 系列，11-16）</td>
+<td style="text-align: left;">5,248 台服务器 + 110 台存储 + 374 台交换机</td>
+<td style="text-align: left;">含税限价 <strong>257.88 亿元</strong>，合同至 2027 年底</td>
+<td style="text-align: left;">粗算约 491 万元/台（含集成调优，不能当服务器单价）</td>
+</tr>
+</tbody>
+</table>
+<p>两条规则比数字更有信息量：中国电信的「九折线」（第二名评标价低于第一名九折时份额从 30/25 改为 60/40，用份额逼降价）与「标后联调」（跑不出指标不予供货）。<strong>采购方已经把风险压回厂商侧，竞争点从报价单转到交付与联调。</strong></p>
+<p>生态上已分成两条国产路线：电信 N 系列 = 华为昇腾，P 系列 = 阿里真武；移动第一批五家全是昇腾整机伙伴。这意味着 2027 年国产超节点是「昇腾系 vs 真武系」的双极格局，不是多家平权。</p>
+<p><strong>钱</strong>：超节点 3,414 亿元（2028，CAGR 194%，华泰）；集采实测价 57 万元/卡（移动，不含税）、491 万元/台（电信，含税含集成）。这一层是全文档<strong>唯一「有单价可验算」</strong>的金额，可信度最高。</p>
+<p><strong>该层信号</strong>：超节点交付台数（384 超节点 750 套+、910C 超节点 1,000+ 套）、柜内互联是否自研、集群联调能不能跑出指标。</p>
+<h4 id="54_l3">5.4 L3 网络与光互联：被低估的第二瓶颈<a class="headerlink" href="#54_l3" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">数据</th>
+<th style="text-align: left;">意义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">华为 960 超节点 NPO</td>
+<td style="text-align: left;">5,500 个自研 Hi-ONE 光引擎（单引擎 7.2T）替代 4.8 万颗 800G 光模块，省 550kW，系统可用度 99.8%</td>
+<td style="text-align: left;">光进封装（NPO/CPO）已是国产的系统级抓手</td>
+</tr>
+<tr>
+<td style="text-align: left;">英伟达 CPO 扩产</td>
+<td style="text-align: left;">矽品光引擎产能 2027 年中提至 15 倍、2028 年底再翻番</td>
+<td style="text-align: left;">「光引擎」是下一代供给瓶颈</td>
+</tr>
+<tr>
+<td style="text-align: left;">基板/封装/测试</td>
+<td style="text-align: left;">基板三年 2.5 倍、中介层 +300%、测试需求 2026–2027 翻倍、京元电 11 亿美元预付款</td>
+<td style="text-align: left;">瓶颈在裸片周围，不在裸片</td>
+</tr>
+<tr>
+<td style="text-align: left;">采购承诺</td>
+<td style="text-align: left;">英伟达采购与产能承诺 2,790 亿美元（单季 +1,600 亿）</td>
+<td style="text-align: left;">买方用现金买确定性</td>
+</tr>
+<tr>
+<td style="text-align: left;">硅光产业</td>
+<td style="text-align: left;">Lightmatter L200 12.8Tbps / M1000 114Tbps；Marvell 约 55 亿美元收购 Celestial AI</td>
+<td style="text-align: left;">光互连进入并购军备竞赛</td>
+</tr>
+<tr>
+<td style="text-align: left;">国产协议</td>
+<td style="text-align: left;">中国移动牵头 OISA 2.0（昆仑芯参与）；UCIe 芯粒标准</td>
+<td style="text-align: left;">互联协议标准化后，采购单元从整柜变「可拼接系统」</td>
+</tr>
+</tbody>
+</table>
+<p>规模数据：<strong>光模块/交换芯片/电源的具体市场规模未取到一手口径</strong>，只用供给扩产倍数（CPO 15×、基板 2.5×、中介层 3×）做刻度。这是附录 E 未取到清单里的第一条。</p>
+<p>判断：这一层国产的突破口在<strong>系统级替代</strong>（用 NPO 少买光模块）而不是<strong>器件级追赶</strong>（做 1.6T 光模块 DSP）。前者是华为已经验证的路径，后者还卡在 DSP 与高速 SerDes。</p>
+<p><strong>钱</strong>：光模块 2026Q1 约 100 亿美元/季（LightCounting，经 C114 转引），年化约 400 亿美元；数据中心光模块 2030 年 880 亿美元（LightCounting / 摩根大通 2026-11）；光模块整体 2028 年 1,485 亿美元（高盛，含电信口径）——<strong>两个预测不是同一把尺，不能同图比较</strong>。中国厂商全球份额 &gt;60%，1.6T 缺口至少到 2027H2（野村）。组网（IB 交换机 + 光模块 + 分布式存储）占万卡集群总投资 15–25%（SemiAnalysis）。<strong>交换芯片与电源的金额仍未取到</strong>。</p>
+<p><strong>该层信号</strong>：800G/1.6T 出货结构、CPO/NPO 路线切换（昇腾 960 用 5,500 个 Hi-ONE 光引擎替代 4.8 万颗 800G 模块）、交换芯片国产替代进度。</p>
+<h4 id="55_l4">5.5 L4 存储：最后一环，也是最慢的一环<a class="headerlink" href="#55_l4" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">数据</th>
+<th style="text-align: left;">口径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">先进存力目标</td>
+<td style="text-align: left;">2030 年 1,700 EB（当前总存力 2,021 EB、先进占约 32%）</td>
+<td style="text-align: left;">工信部</td>
+</tr>
+<tr>
+<td style="text-align: left;">DRAM 价格</td>
+<td style="text-align: left;">4Q26 合约价环比 +10~15%，交期 40 周以上</td>
+<td style="text-align: left;">行业</td>
+</tr>
+<tr>
+<td style="text-align: left;">HBM 挤出效应</td>
+<td style="text-align: left;">HBM 在 DRAM 产能占比每 +1pt，消费级 DRAM 供给 -3pt</td>
+<td style="text-align: left;">行业测算</td>
+</tr>
+<tr>
+<td style="text-align: left;">长鑫位置</td>
+<td style="text-align: left;">DRAM 全球第 4、9.5% 份额；G5 量产；4F² 推进；与头部差 1–3 年</td>
+<td style="text-align: left;">行业</td>
+</tr>
+<tr>
+<td style="text-align: left;">长鑫 HBM</td>
+<td style="text-align: left;">HBM3 2026-09 试产 → 年底小批量（月产能目标 6 万片）；HBM4 预研，落后 3–4 年</td>
+<td style="text-align: left;">行业报道</td>
+</tr>
+<tr>
+<td style="text-align: left;">国产卡备货</td>
+<td style="text-align: left;">寒武纪存货 116.65 亿（+136%）、海光 75.18 亿、摩尔 33.63 亿（+152%）、天数 19.68 亿</td>
+<td style="text-align: left;">2026 中报/三季报</td>
+</tr>
+</tbody>
+</table>
+<p>关键结构：<strong>标准 DRAM 上长鑫已能「平替」，HBM 上还在「跟进」</strong>。前者直接压低国产服务器的 BOM（主存、KV Cache 扩展、向量库），后者决定国产卡能交多少。所以对采购方的实际建议是：RFP 里可以把长鑫列入主存选项，但显存配额要单独谈、单独锁。</p>
+<p><strong>钱</strong>：先进存力 2,021 EB 总容量、先进占 32%（2026-06，工信部）→ 1,700 EB 先进存力（2030）；HBM 金额见 L1；DRAM 4Q26 合约价 +10–15%、含 HBM 整体 +15–20%（TrendForce）；长鑫全球 DRAM 份额 9.5%（第 4），与头部差 1–3 年。</p>
+<p><strong>该层信号</strong>：KV Cache 分级存储能力（直接决定推理单位成本）、SSD/DRAM 涨价幅度、长鑫 HBM3 是否进入国产 AI 芯片验证清单。</p>
+<h4 id="56_l5">5.6 L5 软件栈：从「能不能跑」到「跑得好不好」<a class="headerlink" href="#56_l5" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">厂商</th>
+<th style="text-align: left;">栈</th>
+<th style="text-align: left;">进度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">华为</td>
+<td style="text-align: left;">CANN + MindSeries</td>
+<td style="text-align: left;">全开源；社区 67 个项目、1,244 万行代码；外部开发者占比 61%（首次超内部）、月活 5,200</td>
+</tr>
+<tr>
+<td style="text-align: left;">摩尔线程</td>
+<td style="text-align: left;">MUSA</td>
+<td style="text-align: left;">3,000+ PyTorch 算子兼容、55 类核心 AI 算子、vLLM/SGLang 官方支持、开发者 80 万；KUAE 线性扩展 95%</td>
+</tr>
+<tr>
+<td style="text-align: left;">寒武纪</td>
+<td style="text-align: left;">Neuware/BANG</td>
+<td style="text-align: left;">适配 DeepSeek、Qwen、混元；Day-0 适配成常态</td>
+</tr>
+<tr>
+<td style="text-align: left;">第三方</td>
+<td style="text-align: left;">DeepInfer（DeepSeek，Apache 2.0）</td>
+<td style="text-align: left;">昇腾生产级推理代码开源，含融合注意力、Mega Gate、FP8 einsum、EPLB、KV Cache 大页优化；<strong>未开源</strong>分布式 KV 缓存、PD 分离编排、跨副本负载均衡</td>
+</tr>
+<tr>
+<td style="text-align: left;">第三方</td>
+<td style="text-align: left;">智谱 Infra Agent</td>
+<td style="text-align: left;">GLM-5.3 驱动的智能体优化 10 万卡国产集群，两周吞吐 3×</td>
+</tr>
+</tbody>
+</table>
+<p>判断：<strong>软件栈是 2026 年国产算力最大的边际改善项</strong>，且改善方式是「模型公司自己下场」（DeepSeek 开源栈、智谱自建 Infra Agent），不是等芯片厂商把生态做全。这会带来一个结构性变化：谁的栈对智能体优化更友好，谁就更容易被选中——「可优化性」正在变成采购指标。</p>
+<p>同时要清醒：DeepInfer 开源的是<strong>离线推理能力</strong>，完整在线服务还缺三块（分布式 KV 缓存、PD 分离编排、跨副本负载均衡）。芯片跑通和集群跑稳之间，隔着一整层系统工程——这也是运营商把「集群联调」写进合同的同一件事。</p>
+<p><strong>钱</strong>：<strong>没有独立市场规模口径</strong>——软件栈不单独计价，隐含在整机溢价与云服务毛利里。这本身就是判断：这一层赚的是「系统工程溢价」，不是卖 License。</p>
+<p><strong>该层信号</strong>：第三方实测 MFU（不是厂商口径）、模型 Day-0 支持数、迁移人天、CANN 外部开发者占比（61%）与月活（5,200+）。</p>
+<h4 id="57_l6_token">5.7 L6 运营与需求：上架率与 Token 工厂<a class="headerlink" href="#57_l6_token" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项</th>
+<th style="text-align: left;">数据</th>
+<th style="text-align: left;">口径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">上架率</td>
+<td style="text-align: left;">71.4%（28.6% 余量）</td>
+<td style="text-align: left;">工信部</td>
+</tr>
+<tr>
+<td style="text-align: left;">商汤大装置</td>
+<td style="text-align: left;">日均 Token 服务 2.42 万亿</td>
+<td style="text-align: left;">公司口径</td>
+</tr>
+<tr>
+<td style="text-align: left;">中国模型调用量</td>
+<td style="text-align: left;">全球周调用 164 万亿 Token，中国模型连续 25 周超美国，全球前五清一色中国模型</td>
+<td style="text-align: left;">OpenRouter 统计</td>
+</tr>
+<tr>
+<td style="text-align: left;">汕头词元出海</td>
+<td style="text-align: left;">日调用半年从 1 亿→1,000 亿次；登记海外需求 3 万亿/日（登记≠付费）</td>
+<td style="text-align: left;">地方官方口径</td>
+</tr>
+<tr>
+<td style="text-align: left;">智谱</td>
+<td style="text-align: left;">10 万卡国产集群承载 GLM-5.3-Flash 全量流量</td>
+<td style="text-align: left;">官方披露</td>
+</tr>
+<tr>
+<td style="text-align: left;">京东云</td>
+<td style="text-align: left;">与摩尔线程共建 10 万卡集群，订单 200–300 亿元</td>
+<td style="text-align: left;">券商/媒体，非公告</td>
+</tr>
+<tr>
+<td style="text-align: left;">曙光 8000</td>
+<td style="text-align: left;">郑州，首个全国产十万卡集群</td>
+<td style="text-align: left;">官方发布</td>
+</tr>
+</tbody>
+</table>
+<p>买家结构两年换了三次引擎：2024–2025 大模型公司+智算中心（训练驱动、项目制）→ 2025–2026 互联网大厂+运营商（CapEx 驱动、规模集采）→ 2026 起<strong>词元服务商</strong>（营收直接挂钩调用量，需求最刚性）。这个变化比任何芯片参数都重要：<strong>当采购理由从「政策要求」变成「Token 毛利率」，国产算力才算真正进入市场化阶段。</strong></p>
+<p><strong>钱</strong>：中国智能算力 2,576.5 EFLOPS（+87.9%，IDC）；上架率 71.4%；五年算力设施投资 3.8 万亿元（工信部）；日 Token 调用量 500 万亿级（媒体口径）。这一层没有「市场规模」问题，只有「利用率」问题——见 <code>Cloud-Vendors.md</code> §3 分母（成本）与 §6 敏感性。</p>
+<p><strong>该层信号</strong>：上架率（71.4% → 80%+？）、Token 日调用量、算力租赁毛利。</p>
+<h3 id="6">6 玩家与份额：份额、营收、利润、增长<a class="headerlink" href="#6" title="Permanent link">#</a></h3>
+<p>这一章把「供应链上的公司」变成可跟踪的财务对象。三层判断：<strong>有没有交货</strong>（附录 D 企业进度）、<strong>份额在不在动</strong>（§6.1–6.4）、<strong>赚不赚钱、增长多快</strong>（§6.5–6.8）。单个数字都没有意义，只有「份额 × 增速 × 利润」三者同向时才构成结论。</p>
+<h4 id="61_2026q3synergy">6.1 全球云基础设施份额（2026Q3，Synergy 口径经媒体转引）<a class="headerlink" href="#61_2026q3synergy" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">厂商</th>
+<th style="text-align: left;">份额</th>
+<th style="text-align: left;">变化</th>
+<th style="text-align: left;">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">AWS</td>
+<td style="text-align: left;">26%</td>
+<td style="text-align: left;">首次跌至 26%</td>
+<td style="text-align: left;">增速仍回 37%（2026Q2）、机构预测有望破 40%</td>
+</tr>
+<tr>
+<td style="text-align: left;">Google Cloud</td>
+<td style="text-align: left;">16%</td>
+<td style="text-align: left;">历史新高</td>
+<td style="text-align: left;">增速最快一档，TPU 外供是变量</td>
+</tr>
+<tr>
+<td style="text-align: left;">微软 Azure</td>
+<td style="text-align: left;">未取到同期精确值</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">2025 年三家合计 63%，反推约 21%–25%，<strong>待核</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Oracle + 新云</td>
+<td style="text-align: left;">合计份额上行</td>
+<td style="text-align: left;">持续上行</td>
+<td style="text-align: left;">Synergy 明确「Oracle 与新云在往上挤」</td>
+</tr>
+</tbody>
+</table>
+<p>规模锚：全球云服务营收 2026Q1 约 1,290 亿美元（+35%）。另一口径称 2026-09 单季 1,434 亿美元——<strong>两者统计范围不同，不可混用</strong>（附录 C）。</p>
+<h4 id="62_2025_120669">6.2 中国公有云份额（2025 全年，总额 1,206.69 亿元）<a class="headerlink" href="#62_2025_120669" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">厂商</th>
+<th style="text-align: left;">份额</th>
+<th style="text-align: left;">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">阿里云</td>
+<td style="text-align: left;">26.8%</td>
+<td style="text-align: left;">收入第一；Q3 云收入 +53%、外部 +64%</td>
+</tr>
+<tr>
+<td style="text-align: left;">华为云</td>
+<td style="text-align: left;">12.9%</td>
+<td style="text-align: left;">昇腾产能是上限</td>
+</tr>
+<tr>
+<td style="text-align: left;">天翼云</td>
+<td style="text-align: left;">12.3%</td>
+<td style="text-align: left;">属地 + 政企集采</td>
+</tr>
+<tr>
+<td style="text-align: left;">移动云</td>
+<td style="text-align: left;">9.4%</td>
+<td style="text-align: left;">2026-05 在 IaaS 口径首次进 TOP3</td>
+</tr>
+<tr>
+<td style="text-align: left;">腾讯云</td>
+<td style="text-align: left;">7.9%</td>
+<td style="text-align: left;">+35%，资本开支同比 +528%</td>
+</tr>
+<tr>
+<td style="text-align: left;">其他</td>
+<td style="text-align: left;">30.7%</td>
+<td style="text-align: left;">含金山云、百度智能云、联通云、青云、优刻得等</td>
+</tr>
+</tbody>
+</table>
+<h4 id="63_ai_maas">6.3 AI 云 / MaaS 份额（另一条赛道）<a class="headerlink" href="#63_ai_maas" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">口径</th>
+<th style="text-align: left;">头名</th>
+<th style="text-align: left;">数值</th>
+<th style="text-align: left;">时点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">中国大模型公有云服务（MaaS）</td>
+<td style="text-align: left;">火山引擎</td>
+<td style="text-align: left;">45%</td>
+<td style="text-align: left;">2026H1（IDC）</td>
+</tr>
+<tr>
+<td style="text-align: left;">同上（全年）</td>
+<td style="text-align: left;">火山引擎</td>
+<td style="text-align: left;">49.5%</td>
+<td style="text-align: left;">2025</td>
+</tr>
+<tr>
+<td style="text-align: left;">第一梯队</td>
+<td style="text-align: left;">阿里、智谱、火山引擎、PPIO</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">2026-10（IDC）</td>
+</tr>
+</tbody>
+</table>
+<p>火山 2026 年 MaaS 营收目标 150 亿元；上半年中国大模型市场营收破百亿元。<strong>MaaS 份额领先不等于算力份额领先</strong>——火山靠豆包 C 端流量反哺 B 端调用，这是别人难复制的一条路径。</p>
+<h4 id="64">6.4 份额的采信规则<a class="headerlink" href="#64" title="Permanent link">#</a></h4>
+<ol>
+<li>全球份额只认 Synergy 系（含其转引），单季波动不解释成趋势；</li>
+<li>中国份额只认 IDC 的「公有云」与「MaaS」两套表，不跨表相加；</li>
+<li>新云不排份额，只排「在手订单」与「已投产 MW」——它们的份额随时被一张合同改写；</li>
+<li>任何份额数都要带时点，不带时点的份额视为无效。</li>
+</ol>
+<h4 id="65_2026">6.5 全球公司财务对照（2026 年最新可得季度）<a class="headerlink" href="#65_2026" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">厂商</th>
+<th style="text-align: left;">营收</th>
+<th style="text-align: left;">同比</th>
+<th style="text-align: left;">利润</th>
+<th style="text-align: left;">capex / 订单</th>
+<th style="text-align: left;">口径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">AWS</td>
+<td style="text-align: left;">未取到绝对值</td>
+<td style="text-align: left;">+37%（2026Q2），机构预测破 40%</td>
+<td style="text-align: left;">未单独取到</td>
+<td style="text-align: left;">capex 上调，FCF 转负</td>
+<td style="text-align: left;">分部</td>
+</tr>
+<tr>
+<td style="text-align: left;">微软 Azure</td>
+<td style="text-align: left;">未取到绝对值</td>
+<td style="text-align: left;">+43%（Q2）→ +48%（FY27Q1）</td>
+<td style="text-align: left;">集团单季约 6,100 亿元</td>
+<td style="text-align: left;">capex 意外放缓（Q1）后重新加速</td>
+<td style="text-align: left;">分部 / 集团</td>
+</tr>
+<tr>
+<td style="text-align: left;">Google Cloud</td>
+<td style="text-align: left;">未取到绝对值</td>
+<td style="text-align: left;">Alphabet Q3 整体不及预期</td>
+<td style="text-align: left;">未取到</td>
+<td style="text-align: left;">FCF 首度转负（2026-07）</td>
+<td style="text-align: left;">分部</td>
+</tr>
+<tr>
+<td style="text-align: left;">Oracle OCI</td>
+<td style="text-align: left;">未取到绝对值</td>
+<td style="text-align: left;">单季 +20% 以上（2026-03）</td>
+<td style="text-align: left;">未取到</td>
+<td style="text-align: left;">RPO 4,550 亿美元（2025-09）；对外称 6,380 亿美元级投入</td>
+<td style="text-align: left;">分部</td>
+</tr>
+<tr>
+<td style="text-align: left;">CoreWeave</td>
+<td style="text-align: left;">36.6 亿美元/季</td>
+<td style="text-align: left;">+168%</td>
+<td style="text-align: left;">净亏 7 亿美元</td>
+<td style="text-align: left;">在手订单 1,325 亿美元；明年产能基本售罄</td>
+<td style="text-align: left;">公司</td>
+</tr>
+<tr>
+<td style="text-align: left;">Nebius</td>
+<td style="text-align: left;">9.8 亿美元/季</td>
+<td style="text-align: left;">超预期</td>
+<td style="text-align: left;">未盈利（2027Q4 税前打平）</td>
+<td style="text-align: left;">2026 capex 270 亿美元、2027 &gt;400 亿美元</td>
+<td style="text-align: left;">公司</td>
+</tr>
+</tbody>
+</table>
+<h4 id="66_2026">6.6 中国公司财务对照（2026 年最新可得季度）<a class="headerlink" href="#66_2026" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">厂商</th>
+<th style="text-align: left;">营收</th>
+<th style="text-align: left;">同比</th>
+<th style="text-align: left;">利润</th>
+<th style="text-align: left;">capex / 备注</th>
+<th style="text-align: left;">口径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">阿里云</td>
+<td style="text-align: left;">未取到绝对值</td>
+<td style="text-align: left;">云 +53%、外部 +64%、AI 云 +45%（纯外部 +27%）</td>
+<td style="text-align: left;">云业务利润倍增（媒体口径）</td>
+<td style="text-align: left;">单季 capex 504.77 亿元（+60%）；FCF 扩大负值；2027 指引 30%–45%</td>
+<td style="text-align: left;">分部</td>
+</tr>
+<tr>
+<td style="text-align: left;">腾讯云</td>
+<td style="text-align: left;">未取到绝对值</td>
+<td style="text-align: left;">+35%</td>
+<td style="text-align: left;">未单独披露</td>
+<td style="text-align: left;">capex 同比 +528%；FCF -691 亿元</td>
+<td style="text-align: left;">分部</td>
+</tr>
+<tr>
+<td style="text-align: left;">移动（AIDC）</td>
+<td style="text-align: left;">集团 5,380 亿元（上半年）</td>
+<td style="text-align: left;">AIDC +486%</td>
+<td style="text-align: left;">集团净利 789 亿元（-6.3%）</td>
+<td style="text-align: left;">算力投资 370 亿 → 1,000 亿元</td>
+<td style="text-align: left;">集团 / 业务</td>
+</tr>
+<tr>
+<td style="text-align: left;">电信（天翼云）</td>
+<td style="text-align: left;">未取到绝对值</td>
+<td style="text-align: left;">智能收入近 +40%（Q1 口径）</td>
+<td style="text-align: left;">集团净利 196 亿元（上半年）</td>
+<td style="text-align: left;">2026 年以「Token 服务」为经营主线</td>
+<td style="text-align: left;">集团 / 业务</td>
+</tr>
+<tr>
+<td style="text-align: left;">百度智能云</td>
+<td style="text-align: left;">集团 308 亿元</td>
+<td style="text-align: left;">AI 收入占比 53%</td>
+<td style="text-align: left;">未取到</td>
+<td style="text-align: left;">李彦宏称 AI 云投资回收周期在缩短</td>
+<td style="text-align: left;">集团 / 业务</td>
+</tr>
+<tr>
+<td style="text-align: left;">金山云</td>
+<td style="text-align: left;">未取到绝对值</td>
+<td style="text-align: left;">+约四成，AI 云三位数增长</td>
+<td style="text-align: left;">未取到</td>
+<td style="text-align: left;">纳入恒生科技指数；估值逻辑从 IaaS 切向 AI 平台</td>
+<td style="text-align: left;">公司</td>
+</tr>
+<tr>
+<td style="text-align: left;">火山引擎</td>
+<td style="text-align: left;">MaaS 目标 150 亿元</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">未披露</td>
+<td style="text-align: left;">豆包月活 4.19 亿；Seedance 2.0 单月营收超 10 亿元</td>
+<td style="text-align: left;">业务</td>
+</tr>
+</tbody>
+</table>
+<h4 id="67_gw">6.7 算力规模：从万卡到 GW<a class="headerlink" href="#67_gw" title="Permanent link">#</a></h4>
+<p><strong>三个单位，别互相换算</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">单位</th>
+<th style="text-align: left;">含义</th>
+<th style="text-align: left;">用法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">卡数（万卡/十万卡）</td>
+<td style="text-align: left;">加速器采购量</td>
+<td style="text-align: left;">只用于同代比较</td>
+</tr>
+<tr>
+<td style="text-align: left;">MW / GW（IT 功率）</td>
+<td style="text-align: left;">基建与电力，最接近真实产能</td>
+<td style="text-align: left;"><strong>跨厂商唯一可比的量</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">EFLOPS（分精度）</td>
+<td style="text-align: left;">理论峰值</td>
+<td style="text-align: left;">只在同精度内比，FP4/FP8/FP16 不可混算</td>
+</tr>
+</tbody>
+</table>
+<p>换算的坑：1 GW ≈ 十几万张高性能 GPU 的供电规模（按 Rubin 级 1.8–2.3 kW/卡、PUE 1.1–1.2 粗算）。所以「20 GW」约等于「200 万张卡级」的供电能力，不是 20 万张。</p>
+<p><strong>全球</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">厂商/项目</th>
+<th style="text-align: left;">规模</th>
+<th style="text-align: left;">时点</th>
+<th style="text-align: left;">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">阿里</td>
+<td style="text-align: left;">20 GW（2032 目标）</td>
+<td style="text-align: left;">2026-09 宣布；11-19 电话会称「目标与资本开支计划可能降低」</td>
+<td style="text-align: left;">未来一年全球多地新建</td>
+</tr>
+<tr>
+<td style="text-align: left;">微软</td>
+<td style="text-align: left;">近 5 GW 气电（Fairwater 等）</td>
+<td style="text-align: left;">2026-06 投运</td>
+<td style="text-align: left;">数十万张 GB200/GB300</td>
+</tr>
+<tr>
+<td style="text-align: left;">xAI</td>
+<td style="text-align: left;">单园区 2 GW（Colossus 2）</td>
+<td style="text-align: left;">2026-09</td>
+<td style="text-align: left;">55 万张现值 → 121 万张目标</td>
+</tr>
+<tr>
+<td style="text-align: left;">CoreWeave</td>
+<td style="text-align: left;">未取到 MW 明细</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">订单 1,325 亿美元可反推规模，但缺功率口径</td>
+</tr>
+<tr>
+<td style="text-align: left;">Nebius</td>
+<td style="text-align: left;">未取到 MW 明细</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">capex 270 亿（2026）/ &gt;400 亿（2027）可粗估</td>
+</tr>
+<tr>
+<td style="text-align: left;">智谱</td>
+<td style="text-align: left;">1 GW 级国产 AI 算力数据中心</td>
+<td style="text-align: left;">2026-07</td>
+<td style="text-align: left;">国产集群首次进 GW 级</td>
+</tr>
+</tbody>
+</table>
+<p><strong>中国</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">主体</th>
+<th style="text-align: left;">规模</th>
+<th style="text-align: left;">时点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">中国移动</td>
+<td style="text-align: left;">集团算力 &gt;107 EFLOPS；AIDC 收入 +486%（上半年）</td>
+<td style="text-align: left;">2026</td>
+</tr>
+<tr>
+<td style="text-align: left;">中国电信</td>
+<td style="text-align: left;">上海单集群万卡、13 EFLOPS</td>
+<td style="text-align: left;">2026</td>
+</tr>
+<tr>
+<td style="text-align: left;">阿里</td>
+<td style="text-align: left;">磐久 50 万卡规划；20 GW 为 2032 目标</td>
+<td style="text-align: left;">2026</td>
+</tr>
+<tr>
+<td style="text-align: left;">曙光</td>
+<td style="text-align: left;">8,000 卡（10 万卡全国产规划）</td>
+<td style="text-align: left;">2026</td>
+</tr>
+<tr>
+<td style="text-align: left;">智谱</td>
+<td style="text-align: left;">10 万卡国产集群（Infra Agent 提效 3 倍）</td>
+<td style="text-align: left;">2026</td>
+</tr>
+</tbody>
+</table>
+<p><strong>三重约束</strong></p>
+<p>电力（变电站与并网排队）&gt; 资本（融资成本与折旧）&gt; 芯片（配额与 HBM）。2026 年的现实是：<strong>钱能借到、卡能买到，电拿不到。</strong>Oracle 用卡车运天然气、戴尔在东京自建 400 MW 燃气电厂，都是这条约束的定价。</p>
+<h4 id="68">6.8 三个读数<a class="headerlink" href="#68" title="Permanent link">#</a></h4>
+<ol>
+<li><strong>增速分化明显</strong>：Azure +48% &gt; 阿里云 +53%（外部 +64%）&gt; AWS +37% &gt; 腾讯云 +35%。增速高的那几家，都是「把 OpenAI/Anthropic/Qwen 的订单变成了自己的收入」。</li>
+<li><strong>利润分化更明显</strong>：超大云云分部普遍盈利（阿里云利润倍增、谷歌云已扭亏），新云还在净亏（CoreWeave 单季 -7 亿美元）。<strong>同一条赛道，两种会计现实。</strong></li>
+<li><strong>capex/收入比是最诚实的先行指标</strong>：腾讯 +528%、阿里 +60%、AWS 与微软同步上调——<strong>当 capex 增速持续高于收入增速两个季度以上，就是供给要过剩的前兆</strong>（见 §8.1 三情景）。</li>
+</ol>
+<h3 id="7">7 决策规则<a class="headerlink" href="#7" title="Permanent link">#</a></h3>
+<h4 id="71">7.1 自建 / 托管 / 租用<a class="headerlink" href="#71" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">判断</th>
+<th style="text-align: left;">阈值</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">自建</td>
+<td style="text-align: left;">利用率 ≥65% 且 ≥3 年 且 ≥100 卡 且拿得到电力指标</td>
+<td style="text-align: left;">成本线 1.34 vs 市场租价</td>
+</tr>
+<tr>
+<td style="text-align: left;">托管</td>
+<td style="text-align: left;">有卡无房，或要保资产、要可控折旧</td>
+<td style="text-align: left;">西部 40 kW 柜 2.51 万元/月</td>
+</tr>
+<tr>
+<td style="text-align: left;">租用</td>
+<td style="text-align: left;">峰值、试验、缺人力、不想押代际</td>
+<td style="text-align: left;">零资本占用，2–4 倍租价</td>
+</tr>
+</tbody>
+</table>
+<h4 id="72_vs">7.2 训练 vs 推理<a class="headerlink" href="#72_vs" title="Permanent link">#</a></h4>
+<ul>
+<li><strong>训练自建</strong>：要求高 MFU、高可用、快速互联，租用的性价比最差；</li>
+<li><strong>推理租用或自研 ASIC</strong>：推理卡商品化最快，租金下行压力最大；</li>
+<li><strong>混合</strong>：训练自建 + 推理弹性租。</li>
+</ul>
+<h4 id="73_token">7.3 何时把计费改成 token<a class="headerlink" href="#73_token" title="Permanent link">#</a></h4>
+<p>三个条件同时满足才转：① MFU ≥30%；② 调用量可预测；③ 有模型侧定价权。否则只是把价格战从卡时搬到 token。</p>
+<h4 id="74_vs_nv_vs_8">7.4 国产 vs NV、超节点 vs 8 卡<a class="headerlink" href="#74_vs_nv_vs_8" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">决策</th>
+<th style="text-align: left;">触发条件（数值化）</th>
+<th style="text-align: left;">依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">国产 还是 NV</td>
+<td style="text-align: left;">以推理为主 + 实测 MFU ≥25% + 可接受 6 个月迁移 → 国产；前沿训练 → NV</td>
+<td style="text-align: left;">§1.4 第三方实测、§1.4 归因排序</td>
+</tr>
+<tr>
+<td style="text-align: left;">超节点 还是 8 卡</td>
+<td style="text-align: left;">单集群 &gt;1,000 卡且要求线性扩展 &gt;80% → 超节点；&lt;256 卡 → 8 卡</td>
+<td style="text-align: left;">§5.3 集采单价与交付形态</td>
+</tr>
+</tbody>
+</table>
+<h4 id="75">7.5 押注顺序：已经兑现 / 正在兑现 / 还没兑现<a class="headerlink" href="#75" title="Permanent link">#</a></h4>
+<ol>
+<li><strong>已兑现（看订单与毛利，不看故事）</strong>：L2 整机与超节点、L0 液冷与电源。这两层已经进了海外核心 BOM，是出口项。</li>
+<li><strong>正在兑现（2027 弹性最大）</strong>：L3 光模块与交换芯片、L1 的推理卡（寒武纪、昆仑芯、沐曦）。</li>
+<li><strong>还没兑现（交货取决于别人）</strong>：L1 的 HBM 与 CoWoS 级封装、L4 的 HBM 配套、L5 的软件栈生态。</li>
+</ol>
+<p>一句话：<strong>钱先落在「已经能交货」的层，弹性在「快能交货」的层，风险在「交货取决于别人」的层。</strong></p>
+<h4 id="76">7.6 止损点（任一出现就换逻辑）<a class="headerlink" href="#76" title="Permanent link">#</a></h4>
+<p><strong>经营侧</strong>（数据中心的人）：
+1. 单位成本线连续两个季度高于市场成交价（租价跌破你的成本线）；
+2. 上架率跌破 65%（电到位、卡闲置，重资产开始反噬）；
+3. 折旧年限被迫从 5 年缩到 3 年（残值预期崩塌，ROI 系统性下移 10–15pt）。</p>
+<p><strong>供应链侧</strong>（跟踪国产替代的人）：
+1. <strong>运营商集采单价连续两个季度下行 &gt;10%</strong> —— 缺口定价结束，进入成本竞争。
+2. <strong>国产卡交期从 3–6 个月缩到 1 个月以内</strong> —— 供给转松，溢价消失。
+3. <strong>上架率跌破 65%</strong> —— 需求跟不上建设，重资产开始反噬。</p>
+<p>出现任一条，估值方法要从「替代空间」切换到「份额与毛利」，本文的多数结论也要重算。</p>
+<h3 id="8">8 演进与情景：未来两年因子会怎么动<a class="headerlink" href="#8" title="Permanent link">#</a></h3>
+<h4 id="81_ai">8.1 三情景（份额指中国 AI 加速卡国产颗数份额）<a class="headerlink" href="#81_ai" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">情景</th>
+<th style="text-align: left;">触发条件</th>
+<th style="text-align: right;">概率</th>
+<th style="text-align: left;">国产份额</th>
+<th style="text-align: left;">英伟达份额</th>
+<th style="text-align: left;">昇腾全市场份额</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">A 继续收紧</td>
+<td style="text-align: left;">BIS 远程访问新规严格执行、台积电持续断供、中芯扩产超预期</td>
+<td style="text-align: right;">60%</td>
+<td style="text-align: left;">68–72%</td>
+<td style="text-align: left;">18–22%</td>
+<td style="text-align: left;">38–40%</td>
+</tr>
+<tr>
+<td style="text-align: left;">B 中性</td>
+<td style="text-align: left;">现有管制维持、中芯 7nm 等效产能年增 60–80%</td>
+<td style="text-align: right;">30%</td>
+<td style="text-align: left;">60–65%</td>
+<td style="text-align: left;">25–30%</td>
+<td style="text-align: left;">35%</td>
+</tr>
+<tr>
+<td style="text-align: left;">C 放松</td>
+<td style="text-align: left;">美方部分放开（如 H20 后继型号）、国产产能爬坡不及预期</td>
+<td style="text-align: right;">10%</td>
+<td style="text-align: left;">50–55%</td>
+<td style="text-align: left;">40%+</td>
+<td style="text-align: left;">30% 左右</td>
+</tr>
+</tbody>
+</table>
+<p>给区间不给点估计的原因：<strong>上限由中芯产能定，下限由 BIS 定</strong>，两者都不在企业手里。任何精确到个位数的 2027 预测都可以直接不信。</p>
+<h4 id="82">8.2 六个先行指标（按可观测性排序）<a class="headerlink" href="#82" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">#</th>
+<th style="text-align: left;">指标</th>
+<th style="text-align: left;">现在</th>
+<th style="text-align: left;">看什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">中芯国际 7nm 等效月产能</td>
+<td style="text-align: left;">未公开（估 1–2 万片/月量级，本页粗算）</td>
+<td style="text-align: left;">季报资本开支、设备到货、N+3 良率</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">长鑫 HBM3 月产能与良率</td>
+<td style="text-align: left;">试产，目标 6 万片/月（年底）</td>
+<td style="text-align: left;">是否进入国产 AI 芯片 HBM 供应链验证</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">运营商集采单价</td>
+<td style="text-align: left;">57 万元/卡（移动，不含税）</td>
+<td style="text-align: left;">单价下行=产能宽松；上行=继续缺</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">国产卡交期</td>
+<td style="text-align: left;">普遍 3–6 个月，紧俏型号更长</td>
+<td style="text-align: left;">交期缩短是拐点的最早信号</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">Token 单价</td>
+<td style="text-align: left;">持续下行（Kimi K3.1 Pro 约为 GPT-6 Astra 的 1/5）</td>
+<td style="text-align: left;">降幅放缓=算力供给跟不上需求</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">上架率</td>
+<td style="text-align: left;">71.4%</td>
+<td style="text-align: left;">升到 80%+ 说明「建了没用」在改善</td>
+</tr>
+</tbody>
+</table>
+<h4 id="83_roi_20272028">8.3 ROI 会怎么变（2027–2028）<a class="headerlink" href="#83_roi_20272028" title="Permanent link">#</a></h4>
+<ol>
+<li><strong>推理卡商品化</strong>：租价向成本线收敛（1.3–2.0 美元/卡·h），卖裸算力毛利压到 10%–20%。</li>
+<li><strong>自研芯片成为分水岭</strong>：不能自研的厂商 BOM 永远贵 30%–50%。</li>
+<li><strong>折旧年限会被迫缩短</strong>：代际迭代加快，残值下移，行业 ROI 系统性下降 10–15pt。</li>
+<li><strong>电力资产化</strong>：自备电源进 capex，ROI 从科技股变基础设施股（8%–12%）。</li>
+<li><strong>token 计费普及</strong>：MFU 第一次成为可写进合同的财务指标。</li>
+</ol>
+<p>判断阶段开始哪个，看 §2.3 的四个变量哪个在动：<strong>折旧年限缩短 = 残值重估开始；租价跌破 2 美元/卡·h = 商品化开始；MFU 写进合同 = token 化开始</strong>。</p>
+<h4 id="84_2027">8.4 2027 年最可能的四个变化<a class="headerlink" href="#84_2027" title="Permanent link">#</a></h4>
+<ol>
+<li><strong>超节点从「示范」变「标配」</strong>：10 万卡以上超节点集群成为基础配置（华为汪涛判断）；集采重心从机房转向超节点+高速互联；竞争点从报价转到交付与联调。</li>
+<li><strong>推理侧国产化率高于训练侧</strong>：企业分工已经定型——「训练买英伟达（偶尔 AMD）、推理自研或国产」。2027 只会加深，不会反转。</li>
+<li><strong>供应约束从晶圆转向封装与 HBM</strong>：英伟达侧 2028 年基板 2.5 倍、中介层 +300% 上线后，封装瓶颈系统性缓解；国产侧要看长电/通富/盛合晶微与长鑫的爬坡，2027 仍是紧的。</li>
+<li><strong>软件栈成为采购硬指标</strong>：「实测 MFU × 峰值算力」才等于真实算力；「集群联调跑不跑得出指标」已经写进电信合同条款。</li>
+</ol>
+<h3 id="a">附录 A 公式卡<a class="headerlink" href="#a" title="Permanent link">#</a></h3>
+<ol>
+<li><strong>会计链</strong>：EBITDA = 收入 − 现金 opex；<strong>EBIT = EBITDA − D&amp;A</strong>；NOPAT = EBIT × (1−t)；FCF = EBITDA − 维护性 capex − 税 − ΔWC − 增长性 capex</li>
+<li><strong>ROIC</strong> = NOPAT ÷ 投入资本</li>
+<li>有效年收入 = 卡数 × 8,760 × 上架率 × 可用率 × 利用率 × 单价</li>
+<li>单位成本线 = (年折旧 + 年运营) ÷ (卡数 × 8,760 × 利用率)</li>
+<li>每百万 Token 成本 = (硬件折旧 + 电费 + 机房 + 网络 + 运维 + 迁移人力) ÷ (峰值算力 × MFU × 线性扩展率 × 可用率 × 利用率)</li>
+<li>回收期 = 初始投资 ÷ (EBIT + 折旧)</li>
+<li>口径自查三问：折旧年限几年？设施算谁头上？EBIT 还是 EBITDA？</li>
+</ol>
+<h3 id="b">附录 B 算例假设与口径<a class="headerlink" href="#b" title="Permanent link">#</a></h3>
+<ul>
+<li>capex 3,800 万美元/1 MW 取自 Epoch AI 1 GW 美国站点（3.8 万美元/kW）；小站点通常更高</li>
+<li>电费 62.6 万美元/MW·年 = 0.0834 美元/度 × PUE 1.14 × 8,760 × 71% 利用率</li>
+<li>售价 2.0 美元/卡·h 是<strong>示例值</strong>，非实测；市场锚见 §2.1</li>
+<li>备件按 capex 1%/年（故障率 5%–10%，多数保修换新）</li>
+<li>折旧 IT 5 年、设施 14 年为行业惯例，非会计准则强制</li>
+<li>所有「本页粗算」数字仅用于敏感性排序，不可用于对外报价</li>
+</ul>
+<h3 id="c_2026-12">附录 C 国内站点明细（2026-12）<a class="headerlink" href="#c_2026-12" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">站点/项目</th>
+<th style="text-align: left;">业主</th>
+<th style="text-align: left;">规模</th>
+<th style="text-align: left;">状态与时间</th>
+<th style="text-align: left;">口径 / 来源日期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">曙光 8000（郑州）</td>
+<td style="text-align: left;">中科曙光 / 海光</td>
+<td style="text-align: left;">10 万卡全国产 AI 超集群（CPU + DCU）</td>
+<td style="text-align: left;">2026-07-10 落成，国家超算互联网核心节点</td>
+<td style="text-align: left;">央广财经 / 财联社 2026-07-10</td>
+</tr>
+<tr>
+<td style="text-align: left;">呼和浩特智算中心</td>
+<td style="text-align: left;">中国移动</td>
+<td style="text-align: left;">万卡级国产集群，总投入超 33.5 亿元；集团智算规模 &gt;107 EFLOPS</td>
+<td style="text-align: left;">2026-09 万卡集群成型；集团规划吉瓦级 AIDC 园区</td>
+<td style="text-align: left;">腾讯新闻 2026-09-04；C114 2026-07-17</td>
+</tr>
+<tr>
+<td style="text-align: left;">哈尔滨智算中心</td>
+<td style="text-align: left;">中国移动</td>
+<td style="text-align: left;">万卡集群</td>
+<td style="text-align: left;">2026-11 报道在运</td>
+<td style="text-align: left;">凤凰网 2026-11-28</td>
+</tr>
+<tr>
+<td style="text-align: left;">上海万卡国产资源池</td>
+<td style="text-align: left;">中国电信</td>
+<td style="text-align: left;">单集群万卡，13 EFLOPS</td>
+<td style="text-align: left;">已投运</td>
+<td style="text-align: left;">腾讯新闻 2026（单集群口径）</td>
+</tr>
+<tr>
+<td style="text-align: left;">张北数据中心</td>
+<td style="text-align: left;">阿里云</td>
+<td style="text-align: left;">进入第三方「全球 AI 数据中心 TOP60」榜单</td>
+<td style="text-align: left;">在运</td>
+<td style="text-align: left;">媒体 2026-07，排名待核</td>
+</tr>
+<tr>
+<td style="text-align: left;">乌兰察布数据中心</td>
+<td style="text-align: left;">世纪互联</td>
+<td style="text-align: left;">同上（TOP60 在榜）</td>
+<td style="text-align: left;">在运</td>
+<td style="text-align: left;">媒体 2026-07，排名待核</td>
+</tr>
+<tr>
+<td style="text-align: left;">和林格尔数据中心</td>
+<td style="text-align: left;">华为云</td>
+<td style="text-align: left;">同上（TOP60 在榜）</td>
+<td style="text-align: left;">在运</td>
+<td style="text-align: left;">媒体 2026-07，排名待核</td>
+</tr>
+<tr>
+<td style="text-align: left;">磐久超节点集群</td>
+<td style="text-align: left;">阿里云</td>
+<td style="text-align: left;">单集群规划 50 万卡（真武 V900 + ICN Switch），V900 2027Q1 量产</td>
+<td style="text-align: left;">规划/部分在运（M890 超节点已规模应用）</td>
+<td style="text-align: left;">云栖大会 2026-09-22，官方口径</td>
+</tr>
+<tr>
+<td style="text-align: left;">单体 2 万卡集群</td>
+<td style="text-align: left;">摩尔线程（客户未披露）</td>
+<td style="text-align: left;">2 万卡全功能 GPU 交付并点亮，用于大模型训练</td>
+<td style="text-align: left;">2026-12-06 交付</td>
+<td style="text-align: left;">公司公告</td>
+</tr>
+<tr>
+<td style="text-align: left;">京东云十万卡集群</td>
+<td style="text-align: left;">京东云 + 摩尔线程</td>
+<td style="text-align: left;">10 万卡，订单 200–300 亿元（券商口径）</td>
+<td style="text-align: left;">2026-09 宣布共建</td>
+<td style="text-align: left;">本站整理 2026-09</td>
+</tr>
+<tr>
+<td style="text-align: left;">智谱国产集群</td>
+<td style="text-align: left;">智谱</td>
+<td style="text-align: left;">10 万卡国产卡；Infra Agent 两周把吞吐提到 3 倍</td>
+<td style="text-align: left;">2026-09-17 披露</td>
+<td style="text-align: left;">唐杰公开披露</td>
+</tr>
+<tr>
+<td style="text-align: left;">临港 AIDC / 香港 Token 工厂</td>
+<td style="text-align: left;">商汤</td>
+<td style="text-align: left;">临港卡数未取到；香港首座 Token 工厂规划 4000P</td>
+<td style="text-align: left;">在运 + 2026-12 新规划</td>
+<td style="text-align: left;">上观新闻 2026-11；OFweek 2026-12-01</td>
+</tr>
+<tr>
+<td style="text-align: left;">上海十万卡集群</td>
+<td style="text-align: left;">上海市政府（规划）</td>
+<td style="text-align: left;">十五五规划提出十万卡级集群</td>
+<td style="text-align: left;">规划阶段</td>
+<td style="text-align: left;">财联社 2026-08-12</td>
+</tr>
+</tbody>
+</table>
+<p>国家层面两个数：<strong>已建成 42 个万卡级智算集群</strong>（人民日报口径，2026）；<strong>智能算力 2576.5 EFLOPS、同比 +87.9%</strong>（IDC，2026）。</p>
+<p>折算提醒：按昇腾 950 超节点官方 8 EFLOPS / 4096 卡折算，10 万卡约 195 EFLOPS（FP8 dense，理论上限，本页粗算）——实际可用要按 §1.4 的有效算力再打折，国产集群 8 卡 MFU 约 30%，超节点可到 2.75 倍。</p>
+<h3 id="d">附录 D 企业进度总表：做到什么程度算「成了」<a class="headerlink" href="#d" title="Permanent link">#</a></h3>
+<p>判断标准不看发布、不看参数，只看三件事：<strong>有没有量产出货、有没有第三方可验的收入、交付后有没有真实负载</strong>。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">企业</th>
+<th style="text-align: left;">量产/交付</th>
+<th style="text-align: left;">收入确认</th>
+<th style="text-align: left;">真实负载验证</th>
+<th style="text-align: left;">一句话定位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">华为昇腾</td>
+<td style="text-align: left;">950PR 4 月量产，官方称 6 月月产能升至 50–60 万颗、全年目标 120 万颗（两数口径不一，待核）；384 超节点累计商用 750 套+、910C 超节点 1,000 套+</td>
+<td style="text-align: left;">未单独披露（分析师折算 2026 约 120 亿美元）</td>
+<td style="text-align: left;">汕头 950DT 词元出海集群（16 卡）、运营商集采主力</td>
+<td style="text-align: left;">系统级龙头，用超节点+全栈锁定政企与互联网大客户</td>
+</tr>
+<tr>
+<td style="text-align: left;">寒武纪</td>
+<td style="text-align: left;">690 2026H2 量产，切字节招标窗口</td>
+<td style="text-align: left;">Q3 营收 95.26 亿（+106.8%）、净利 37.15 亿；股权激励 135/270/600 亿（26/27/28）</td>
+<td style="text-align: left;">适配 DeepSeek/Qwen/混元</td>
+<td style="text-align: left;">训练侧代差缩小最快的弹性标的</td>
+</tr>
+<tr>
+<td style="text-align: left;">摩尔线程</td>
+<td style="text-align: left;">S5000 在售，S6000 已回片未发布</td>
+<td style="text-align: left;">2025 营收 15.05 亿（+243%）、亏 10.01 亿；Q3 扣非转正；券商上修明年 150–200 亿</td>
+<td style="text-align: left;">京东云 10 万卡（200–300 亿订单，券商口径）；MoE-236B 自训 25 万亿 token</td>
+<td style="text-align: left;">全功能 GPU + 生态兼容路线，靠商业云订单起飞</td>
+</tr>
+<tr>
+<td style="text-align: left;">沐曦</td>
+<td style="text-align: left;">C600 全国产工艺量产</td>
+<td style="text-align: left;">前三季 28.24 亿（+128.5%）、净利 6.39 亿扭亏；Q3 单季 15 亿超上半年总和</td>
+<td style="text-align: left;">万卡 Token 工厂（与魔形智能）</td>
+<td style="text-align: left;">全国产供应链 + 具身智能差异化</td>
+</tr>
+<tr>
+<td style="text-align: left;">海光</td>
+<td style="text-align: left;">DCU 系列</td>
+<td style="text-align: left;">前三季 149.55 亿（+57.6%）、净利 28.47 亿</td>
+<td style="text-align: left;">曙光 8000 十万卡集群底座</td>
+<td style="text-align: left;">营收体量最大的国产加速器厂商</td>
+</tr>
+<tr>
+<td style="text-align: left;">昆仑芯</td>
+<td style="text-align: left;">32/64 卡超节点率先量产交付</td>
+<td style="text-align: left;">未披露（IPO 递表港交所）</td>
+<td style="text-align: left;">三万卡自研集群、文心 5.1 训练、移动集采中标份额高</td>
+<td style="text-align: left;">互联网大厂「自用转外供」路线，工程完成度最扎实</td>
+</tr>
+<tr>
+<td style="text-align: left;">平头哥</td>
+<td style="text-align: left;">M890 量产</td>
+<td style="text-align: left;">未单独披露</td>
+<td style="text-align: left;">Qwen 自用 + 阿里云分发</td>
+<td style="text-align: left;">纵向一体化（芯片-互联-整机-模型-云）</td>
+</tr>
+<tr>
+<td style="text-align: left;">燧原</td>
+<td style="text-align: left;">ESL64-O 超节点</td>
+<td style="text-align: left;">上市首日 +188%、市值 1,764 亿</td>
+<td style="text-align: left;">与中兴联合交付电信级</td>
+<td style="text-align: left;">DSA 路线坚守者，赌推理极致成本</td>
+</tr>
+<tr>
+<td style="text-align: left;">天数智芯</td>
+<td style="text-align: left;">IXL144 整柜</td>
+<td style="text-align: left;">已上市</td>
+<td style="text-align: left;">万卡级部署、30+ 行业 380+ 客户</td>
+<td style="text-align: left;">高密度整柜 + 现有机房适配</td>
+</tr>
+<tr>
+<td style="text-align: left;">壁仞</td>
+<td style="text-align: left;">BR20X 点亮/流片中</td>
+<td style="text-align: left;">港股 10 个月累计募约 170 亿港元</td>
+<td style="text-align: left;">早期产品偏训练，推理待补</td>
+<td style="text-align: left;">押注下一代推理，供应链备货激进</td>
+</tr>
+<tr>
+<td style="text-align: left;">长鑫存储</td>
+<td style="text-align: left;">G5 DRAM 量产；HBM3 试产</td>
+<td style="text-align: left;">未上市</td>
+<td style="text-align: left;">已进入国产服务器主存选项</td>
+<td style="text-align: left;">标准存储自主 + HBM 跟进，全链自主的最后一环</td>
+</tr>
+</tbody>
+</table>
+<p>三个判断：
+1. <strong>已经有「真实负载」的只有四家</strong>：华为（汕头/运营商）、昆仑芯（自用+集采）、海光（曙光 8000）、沐曦/摩尔（Token 工厂）。其余仍在「交付验证」阶段。这条比营收更能说明问题。
+2. <strong>收入体量与技术代差不成正比</strong>：海光营收最大（149.55 亿）但产品代差不是最小；寒武纪利润最好（37.15 亿）但依赖单一大客户窗口。评价国产芯片不能只看营收榜。
+3. <strong>2027 年是分水岭</strong>：券商口径里摩尔指引 2027 合并盈利、沐曦 2026 盈亏平衡、寒武纪 2027 目标 270 亿——这批指引能不能兑现，取决于晶圆与 HBM 到不到位，不取决于市场需求。</p>
+<h3 id="e">附录 E 钱的一览表：各环节市场规模（按可信度排序）<a class="headerlink" href="#e" title="Permanent link">#</a></h3>
+<p>把 §4 的散点汇总成一张表。<strong>「可信度」这一列比数字本身重要</strong>——低可信度的不要拿去做决策。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">层/环节</th>
+<th style="text-align: left;">规模锚点</th>
+<th style="text-align: left;">时点</th>
+<th style="text-align: left;">增长空间</th>
+<th style="text-align: left;">来源</th>
+<th style="text-align: left;">可信度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">智能算力总量</td>
+<td style="text-align: left;">2,576.5 EFLOPS</td>
+<td style="text-align: left;">2026</td>
+<td style="text-align: left;">→9,800 EFLOPS（2030），为 2025 年底的 6.2×</td>
+<td style="text-align: left;">IDC / 工信部</td>
+<td style="text-align: left;">高</td>
+</tr>
+<tr>
+<td style="text-align: left;">算力设施投资（中国）</td>
+<td style="text-align: left;">3.8 万亿元（五年）</td>
+<td style="text-align: left;">2026–2030</td>
+<td style="text-align: left;">「十四五」为 3.7 万亿元，结构转向智算/光网/6G</td>
+<td style="text-align: left;">工信部</td>
+<td style="text-align: left;">高</td>
+</tr>
+<tr>
+<td style="text-align: left;">云厂商 CapEx（全球 9 家）</td>
+<td style="text-align: left;">9,570 亿美元（+106%）</td>
+<td style="text-align: left;">2026</td>
+<td style="text-align: left;">→ &gt;1.5 万亿美元（+60%，2027），两次数值均较前次上修</td>
+<td style="text-align: left;">TrendForce 2026-10-14</td>
+<td style="text-align: left;">中</td>
+</tr>
+<tr>
+<td style="text-align: left;">AI 芯片（中国）</td>
+<td style="text-align: left;">3,039 亿元</td>
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">→近 1.6 万亿元（2030），CAGR 77.9%</td>
+<td style="text-align: left;">二手整合</td>
+<td style="text-align: left;">中</td>
+</tr>
+<tr>
+<td style="text-align: left;">AI 芯片（全球 GPU）</td>
+<td style="text-align: left;">&gt;1,400 亿美元</td>
+<td style="text-align: left;">2026</td>
+<td style="text-align: left;">2024 $773.9 亿 → 2025 ~$1,046 亿</td>
+<td style="text-align: left;">二手整合</td>
+<td style="text-align: left;">中</td>
+</tr>
+<tr>
+<td style="text-align: left;">芯片出货（中国）</td>
+<td style="text-align: left;">约 400 万张（国产 41%）</td>
+<td style="text-align: left;">2025</td>
+<td style="text-align: left;">2026H1 国产 50%，2027 国产 60–70%</td>
+<td style="text-align: left;">IDC / 产业口径</td>
+<td style="text-align: left;">高（份额）/ 中（总量）</td>
+</tr>
+<tr>
+<td style="text-align: left;">超节点（中国）</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><strong>3,414 亿元（2028），2026–2028 CAGR 194%</strong></td>
+<td style="text-align: left;">华泰证券</td>
+<td style="text-align: left;">中</td>
+</tr>
+<tr>
+<td style="text-align: left;">超节点集采实测价</td>
+<td style="text-align: left;">57 万元/卡（移动，不含税）；491 万元/台（电信粗算，含税含集成）</td>
+<td style="text-align: left;">2026-11</td>
+<td style="text-align: left;">移动累计 7.26 万卡、电信 5,248 台</td>
+<td style="text-align: left;">招标公告</td>
+<td style="text-align: left;">高</td>
+</tr>
+<tr>
+<td style="text-align: left;">先进封装（全球）</td>
+<td style="text-align: left;">2026 年首超传统封装；相关资本开支约 280 亿美元</td>
+<td style="text-align: left;">2026</td>
+<td style="text-align: left;">基板 2.5×（三年）、中介层 +300%、CPO 光引擎 15×</td>
+<td style="text-align: left;">Yole / 供应链口径</td>
+<td style="text-align: left;">中</td>
+</tr>
+<tr>
+<td style="text-align: left;">液冷（渗透率）</td>
+<td style="text-align: left;">全球约 37%（2025）；<strong>中国液冷服务器渗透率 2026 年突破 20%</strong></td>
+<td style="text-align: left;">2025 / 2026</td>
+<td style="text-align: left;">→ 全球 &gt;45%（2029）；中国 PUE&lt;1.2 为硬约束</td>
+<td style="text-align: left;">Omdia / 工信部 / 行业 2026-12</td>
+<td style="text-align: left;">中</td>
+</tr>
+<tr>
+<td style="text-align: left;">液冷（单价）</td>
+<td style="text-align: left;">GB200 NVL72 一柜约 $9.9 万；100kW 浸没 $9–18 万；机房改造 $400–800 万/MW</td>
+<td style="text-align: left;">2026</td>
+<td style="text-align: left;">Rubin 液冷价值量 +40%、电源 BOM +30%</td>
+<td style="text-align: left;">公开测算</td>
+<td style="text-align: left;">中</td>
+</tr>
+<tr>
+<td style="text-align: left;">存储（先进存力）</td>
+<td style="text-align: left;">2,021 EB 总 / 先进占 32%</td>
+<td style="text-align: left;">2026-06</td>
+<td style="text-align: left;">→1,700 EB 先进存力（2030）</td>
+<td style="text-align: left;">工信部</td>
+<td style="text-align: left;">高</td>
+</tr>
+<tr>
+<td style="text-align: left;">HBM（全球规模）</td>
+<td style="text-align: left;"><strong>546 亿美元（+58% YoY）</strong>，占 DRAM 市场近四成；HBM4 单价 4–5 美元/Gb ≈ HBM3E 的 3 倍</td>
+<td style="text-align: left;">2026</td>
+<td style="text-align: left;">份额 SK 50% / 三星 33% / 美光 18%</td>
+<td style="text-align: left;">TrendForce 口径（转引）2026-10</td>
+<td style="text-align: left;">中</td>
+</tr>
+<tr>
+<td style="text-align: left;">光模块（全球）</td>
+<td style="text-align: left;"><strong>2026Q1 约 100 亿美元/季</strong>（年化 ~400 亿）；数据中心光模块 2030 年 880 亿美元</td>
+<td style="text-align: left;">2026Q1 / 2030</td>
+<td style="text-align: left;">中国厂商全球份额 &gt;60%；1.6T 缺口持续到 2027H2</td>
+<td style="text-align: left;">LightCounting（C114 转引）2026-06；摩根大通 2026-11</td>
+<td style="text-align: left;">中</td>
+</tr>
+<tr>
+<td style="text-align: left;">交换芯片 / 电源</td>
+<td style="text-align: left;">金额未取到：交换侧只有 51.2T 专题与盛科募资 48 亿押注；电源侧只有 PSU 5.5kW→18.3kW、BOM +30%</td>
+<td style="text-align: left;">2026</td>
+<td style="text-align: left;">华泰：AI 超节点驱动交换芯片二次成长；博通 AI 芯片营收 2027 破 1,000 亿美元</td>
+<td style="text-align: left;">C114 / 华泰 / 博通电话会</td>
+<td style="text-align: left;">低</td>
+</tr>
+<tr>
+<td style="text-align: left;">AI 服务器（全球）</td>
+<td style="text-align: left;">980 万台（+44%）；营收 4,790 亿美元（占总服务器 75%）</td>
+<td style="text-align: left;">2026</td>
+<td style="text-align: left;">→ 2027 营收近 9,200 亿美元（占 81%），出货 +36%</td>
+<td style="text-align: left;">TrendForce / 二手整合</td>
+<td style="text-align: left;">中</td>
+</tr>
+<tr>
+<td style="text-align: left;">推理专用芯片（全球）</td>
+<td style="text-align: left;">4,127 亿美元（+38.4%）；中国 1,186 亿美元占 28.7%（+44.1%）</td>
+<td style="text-align: left;">2026</td>
+<td style="text-align: left;">推理占加速器市场 60–70%</td>
+<td style="text-align: left;">二手整合</td>
+<td style="text-align: left;">中</td>
+</tr>
+</tbody>
+</table>
+<p>三条读法：
+1. <strong>唯一可当决策依据的金额是超节点（3,414 亿元 / CAGR 194%）与集采单价（57 万元/卡）</strong>，因为它们有单价可验算。其余多为机构预测，只能看方向。
+2. 「AI 芯片 3,039 亿元 → 1.6 万亿」与「出货 400 万张」可以互相校验：约 7.6 万元/颗均价，与 H20 级、910B、推理卡的价位结构吻合，量级可信。
+3. HBM、光模块已补上金额（附录 A.1），<strong>交换芯片与电源仍只有结构没有金额</strong>——这两个仍是缺口，见附录 E。</p>
+<p>附录 A 是全文金额的唯一汇总处，正文各层只引用不重复。每条后面标可信度：<strong>高</strong>=有官方/财报/集采单价可验算；<strong>中</strong>=机构预测，方向可信、数值待核；<strong>低</strong>=只有结构没有金额，或二手转引。</p>
+<h4 id="e1_hbm">E.1 三个环节的钱：光模块、HBM、液冷、组网（细口径）<a class="headerlink" href="#e1_hbm" title="Permanent link">#</a></h4>
+<p><strong>① 光模块：三个机构的数差一倍，因为口径不同</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">口径</th>
+<th style="text-align: left;">数值</th>
+<th style="text-align: left;">时点</th>
+<th style="text-align: left;">来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">全球光模块市场（季度）</td>
+<td style="text-align: left;">约 100 亿美元/季</td>
+<td style="text-align: left;">2026Q1</td>
+<td style="text-align: left;">LightCounting（C114 转引，2026-06-15）</td>
+</tr>
+<tr>
+<td style="text-align: left;">数据中心光模块</td>
+<td style="text-align: left;">880 亿美元</td>
+<td style="text-align: left;">2030（2026-11 上调）</td>
+<td style="text-align: left;">LightCounting / 摩根大通解读</td>
+</tr>
+<tr>
+<td style="text-align: left;">光模块整体市场</td>
+<td style="text-align: left;">1,485 亿美元</td>
+<td style="text-align: left;">2028（2026-09 上调）</td>
+<td style="text-align: left;">高盛</td>
+</tr>
+<tr>
+<td style="text-align: left;">中国厂商全球份额</td>
+<td style="text-align: left;">&gt;60%</td>
+<td style="text-align: left;">2026-09</td>
+<td style="text-align: left;">协会/媒体口径</td>
+</tr>
+<tr>
+<td style="text-align: left;">1.6T 供给缺口</td>
+<td style="text-align: left;">持续到 2027H2</td>
+<td style="text-align: left;">2026-09-23</td>
+<td style="text-align: left;">野村专家会</td>
+</tr>
+</tbody>
+</table>
+<p>用法：Q1 100 亿 × 4 ≈ 400 亿美元是 2026 年的实际盘子；2030 的 880 亿只算数据中心，2028 的 1,485 亿是含电信的整体口径——<strong>别把这两个数画在同一张图里比</strong>。</p>
+<p><strong>② HBM：金额有了，但 DRAM 分母对不上</strong></p>
+<ul>
+<li>全球 HBM 市场 2026 年 <strong>546 亿美元（+58%）</strong>，占 DRAM 市场近四成；HBM4 单价 4–5 美元/Gb ≈ HBM3E 三倍（TrendForce 口径，2026-10）</li>
+<li>4Q26 合约价：常规 DRAM +10–15%，含 HBM 的整体 +15–20%（TrendForce 2026-12-01）</li>
+<li>份额：SK 海力士 50% / 三星 33% / 美光 18%；国产侧长鑫全球 DRAM 份额 9.5%（第 4），HBM3 试产，与头部差 1–3 年</li>
+<li><strong>算术矛盾</strong>：TrendForce 同月另一篇称 3Q26 全球 DRAM 单季营收 192.6 亿美元，年化 ~770 亿；若成立，HBM 546 亿就占七成，与「近四成」冲突。本文只采信「546 亿 + 近四成」这组自洽数据，DRAM 单季营收标「待核」（见附录 F）</li>
+</ul>
+<p><strong>③ 液冷：渗透率和单价清楚，市场规模金额仍缺</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">项目</th>
+<th style="text-align: left;">数值</th>
+<th style="text-align: left;">口径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">单柜价值量</td>
+<td style="text-align: left;">GB200 NVL72 约 9.9 万美元（CDU 3 万、歧管 1.2 万、快接头 1.2 万）</td>
+<td style="text-align: left;">公开测算</td>
+</tr>
+<tr>
+<td style="text-align: left;">浸没式</td>
+<td style="text-align: left;">100kW 单相系统 9–18 万美元</td>
+<td style="text-align: left;">公开测算</td>
+</tr>
+<tr>
+<td style="text-align: left;">机房改造</td>
+<td style="text-align: left;">400–800 万美元/MW，周期约 18 个月</td>
+<td style="text-align: left;">公开测算</td>
+</tr>
+<tr>
+<td style="text-align: left;">代际变化</td>
+<td style="text-align: left;">Rubin 全液冷，边界扩到 CPU/DPU/交换机/光模块；系统价值量 +40%、电源 BOM +30%</td>
+<td style="text-align: left;">供应链口径 2026-11</td>
+</tr>
+<tr>
+<td style="text-align: left;">渗透率</td>
+<td style="text-align: left;">全球 37%（2025，Omdia）→ &gt;45%（2029）；中国 2026 年突破 20%</td>
+<td style="text-align: left;">机构 / 行业 2026-12</td>
+</tr>
+<tr>
+<td style="text-align: left;">厂商份额</td>
+<td style="text-align: left;">英维克综合机柜 + CDU 约 25–30%；台系奇鋐 7 月营收 185.9 亿新台币（+57.4%）</td>
+<td style="text-align: left;">社区口径（低）/ 公司月报</td>
+</tr>
+</tbody>
+</table>
+<p>缺口仍在：<strong>中国液冷市场规模（亿元）没有一手口径</strong>。能算「每 MW 值多少钱」，算不出「全国有多少 MW 上了液冷」。</p>
+<p><strong>④ 一个能用的换算</strong>：组网（IB 交换机 + 光模块 + 分布式存储）约占万卡集群总投资的 <strong>15–25%</strong>（SemiAnalysis 口径）。所以光模块不是独立赛道，它跟着集群 MW 数线性走——这也解释了为什么光模块的股价弹性和算力资本开支几乎同频。</p>
+<h3 id="f">附录 F 数据源<a class="headerlink" href="#f" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">类别</th>
+<th style="text-align: left;">来源</th>
+<th style="text-align: left;">用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">官方</td>
+<td style="text-align: left;">工信部《信息通信行业发展「十五五」规划》（2026-09）、全国算力设施统计</td>
+<td style="text-align: left;">算力总量、PUE、存力、投资额</td>
+</tr>
+<tr>
+<td style="text-align: left;">官方</td>
+<td style="text-align: left;">中国移动/中国电信 2026 年超节点集采公告</td>
+<td style="text-align: left;">卡数、金额、单价、评标规则</td>
+</tr>
+<tr>
+<td style="text-align: left;">第三方机构</td>
+<td style="text-align: left;">IDC（中国智能算力 2,576.5 EFLOPS、2026H1 国产 50%）、Omdia（液冷渗透）、Yole（先进封装）、彭博行业研究（160 万颗缺口）、Bernstein（收入份额）</td>
+<td style="text-align: left;">规模与份额</td>
+</tr>
+<tr>
+<td style="text-align: left;">券商</td>
+<td style="text-align: left;">华泰（超节点 3,414 亿元 / CAGR 194%）、中信建投（超节点第一梯队）、摩根士丹利（国产推理成本优势 30–60%）、高盛（全球 AI 基建 CapEx 7.6 万亿美元）</td>
+<td style="text-align: left;">市场空间与判断</td>
+</tr>
+<tr>
+<td style="text-align: left;">公司口径</td>
+<td style="text-align: left;">华为 HC2026、寒武纪/摩尔/沐曦/海光 财报与股权激励、DeepSeek 公告、智谱披露、各厂商发布会</td>
+<td style="text-align: left;">规格、产能、订单、实测</td>
+</tr>
+<tr>
+<td style="text-align: left;">媒体转述</td>
+<td style="text-align: left;">路透（2027 预算转向、CoWoS 扩产）、人民日报（长鑫 G5）、证券时报（汕头 950DT）</td>
+<td style="text-align: left;">事件与时间线</td>
+</tr>
+<tr>
+<td style="text-align: left;">行业站点</td>
+<td style="text-align: left;">mirrorfrog《AI Compute Cards Wiki》2026-09～10 系列（Colossus 2 十万卡竞赛、微软 Fairwater、OpenAI 10 GW、Anthropic 5 GW、AMD×Meta 6 GW、昇腾 950 云服务商用、阿里真武 V900）</td>
+<td style="text-align: left;">§2.1 数据中心的规模、功率与商业条款</td>
+</tr>
+<tr>
+<td style="text-align: left;">第三方机构（本次补）</td>
+<td style="text-align: left;">TrendForce Press Center（3Q26 DRAM 营收、9 家 CSP 2026 capex 9,570 亿美元 / 2027 &gt;1.5 万亿、AI 服务器 2026 营收 4,790 亿美元占 75%）、LightCounting（C114 转引）、高盛 / 摩根大通 / 野村、Omdia</td>
+<td style="text-align: left;">附录 A.1 市场规模与代际变化</td>
+</tr>
+<tr>
+<td style="text-align: left;">媒体标题口径</td>
+<td style="text-align: left;">人民日报/中工网（42 个万卡集群）、央广财经/财联社（曙光 8000 落成）、C114（移动 107 EFLOPS）、腾讯新闻（呼和浩特 33.5 亿）、凤凰网（哈尔滨）、公司公告（摩尔 2 万卡交付）</td>
+<td style="text-align: left;">附录 C 国内站点规模与时间（粒度到标题，正文未逐篇核）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="g">附录 G 未取到清单（不估算、不填充）<a class="headerlink" href="#g" title="Permanent link">#</a></h3>
+<p><strong>经营侧</strong>
+1. 中国智算中心 P·月 实际成交价分布（只有零星挂牌）
+2. 各厂商单位 token 成本（无一家披露，只能靠 MFU 反推）
+3. 新云已投产 MW 与单位 capex（CoreWeave、Nebius 只有 capex 总额）
+4. 折旧年限逐家口径（部分公司只在年报附注披露）</p>
+<p><strong>供应链侧</strong>
+| # | 缺什么 | 为什么重要 | 建议补法 |
+|--:|:--|:--|:--|
+| 1 | 交换芯片、电源、PCB 的市场规模与国产化率（光模块已补，见附录 E.1） | §5.4 仍有三个环节只能给扩产倍数 | C114 51.2T 专题原文、LightCounting/赛迪 付费报告 |
+| 2 | 国产 HBM 的产能与份额金额（全球 546 亿美元已补） | 判断存储涨价对国产 BOM 的传导比例 | 长鑫招股书、产业链调研 |
+| 3 | 中芯国际 7nm 等效月产能与良率（官方口径） | 2027 国产份额上限的唯一硬变量 | 季报 + 设备到货追踪 |
+| 4 | 国产卡 MTBF / 万卡集群故障率 | 决定有效吞吐（万卡训练掉 20–30%） | 无公开源，需一手调研 |
+| 5 | 昇腾各家客户的实际采购量（除字节 35 万片外） | 验证 120 万片产能目标能否消化 | 运营商集采公示 + 财报 |
+| 6 | 国产超节点第三方实测 MFU（非厂商口径） | 2.75 倍是仿真/研报口径，未经第三方验证 | 需 PoC 数据，公开渠道基本没有 |
+| 7 | 中国液冷市场规模（亿元）与国产厂商份额（渗透率与单价已补） | 判断「绿区」环节的出口弹性 | 赛迪 / 英维克等年报 / 协会 |
+| 8 | 2027 年三大互联网厂商国产采购的实际落地金额 | 预算转向≠订单，缺落地数 | 财报 CapEx 拆分 + 集采公告 |
+| 9 | 国内各智算中心的 IT 功率（MW）与上架率 | 与美方 GW 口径对齐比较的唯一缺失项；现只有卡数与 EFLOPS | 运营商年报、地方发改委核准公示 |
+| 10 | 第三方「全球 AI 数据中心 TOP60」原始榜单与评分方法 | 中国三家的名次出现两个版本，无法引用具体排名 | 找榜单原发布方（非转载） |
+| 11 | 商汤临港 AIDC 的卡数与功率 | 补齐国内已投运头部站点的样本 | 公司年报、环评公示 |
+| 12 | Colossus 2 三批扩建的实际兑现率 | 121 万颗 / 2 GW 是目标还是现实，直接影响 2027 需求判断 | 后续披露、用电量与卫星数据 |</p>
+<h3 id="h">附录 H 已知的口径冲突与采信<a class="headerlink" href="#h" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">冲突</th>
+<th style="text-align: left;">两种说法</th>
+<th style="text-align: left;">采信</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">950DT 显存</td>
+<td style="text-align: left;">128GB（早期报道）/ 144GB（2026 下半年官方与集采）</td>
+<td style="text-align: left;">采信 144GB / 4TB/s（最新官方）</td>
+</tr>
+<tr>
+<td style="text-align: left;">960 上市时间</td>
+<td style="text-align: left;">2027 Q4（6 月报道）/ 2027 Q1 ready、Q2 上市（9 月全联接大会）</td>
+<td style="text-align: left;">采信 9 月官宣（提前三个季度）</td>
+</tr>
+<tr>
+<td style="text-align: left;">摩尔 S5000 算力</td>
+<td style="text-align: left;">稠密 1000 TFLOPS（公司口径）/ 站内早期数据 FP16 400 TFLOPS</td>
+<td style="text-align: left;">采信公司口径并标注，跨厂商比较统一到 FP8 dense</td>
+</tr>
+<tr>
+<td style="text-align: left;">国产份额</td>
+<td style="text-align: left;">41%（2025 全年）/ 50%（2026H1）/ 60–70%（2027 预测）</td>
+<td style="text-align: left;">三个都成立，按时间点分别标注</td>
+</tr>
+<tr>
+<td style="text-align: left;">950DT 商用规模</td>
+<td style="text-align: left;">「规模化商用」（公司微信）/「首批 16 张卡」（推介会）</td>
+<td style="text-align: left;">两个都写，判断为「小批量真实负载验证」</td>
+</tr>
+<tr>
+<td style="text-align: left;">2.75 倍 MFU</td>
+<td style="text-align: left;">华为马尔科夫实验室仿真 / 研报引用</td>
+<td style="text-align: left;">标注「仿真口径，非第三方实测」</td>
+</tr>
+<tr>
+<td style="text-align: left;">昇腾 950PR 产能</td>
+<td style="text-align: left;">「6 月月产能 50–60 万片」与「全年目标 120 万片」</td>
+<td style="text-align: left;">两数互相矛盾（前者或含模组/整机口径），本文只保留原表述并标「待核」，不据此推算</td>
+</tr>
+<tr>
+<td style="text-align: left;">全球 TOP60 中国站点名次</td>
+<td style="text-align: left;">华为呼和浩特 37 / 乌兰察布 39 / 张北 54 与「和林格尔 39 / 乌兰察布 41 / 张北 56」</td>
+<td style="text-align: left;">两个版本均来自转载，无法溯源原榜，附录 C 只写「在榜」不写名次</td>
+</tr>
+<tr>
+<td style="text-align: left;">Colossus 2 加速器数</td>
+<td style="text-align: left;">55 万颗（2026-09-25 现值）/ 121 万颗（年底目标）</td>
+<td style="text-align: left;">分别标「现值」与「目标」，不当作同一时点数据使用</td>
+</tr>
+<tr>
+<td style="text-align: left;">DRAM 单季营收</td>
+<td style="text-align: left;">TrendForce 2026-12-01：3Q26 全球 DRAM 营收 192.6 亿美元（三星 72.8 亿 / 37.8%） vs 同口径 HBM 2026 全年 546 亿、占 DRAM 近四成</td>
+<td style="text-align: left;">两者不能同时成立（546/770≈71%≠40%），疑为口径或单位错误；只采信「546 亿 + 近四成」自洽组合，DRAM 单季营收标「待核」</td>
+</tr>
+<tr>
+<td style="text-align: left;">光模块市场预测</td>
+<td style="text-align: left;">2028 年 1,485 亿美元（高盛，含电信整体口径）/ 2030 年 880 亿美元（LightCounting，数据中心口径）</td>
+<td style="text-align: left;">非同一口径，分别标注，不合并比较</td>
+</tr>
+</tbody>
+</table>
+<h4 id="h99">H.99 三个必须先说清的口径坑（兼新旧合并的口径说明）<a class="headerlink" href="#h99" title="Permanent link">#</a></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">坑</th>
+<th style="text-align: left;">表现</th>
+<th style="text-align: left;">正确读法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">EFLOPS 口径</td>
+<td style="text-align: left;">国产卡爱标 INT8/FP16 峰值，国际卡标 FP8/FP4 dense；同一张卡换个精度能差 4 倍</td>
+<td style="text-align: left;">统一到 FP8 dense 比，或直接比「/$ 每百万 Token」</td>
+</tr>
+<tr>
+<td style="text-align: left;">颗数 vs 算力</td>
+<td style="text-align: left;">英伟达在华颗数 34%，算力约 15%（主力 H20，BF16 148T，约 H100 的 1/6.7）</td>
+<td style="text-align: left;">说「份额」必须带分母：颗数 / 算力 / 收入三选一</td>
+</tr>
+<tr>
+<td style="text-align: left;">规划 vs 交付</td>
+<td style="text-align: left;">「首批 16 张卡」和「规模化商用」可以出现在同一周的新闻里</td>
+<td style="text-align: left;">只认上架通电数、集采中标数、财报确认收入</td>
+</tr>
+</tbody>
+</table>
+<h3 id="i_2026-12">附录 I 旧编号对照（2026-12 合并前 → 合并后）<a class="headerlink" href="#i_2026-12" title="Permanent link">#</a></h3>
+<p>合并自 <code>Cloud-Vendors.md</code> (CV) 与 <code>Domestic-Compute.md</code> (Dom)。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">旧编号</th>
+<th style="text-align: left;">新编号</th>
+<th style="text-align: left;">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">CV §0–§3</td>
+<td style="text-align: left;">§0–§3</td>
+<td style="text-align: left;">公式 / 因子 / 数值 / 商业模式 直迁</td>
+</tr>
+<tr>
+<td style="text-align: left;">CV §4 玩家与份额</td>
+<td style="text-align: left;">（丢弃）</td>
+<td style="text-align: left;">与 Dom §5 重复，取 Dom 完整版</td>
+</tr>
+<tr>
+<td style="text-align: left;">CV §5.1–5.4</td>
+<td style="text-align: left;">§7.1 / 7.2 / 7.3 / 7.6</td>
+<td style="text-align: left;">决策规则合并</td>
+</tr>
+<tr>
+<td style="text-align: left;">CV §6</td>
+<td style="text-align: left;">§8.3</td>
+<td style="text-align: left;">ROI 会怎么变</td>
+</tr>
+<tr>
+<td style="text-align: left;">CV 附录 A / B / C</td>
+<td style="text-align: left;">附录 A / B / G</td>
+<td style="text-align: left;">公式卡 / 假设 / 未取到合并</td>
+</tr>
+<tr>
+<td style="text-align: left;">CV 附录 D</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">分工表已无用，删除</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dom §0 摘要十条</td>
+<td style="text-align: left;">本页首段</td>
+<td style="text-align: left;">浓缩为要点贯穿全文</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dom §1 怎么读</td>
+<td style="text-align: left;">（丢弃）</td>
+<td style="text-align: left;">元描述；§1.3 口径坑 → 附录 H</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dom §2 总量与形态</td>
+<td style="text-align: left;">§4</td>
+<td style="text-align: left;">直迁</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dom §3 效率</td>
+<td style="text-align: left;">§1.4</td>
+<td style="text-align: left;">作为因子证据段并入 §1</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dom §4 分层档案</td>
+<td style="text-align: left;">§5</td>
+<td style="text-align: left;">直迁</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dom §5 公司与财务</td>
+<td style="text-align: left;">§6</td>
+<td style="text-align: left;">直迁（玩家与份额最完整版）</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dom §6 演进</td>
+<td style="text-align: left;">§8.1 / 8.2 / 8.4</td>
+<td style="text-align: left;">与 CV §6 汇入演化章</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dom §7.1 / 7.2 / 7.3</td>
+<td style="text-align: left;">§7.4 / 7.5 / 7.6</td>
+<td style="text-align: left;">决策规则合并</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dom 附录 E 钱一览</td>
+<td style="text-align: left;">附录 E</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dom 附录 D 企业进度</td>
+<td style="text-align: left;">附录 D</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dom 附录 C 国内站点</td>
+<td style="text-align: left;">附录 C</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dom 附录 D 数据源</td>
+<td style="text-align: left;">附录 F</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dom 附录 E 未取到</td>
+<td style="text-align: left;">附录 G</td>
+<td style="text-align: left;">与 CV 合并去重</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dom 附录 F 口径冲突</td>
+<td style="text-align: left;">附录 H</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dom 附录 G 旧编号对照</td>
+<td style="text-align: left;">附录 I</td>
+<td style="text-align: left;">新建</td>
+</tr>
+</tbody>
+</table>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../../1.data/data/" class="btn btn-neutral float-left" title="Data"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../GPU-Price/" class="btn btn-neutral float-right" title="GPU Price">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../../1.data/data/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../GPU-Price/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

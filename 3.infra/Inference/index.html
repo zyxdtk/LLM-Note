@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Inference - 大模型笔记</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../css/custom.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Inference";
+        var mkdocs_page_input_path = "3.infra/Inference.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> 大模型笔记
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Home</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">0.inbox</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../0.inbox/%5BRead%5D2025-04/">[Read]2025 04</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../0.inbox/%5BRead%5D2025-09/">[Read]2025 09</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../0.inbox/%5BRead%5D2026-01/">[Read]2026 01</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../0.inbox/%5BRead%5D2026-02/">[Read]2026 02</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../0.inbox/alg-interview-faq/">Alg interview faq</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">1.data</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../1.data/AI-Data-Landscape/">AI Data Landscape</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../1.data/Data-Companies/">Data Companies</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../1.data/Embodied-Data/">Embodied Data</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../1.data/data/">Data</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">2.compute</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../2.compute/Compute-Economics/">Compute Economics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../2.compute/GPU-Price/">GPU Price</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../2.compute/LLM-Pricing/">LLM Pricing</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../2.compute/Training-Cost/">Training Cost</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../2.compute/papers/">Papers</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">3.infra</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../Env/">Env</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Inference</a>
+    <ul class="current">
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../inference-perf-theory/">Inference perf theory</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../train/">Train</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">4.model</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/">Index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/CodeLLM/">CodeLLM</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/Embedding/">Embedding</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/LongContext/">LongContext</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/MultiModalEmbedding/">MultiModalEmbedding</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/Ox-Alpha/">Ox Alpha</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/PhysicalAI/">PhysicalAI</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/PostTraining/">PostTraining</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/PreTraining/">PreTraining</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/ScalingEconomics/">ScalingEconomics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/ScalingLaws/">ScalingLaws</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/T2V/">T2V</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/TTT/">TTT</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/VLA/">VLA</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/VLM/">VLM</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">6.eval</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../6.eval/Benchmark/">Benchmark</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../6.eval/LLM-Judge/">LLM Judge</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../6.eval/LMM_Benchmark/">LMM Benchmark</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../6.eval/Metric/">Metric</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">7.product</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/Agent/">Agent</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/Context/">Context</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/Memory/">Memory</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/NovelGenerator/">NovelGenerator</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/Product/">Product</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/SelfEvolving/">SelfEvolving</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/VibeCoding/">VibeCoding</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">8.tutorial</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../8.tutorial/AGI-Feynman/">AGI Feynman</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../8.tutorial/PhysicalAI-Feynman/">PhysicalAI Feynman</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../8.tutorial/TTT-Feynman/">TTT Feynman</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">9.people</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../9.people/Cosmos-Interview/">Cosmos Interview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../9.people/Lab-Competition/">Lab Competition</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../9.people/PercyLiang/">PercyLiang</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../9.people/PhysicalAI-Landscape/">PhysicalAI Landscape</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../9.people/SSI-Ilya/">SSI Ilya</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../9.people/Traditional-Tech-vs-AGI/">Traditional Tech vs AGI</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">大模型笔记</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">3.infra</li>
+      <li class="breadcrumb-item active">Inference</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h2 id="1">1. 大模型推理学习资料<a class="headerlink" href="#1" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="https://zhuanlan.zhihu.com/p/655557420">LLM推理优化技术详解</a> 推理加速方法</li>
+<li><a href="https://github.com/vllm-project/vllm">github:vLLM</a> 高性能推理框架</li>
+<li><a href="https://github.com/NVIDIA/FasterTransformer">NVIDIA/FasterTransformer</a></li>
+<li><a href="https://zhuanlan.zhihu.com/p/624740065">分析transformer模型的参数量、计算量、中间激活、KV cache</a></li>
+</ul>
+<h2 id="_1">大模型部署框架<a class="headerlink" href="#_1" title="Permanent link">#</a></h2>
+<ul>
+<li>[54.7k] <a href="https://github.com/vllm-project/vllm">vllm</a></li>
+<li>[16.8k] <a href="https://github.com/sgl-project/sglang">sglang</a></li>
+<li>[150k] <a href="https://github.com/ollama/ollama">ollama</a></li>
+<li>[84.5] <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a></li>
+<li>[21.9] <a href="https://github.com/ml-explore/mlx">mlx</a></li>
+<li>[14.8k] <a href="https://github.com/kvcache-ai/ktransformers">ktransformers</a></li>
+<li>[0] <a href="https://lmstudio.ai/">lmstudio</a></li>
+</ul>
+<h2 id="2">2. 大模型推理优化<a class="headerlink" href="#2" title="Permanent link">#</a></h2>
+<p>大模型推理关注：延迟、吞吐和成本，优化分：改模型参数、单机优化、分布式优化。</p>
+<ul>
+<li>改模型参数。<ul>
+<li>量化</li>
+<li>attention结构(mha、mqa、mla、sparse attention、 liner attention)</li>
+<li>ffn结构(moe)</li>
+<li>其他结构(silu、rmsnorm)</li>
+<li>随机解码。</li>
+</ul>
+</li>
+<li>单机优化。LLM是io约束的。<ul>
+<li>算子融合。qkv融合，bias融合。</li>
+<li>高性能算子。flash attention、高性能矩阵运算gemm。需要深入到kernel层面。</li>
+<li>内存管理。continuous batching、paged attention。</li>
+</ul>
+</li>
+<li>分布式优化。<ul>
+<li>模型并行。tensor并行、pipeline并行、专家并行</li>
+<li>数据并行。zero3</li>
+<li>硬件特化。prefill和generate分离。</li>
+</ul>
+</li>
+</ul>
+<h3 id="21">2.1. 改模型参数<a class="headerlink" href="#21" title="Permanent link">#</a></h3>
+<h4 id="211">2.1.1. 量化<a class="headerlink" href="#211" title="Permanent link">#</a></h4>
+<h5 id="_2">论文<a class="headerlink" href="#_2" title="Permanent link">#</a></h5>
+<ul>
+<li>[2025.01] <a href="https://arxiv.org/abs/2501.13331">Qrazor: Reliable and Effortless 4-bit LLM Quantization by Significant Data Razoring</a></li>
+<li>[2024.08] <a href="https://arxiv.org/abs/2408.11743">MARLIN: Mixed-Precision Auto-Regressive Parallel Inference on Large Language Models</a></li>
+<li>[2023.10] <a href="https://arxiv.org/abs/2310.16836">LLM-FP4: 4-Bit Floating-Point Quantized Transformers</a></li>
+<li>[2023.09] <a href="https://arxiv.org/abs/2309.05516">Optimize Weight Rounding via Signed Gradient Descent for the Quantization of LLMs</a> AutoRound<ul>
+<li><a href="https://github.com/intel/auto-round">intel/auto-round</a></li>
+</ul>
+</li>
+<li>[2023.06] <a href="https://arxiv.org/abs/2306.00978">AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration</a> AWQ</li>
+<li>[2022.10] <a href="https://arxiv.org/abs/2210.17323">GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers</a> GPTQ</li>
+<li>[2022.08] <a href="https://arxiv.org/abs/2208.07339">LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale</a><ul>
+<li><a href="https://arxiv.org/abs/2208.07339">LLM.int8(): 8-bit量化推理</a></li>
+<li><a href="https://zhuanlan.zhihu.com/p/657886517">LLM大模型之精度问题（FP16，FP32，BF16）详解与实践</a></li>
+</ul>
+</li>
+</ul>
+<h5 id="_3">工具<a class="headerlink" href="#_3" title="Permanent link">#</a></h5>
+<ul>
+<li>[1.8k] <a href="https://github.com/vllm-project/llm-compressor/">vllm-project/llm-compressor</a></li>
+<li>[730] <a href="https://github.com/ModelCloud/GPTQModel">ModelCloud/GPTQModel</a></li>
+</ul>
+<h4 id="212_attention">2.1.2. attention结构<a class="headerlink" href="#212_attention" title="Permanent link">#</a></h4>
+<ul>
+<li><a href="https://github.com/deepseek-ai/FlashMLA">FlashMLA</a> </li>
+</ul>
+<p>KV cache 压缩 / 稀疏注意力（2026）：</p>
+<ul>
+<li>[2026.10] <a href="https://arxiv.org/pdf/2610.09051">A Self-Pruning Transformer: Extreme KV-Cache Compression with Universal Attention</a> 统一 decay 机制做自适应 KV 剪枝，10x 压缩且性能超未剪枝 oracle，16k 上下文 25x 压缩（IBM）</li>
+<li>[2026.09] <a href="https://arxiv.org/html/2609.37538v1">AVSG: Accelerated Vectorized Sparse Gather for Efficient KV Cache Offload in Sparse-Attention LLM Serving</a> DSA 稀疏注意力的 KV offload 算子，向量化哈希匹配 + 跨步复用，94.8% buffer 命中率（华为）</li>
+<li>[2026.04] <a href="https://arxiv.org/html/2604.16864v1">HieraSparse: Hierarchical Semi-Structured Sparse KV Attention</a> 分层半结构化稀疏 KV，利用 GPU 稀疏 tensor core，同稀疏度下 4.57x attention 加速（NTU）</li>
+<li>[2026.03] <a href="https://arxiv.org/html/2603.14224v1">Self-Indexing KVCache: Predicting Sparse Attention from Compressed Keys</a> 1-bit VQ 压缩与检索统一，免外部索引，自定义 CUDA kernel 与 FlashAttention 集成</li>
+</ul>
+<h4 id="213">2.1.3. 并行解码<a class="headerlink" href="#213" title="Permanent link">#</a></h4>
+<p>块扩散并行起草（2026 新范式，起草不再是自回归瓶颈）：</p>
+<ul>
+<li>[2026.10] <a href="https://arxiv.org/abs/2610.23787">DLite: History-Free Speculative Decoding for Agentic AI</a> 无历史上下文起草，agentic 多轮场景接受长度比 DSpark 高 70%（SJTU）<ul>
+<li><a href="https://github.com/SJTU-DAI-Sys/DLite">SJTU-DAI-Sys/DLite</a></li>
+</ul>
+</li>
+<li>[2026.10] <a href="https://arxiv.org/pdf/2610.05106">SHARPDRAFT: Accelerating Long-Context Speculative Decoding with Cardinality-Aware Query Scaling</a> 训练免调，修正长上下文 attention-mass 稀释，套在 DFlash/PARD/EAGLE3.1 上 2.59~3.19x（UNIST）</li>
+<li>[2026.09] <a href="https://arxiv.org/pdf/2609.36173v2">DSpine: Draft in Parallel, Condition Through Depth</a> 因果条件注入贯穿 backbone 每层，Qwen3-8B 接受长度 3.77→4.82（+27.8%），SGLang 吞吐 +23.3%（腾讯优图）<ul>
+<li><a href="https://dspine-project.github.io">dspine-project.github.io</a></li>
+</ul>
+</li>
+<li>[2026.09] <a href="https://arxiv.org/abs/2609.17943">ASPIRE: Asynchronous Batched Self-Speculative Decoding for Long-Context LLM Inference</a> 非同步批调度，每请求独立决定验证时机，1.70~4.58x（COLM 2026）</li>
+<li>[2026.08] DFlash 2（Inco AI + Z Lab）：DFlash 二代，块内 two-tap 动态卷积 + top-k 候选路径选择器。Qwen3.8-27B 单并发达 3.43x，接受长度 5.46 vs MTP 5.02<ul>
+<li><a href="https://inco.ai/blog/dflash2/">inco.ai/blog/dflash2</a></li>
+<li><a href="https://huggingface.co/z-lab/Qwen3.8-27B-DFlash2">z-lab/Qwen3.8-27B-DFlash2</a></li>
+<li><a href="https://docs.nvidia.com/nemo/automodel/nemo-automodel/nemo_automodel/components/speculative/dflash/dflash2_core.md">NVIDIA NeMo DFlash2 在线训练</a></li>
+</ul>
+</li>
+<li>[2026.07] <a href="https://arxiv.org/pdf/2607.05147.pdf">DSpark: Confidence-Scheduled Speculative Decoding with Semi-Autoregressive Generation</a> 半自回归起草 + 置信度调度验证（按存活概率动态裁剪验证长度），DeepSeek-V4 生产部署，比 MTP-1 提速 60~85%（DeepSeek）<ul>
+<li>开源 DeepSpec 训练仓库；vLLM 已集成自适应验证（<a href="https://vllm-project.github.io/2026/08/14/dspark-adaptive-verification.html">vLLM Blog</a>，并发 256 仍有收益）</li>
+<li><a href="https://pypi.org/project/dspark-mlx/">dspark-mlx</a> Apple Silicon 移植</li>
+</ul>
+</li>
+<li>[2026.06] <a href="https://www.lmsys.org/blog/2026-06-15-next-generation-speculative-decoding-dflash-v2">LMSYS: The next generation of speculative decoding: DFlash and Spec V2</a> SGLang Spec V2 默认引擎 + overlap 调度消除 host 开销，Qwen3.5-397B 上 4.3x baseline、1.5x MTP</li>
+<li>[2026.06] <a href="https://developer.nvidia.com/blog/boost-inference-performance-up-to-15x-on-nvidia-blackwell-using-dflash-speculative-decoding">NVIDIA: Boost Inference Performance up to 15x on Blackwell Using DFlash</a> gpt-oss-120b 15x；已发布 20 个 DFlash checkpoints（Qwen/Kimi/Llama/Gemma/gpt-oss），集成 SGLang/vLLM/TRT-LLM</li>
+<li>[2026.02] <a href="https://arxiv.org/abs/2602.06036">DFlash: Block Diffusion for Flash Speculative Decoding</a> 块扩散起草开山：单次前向并行生成整块草稿，KV 注入对齐目标模型，6x 无损加速、2.5x 优于 EAGLE-3（Z Lab/UCSD, ICML 2026）<ul>
+<li><a href="https://github.com/z-lab/dflash">z-lab/dflash</a></li>
+<li><a href="https://neurips2026-speculative-decoding.vercel.app/">NeurIPS 2026 综述: Speculative Decoding 演化</a></li>
+</ul>
+</li>
+<li>[2025.03] <a href="https://arxiv.org/abs/2503.01840">EAGLE-3: Scaling up Inference Acceleration of Large Language Models via Training-Time Test</a> 5.6倍加速<ul>
+<li><a href="https://github.com/hemingkx/SpeculativeDecodingPapers">hemingkx/SpeculativeDecodingPapers</a></li>
+<li><a href="https://github.com/SafeAILab/EAGLE">SafeAILab/EAGLE</a> eagle-3相比原始有5.6倍加速</li>
+<li><a href="https://github.com/sgl-project/SpecForge">sgl-project/SpecForge</a></li>
+<li><a href="https://angelslim.readthedocs.io/zh-cn/latest/performance/speculative_decoding/benchmarks.html">angelslim-benchmark</a></li>
+<li><a href="https://zhuanlan.zhihu.com/p/1938989829766509156">eagle3部署：A100-cuda12.6-sglang0.4.6</a></li>
+</ul>
+</li>
+<li>[2024.01] <a href="https://arxiv.org/abs/2401.07851">Unlocking Efficiency in Large Language Model Inference:A Comprehensive Survey of Speculative Decoding</a> 综述<ul>
+<li><a href="https://www.53ai.com/news/finetuning/2024071109285.html">万字综述 10+ 种 LLM 投机采样推理加速方案</a></li>
+</ul>
+</li>
+<li>[2024.01] <a href="https://arxiv.org/abs/2401.15077">EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty</a> 预估特征层<ul>
+<li><a href="https://zhuanlan.zhihu.com/p/15955544919">论文解读】EAGLE：在特征层进行自回归的投机采样框架</a></li>
+<li><a href="https://docs.vllm.ai/en/v0.9.0/features/spec_decode.html">vllm-spec_decode</a></li>
+</ul>
+</li>
+<li>[2024.01] <a href="https://arxiv.org/abs/2401.10774">Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads</a> 加多个解码头，用topk解码多个token，用tree attention判定是否采纳。</li>
+<li>[2023.10] <a href="https://arxiv.org/abs/2312.12728">Lookahead: An Inference Acceleration Framework for Large Language Model with Lossless Generation Accuracy</a> 用2D窗口维护多个ngram</li>
+<li>[2022.11] <a href="https://arxiv.org/abs/2211.17192">Fast Inference from Transformers via Speculative Decoding</a> 小模型预估，大模型判定是否采纳。计算量不变，但是可以并行化了。</li>
+</ul>
+<h3 id="22">2.2. 单机优化<a class="headerlink" href="#22" title="Permanent link">#</a></h3>
+<h4 id="221_attention">2.2.1. attention<a class="headerlink" href="#221_attention" title="Permanent link">#</a></h4>
+<ul>
+<li>[2025.01] <a href="https://arxiv.org/abs/2501.01005">FlashInfer: Efficient and Customizable Attention Engine for LLM Inference Serving</a><ul>
+<li><a href="https://github.com/flashinfer-ai/flashinfer">flashinfer</a></li>
+</ul>
+</li>
+<li>[2023.09] <a href="https://arxiv.org/abs/2309.06180">Efficient Memory Management for Large Language Model Serving with PagedAttention</a> PagedAttention,虚拟内存技术，分页。比朴素batch快22倍吞吐，比ft快4倍。<ul>
+<li><a href="https://github.com/vllm-project/vllm">vllm-project/vllm</a></li>
+<li><a href="https://www.anyscale.com/blog/continuous-batching-llm-inference">How continuous batching enables 23x throughput in LLM inference while reducing p50 latency</a></li>
+</ul>
+</li>
+<li>[2023.08] <a href="https://arxiv.org/abs/2308.16369">SARATHI: Efficient LLM Inference by Piggybacking Decodes with Chunked Prefills
+</a> Chunk Prefills <ul>
+<li><a href="https://zhuanlan.zhihu.com/p/14689463165">LLM推理优化 - Chunked prefills</a></li>
+</ul>
+</li>
+<li>[2022.05] <a href="https://arxiv.org/abs/2205.14135">FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness</a> FlashAttention，提速2.4倍</li>
+</ul>
+<h4 id="222_ffn">2.2.2. FFN<a class="headerlink" href="#222_ffn" title="Permanent link">#</a></h4>
+<ul>
+<li>[2023.06] [MoE: An Efficient Mixture of Experts for Large Language Models](URL_ADDRESS- [2023.06] <a href="https://arxiv.org/abs/2306.05087">MoE: An Efficient Mixture of Experts for Large Language Models</a></li>
+<li><a href="https://github.com/iVishalr/GEMM">GEMM</a> 矩阵算子优化</li>
+<li><a href="https://github.com/deepseek-ai/DeepGEMM">DeepGEMM</a> FP8矩阵算子优化</li>
+<li><a href="https://github.com/deepseek-ai/DeepEP">DeepEP</a> 专家并行</li>
+</ul>
+<h3 id="23">2.3. 分布式优化<a class="headerlink" href="#23" title="Permanent link">#</a></h3>
+<p>生产部署实践（2026，vLLM/SGLang 博客）：</p>
+<ul>
+<li>[2026.10] <a href="https://vllm.ai/blog/2026-10-23-deepseek-v41-flash-pd-wide-ep">Serving DeepSeek-V4.1-Flash at Scale: P/D + Wide-EP on GB300 NVL72</a> 954K tok/s/GPU、7.9x 单机提升；prefill 小 DEP、decode Wide-EP + EPLB 负载均衡，通用引擎追平官方 DeepInfer</li>
+<li>[2026.10] <a href="https://vllm-project.github.io/2026/10/07/deepseek-v41-flash.html">DeepSeek-V4.1-Flash on vLLM: 5x Agentic Throughput</a> SWA bounded replay（prefix 命中只重放最后 128 token，TTFT -30%）+ MegaAttention/Mega-mHC 等 kernel 融合</li>
+<li>[2026.10] <a href="https://vllm.ai/blog/2026-10-29-mistral-large-4">Mistral Large 4 on vLLM</a> NIXL P/D 分离、DCP/PCP 上下文并行扩 KV 容量 7.9x、HiSparse host 内存稀疏 KV offload、内置 DSpark</li>
+<li>[2026.07] <a href="https://vllm.ai/blog/2026-07-27-k3">Kimi K3 day-0 on vLLM</a> KDA 混合线性注意力的 prefix cache（物理状态块与匹配粒度解耦）、MXFP4 MoE、TEP prefill 序列并行、agentic 场景 KV 保留策略</li>
+<li>
+<p>[2026.08] <a href="https://vllm-project.github.io/2026/08/14/dspark-adaptive-verification.html">vLLM: DSpark adaptive verification</a> 置信度调度把推测解码收益延展到并发 256，varlen decode CUDA graph</p>
+</li>
+<li>
+<p><a href="https://github.com/deepseek-ai/3FS">3FS</a> 分布式文件系统</p>
+</li>
+<li>[2022.12] <a href="https://dl.acm.org/doi/abs/10.1145/3567955.3567959">Overlap Communication with Dependent Computation via Decomposition in Large Deep Learning Models</a></li>
+<li>[2022.11] <a href="https://arxiv.org/abs/2211.05102">Efficiently Scaling Transformer Inference</a> <ul>
+<li><a href="https://zhuanlan.zhihu.com/p/660715870">大模型并行推理的太祖长拳：解读Jeff Dean署名MLSys 23杰出论文</a></li>
+</ul>
+</li>
+<li>[2022.07] <a href="https://www.usenix.org/system/files/osdi22-zheng-lianmin.pdf">Alpa: Automating Inter- and Intra-Operator Parallelism for Distributed Deep Learning</a></li>
+<li><a href="https://zhuanlan.zhihu.com/p/9816504195">大模型推理序列并行</a></li>
+<li><a href="https://zhuanlan.zhihu.com/p/720387198">序列并行DeepSpeed-FPDT</a></li>
+<li><a href="https://arxiv.org/abs/2407.00079">Mooncake: A KVCache-centric Disaggregated Architecture for LLM Serving</a> PD分离<ul>
+<li><a href="https://github.com/kvcache-ai/Mooncake">kvcache-ai/Mooncake</a></li>
+</ul>
+</li>
+</ul>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../Env/" class="btn btn-neutral float-left" title="Env"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../inference-perf-theory/" class="btn btn-neutral float-right" title="Inference perf theory">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../Env/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../inference-perf-theory/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

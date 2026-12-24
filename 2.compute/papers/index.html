@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Papers - 大模型笔记</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../css/custom.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Papers";
+        var mkdocs_page_input_path = "2.compute/papers.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> 大模型笔记
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Home</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">0.inbox</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../0.inbox/%5BRead%5D2025-04/">[Read]2025 04</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../0.inbox/%5BRead%5D2025-09/">[Read]2025 09</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../0.inbox/%5BRead%5D2026-01/">[Read]2026 01</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../0.inbox/%5BRead%5D2026-02/">[Read]2026 02</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../0.inbox/alg-interview-faq/">Alg interview faq</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">1.data</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../1.data/AI-Data-Landscape/">AI Data Landscape</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../1.data/Data-Companies/">Data Companies</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../1.data/Embodied-Data/">Embodied Data</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../1.data/data/">Data</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">2.compute</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../Compute-Economics/">Compute Economics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../GPU-Price/">GPU Price</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../LLM-Pricing/">LLM Pricing</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../Training-Cost/">Training Cost</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Papers</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#0">0 怎么读这篇</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#01">0.1 一句话结论</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#02">0.2 八个方向 × 成本公式的接口</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#03">0.3 两层标注</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#1">1 硬件与数字格式</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#11_2024">1.1 打地基（≤2024）</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#12_20252026">1.2 增量（2025–2026）</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#13">1.3 读法</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2">2 集群网络与通信</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#21_2024">2.1 打地基（≤2024）</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#22_20252026">2.2 增量（2025–2026）</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#23">2.3 读法</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3">3 训练系统与并行</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#31_2024">3.1 打地基（≤2024）</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#32_20252026">3.2 增量（2025–2026）</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#33">3.3 读法</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#4">4 推理服务系统</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#41_2024">4.1 打地基（≤2024）</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#42_20252026">4.2 增量（2025–2026）</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#43">4.3 读法</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#5">5 高效计算算法</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#51_2024">5.1 打地基（≤2024）</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#52_20252026">5.2 增量（2025–2026）</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#53">5.3 读法</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#6">6 编译内核与算子</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#61_2024">6.1 打地基（≤2024）</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#62_20252026">6.2 增量（2025–2026）</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#63">6.3 读法</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#7">7 算力分配理论</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#71_2024">7.1 打地基（≤2024）</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#72_20252026">7.2 增量（2025–2026）</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#73">7.3 读法</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#8">8 经济调度与能耗</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#81_2024">8.1 打地基（≤2024）</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#82_20252026">8.2 增量（2025–2026）</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#83">8.3 读法</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#a_arxiv">附录 A 未入正文：有分量但无 arXiv 版本</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#b">附录 B 口径冲突与待核</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#c">附录 C 收录判据与检索式</a>
+    </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">3.infra</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../3.infra/Env/">Env</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../3.infra/Inference/">Inference</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../3.infra/inference-perf-theory/">Inference perf theory</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../3.infra/train/">Train</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">4.model</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/">Index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/CodeLLM/">CodeLLM</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/Embedding/">Embedding</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/LongContext/">LongContext</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/MultiModalEmbedding/">MultiModalEmbedding</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/Ox-Alpha/">Ox Alpha</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/PhysicalAI/">PhysicalAI</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/PostTraining/">PostTraining</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/PreTraining/">PreTraining</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/ScalingEconomics/">ScalingEconomics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/ScalingLaws/">ScalingLaws</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/T2V/">T2V</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/TTT/">TTT</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/VLA/">VLA</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/VLM/">VLM</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">6.eval</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../6.eval/Benchmark/">Benchmark</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../6.eval/LLM-Judge/">LLM Judge</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../6.eval/LMM_Benchmark/">LMM Benchmark</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../6.eval/Metric/">Metric</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">7.product</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/Agent/">Agent</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/Context/">Context</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/Memory/">Memory</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/NovelGenerator/">NovelGenerator</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/Product/">Product</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/SelfEvolving/">SelfEvolving</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../7.product/VibeCoding/">VibeCoding</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">8.tutorial</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../8.tutorial/AGI-Feynman/">AGI Feynman</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../8.tutorial/PhysicalAI-Feynman/">PhysicalAI Feynman</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../8.tutorial/TTT-Feynman/">TTT Feynman</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">9.people</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../9.people/Cosmos-Interview/">Cosmos Interview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../9.people/Lab-Competition/">Lab Competition</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../9.people/PercyLiang/">PercyLiang</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../9.people/PhysicalAI-Landscape/">PhysicalAI Landscape</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../9.people/SSI-Ilya/">SSI Ilya</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../9.people/Traditional-Tech-vs-AGI/">Traditional Tech vs AGI</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">大模型笔记</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">2.compute</li>
+      <li class="breadcrumb-item active">Papers</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h2 id="2026-12">算力技术论文地图（2026-12）<a class="headerlink" href="#2026-12" title="Permanent link">#</a></h2>
+<blockquote>
+<p>数据快照：2026-12-13 | 收录：8 个方向 203 篇（经典 105 / 增量 98），每条一行「一句判断」 | 标题、ID、日期均按 arXiv abs 页三核对后入表
+定位：<code>2.compute</code> 的技术底座——<a href="../GPU-Price/">GPU-Price.md</a> 回答卡多少钱、<a href="../Training-Cost/">Training-Cost.md</a> 回答训一次多少钱、<a href="../LLM-Pricing/">LLM-Pricing.md</a> 回答卖 token 多少钱、<a href="../Compute-Economics/">Compute-Economics.md</a> 回答这门生意赚不赚钱；<strong>本篇回答：这些账背后的技术变量，学术界已经推进到哪一步、还能再省多少</strong>
+本目录：GPU-Price（单卡价格）· LLM-Pricing（token 计价）· Training-Cost（训练账）· Compute-Economics（两本账）· <strong>papers（本篇）</strong>
+收录判据：进得了成本公式的收，进不了的除非是方法学源头一律不收（判据与检索式见附录 C）</p>
+</blockquote>
+<h3 id="0">0 怎么读这篇<a class="headerlink" href="#0" title="Permanent link">#</a></h3>
+<h4 id="01">0.1 一句话结论<a class="headerlink" href="#01" title="Permanent link">#</a></h4>
+<ol>
+<li><strong>成本公式只有五个抓手</strong>：峰值算力、每 token 的 FLOPs、MFU（含通信与工程折扣）、显存/带宽墙、单位电价与利用率。八个方向全部落在这五个变量上，没有第六个。</li>
+<li><strong>2025–2026 最大的位移在「精度」和「KV」两处</strong>：FP4 从推理可用走到原生训练可用（含 RL rollout 与 MoE），KV cache 从「压一压」走到「机架级池化 + 原生 FP4 解码」。这两条同时压成本公式的分母和分子。</li>
+<li><strong>通信正在从「优化项」变成「架构项」</strong>：OCS、超节点、异构厂商混训（国产卡）三条线并行，选拓扑等价于选未来的最大集群规模。</li>
+<li><strong>推理侧的系统论文已经比训练侧多</strong>：PD 分离 → CXL/光网络搬 KV → SLO 多路复用，这条链就是「卖 token 的毛利从哪来」的技术解释。</li>
+<li><strong>分配理论（方向 7）是需求侧的唯一入口</strong>：它决定「明年要买多少卡」；而 test-time scaling 在 2025 下半年已经出现明确的收益平台期证据，不要拿 2024 的曲线外推预算。</li>
+</ol>
+<h4 id="02">0.2 八个方向 × 成本公式的接口<a class="headerlink" href="#02" title="Permanent link">#</a></h4>
+<p><code>每百万 token 成本 =（硬件摊销 + 电 + 网 + 人）÷ 有效吞吐</code>，<code>有效吞吐 = 峰值 FLOPs × MFU ÷ 每 token FLOPs</code></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">方向</th>
+<th style="text-align: left;">动的公式项</th>
+<th style="text-align: left;">一句话判据</th>
+<th style="text-align: left;">挂靠文档</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">§1 硬件与数字格式</td>
+<td style="text-align: left;">峰值 FLOPs、$/卡、瓦特</td>
+<td style="text-align: left;">单位瓦特能出多少有效算力</td>
+<td style="text-align: left;">GPU-Price 主表</td>
+</tr>
+<tr>
+<td style="text-align: left;">§2 集群网络与通信</td>
+<td style="text-align: left;">通信时间占比 → 可用集群规模</td>
+<td style="text-align: left;">一万卡能不能当一台机器</td>
+<td style="text-align: left;">Compute-Economics §5</td>
+</tr>
+<tr>
+<td style="text-align: left;">§3 训练系统与并行</td>
+<td style="text-align: left;">训练 MFU、有效训练时长</td>
+<td style="text-align: left;">模型怎么摊开、气泡怎么补</td>
+<td style="text-align: left;">Training-Cost §1.4</td>
+</tr>
+<tr>
+<td style="text-align: left;">§4 推理服务系统</td>
+<td style="text-align: left;">推理 goodput、SLO 命中率</td>
+<td style="text-align: left;">同一批卡能卖多少 token</td>
+<td style="text-align: left;">LLM-Pricing</td>
+</tr>
+<tr>
+<td style="text-align: left;">§5 高效计算算法</td>
+<td style="text-align: left;">每 token FLOPs、KV 字节数</td>
+<td style="text-align: left;">同样效果能不能少算少读</td>
+<td style="text-align: left;">Training-Cost / LLM-Pricing</td>
+</tr>
+<tr>
+<td style="text-align: left;">§6 编译内核与算子</td>
+<td style="text-align: left;">实现折扣（MFU 的工程项）</td>
+<td style="text-align: left;">同一张卡差 2–3 倍的地方</td>
+<td style="text-align: left;">Training-Cost 自检对照</td>
+</tr>
+<tr>
+<td style="text-align: left;">§7 算力分配理论</td>
+<td style="text-align: left;">需求总量 D</td>
+<td style="text-align: left;">算力该花在预训练、后训练还是推理</td>
+<td style="text-align: left;">Compute-Economics §4</td>
+</tr>
+<tr>
+<td style="text-align: left;">§8 经济调度与能耗</td>
+<td style="text-align: left;">利用率、折旧、电价</td>
+<td style="text-align: left;">买来的卡有多少时间在干活</td>
+<td style="text-align: left;">Compute-Economics §0–§2</td>
+</tr>
+</tbody>
+</table>
+<h4 id="03">0.3 两层标注<a class="headerlink" href="#03" title="Permanent link">#</a></h4>
+<p>每节分两层，<strong>打地基（≤2024）</strong> 是定范式的那批（公式、系统骨架、格式定义），<strong>增量（2025–2026）</strong> 是这一轮真正在改数字的那批。读法建议：先读打地基里的 3–5 篇建立坐标系，再读增量里的结论——增量篇的边际价值几乎都在「它把哪个变量又压低了多少」。</p>
+<h3 id="1">1 硬件与数字格式<a class="headerlink" href="#1" title="Permanent link">#</a></h3>
+<p><strong>定义</strong>：从硅和数据格式两层回答「一张卡能出多少有效算力」。子问题：数据格式（FP8/FP4/MX）、带宽墙与近存/存内计算、互连与 chiplet、专用数据流。</p>
+<h4 id="11_2024">1.1 打地基（≤2024）<a class="headerlink" href="#11_2024" title="Permanent link">#</a></h4>
+<ul>
+<li>[2024.01] <a href="https://arxiv.org/abs/2401.09890">A Survey on Hardware Accelerators for Large Language Models</a> 按数据流/稀疏/存内三条线铺开的入门地图，适合当索引而不是结论读。</li>
+<li>[2022.09] <a href="https://arxiv.org/abs/2209.05433">FP8 Formats for Deep Learning</a> E4M3/E5M2 两个格式的原始定义，H100 之后所有「FP8 训练/推理」论文的口径起点。</li>
+<li>[2022.08] <a href="https://arxiv.org/abs/2208.09225">FP8 Quantization: The Power of the Exponent</a> 指数位比尾数位更值钱——这是低精度能落地而非崩掉的数值解释。</li>
+<li>[2023.10] <a href="https://arxiv.org/abs/2310.18313">FP8-LM: Training FP8 Large Language Models</a> 权重/梯度/优化器状态全流程 FP8 的组合方案，显存与带宽同时降一档。</li>
+<li>[2023.09] <a href="https://arxiv.org/abs/2309.17224">Training and inference of large language models using 8-bit floating point</a> 端到端 8 位可行性的第一份完整证据，含精度损失的定位。</li>
+<li>[2024.09] <a href="https://arxiv.org/abs/2409.12517">Scaling FP8 training to trillion-token LLMs</a> 把 FP8 从「小规模能跑」推到万亿 token 不崩，给出必须付出的工程条件。</li>
+<li>[2024.10] <a href="https://arxiv.org/abs/2410.19313">COAT: Compressing Optimizer states and Activation for Memory-Efficient FP8 Training</a> 优化器状态与激活也压到 FP8，直接改训练账里的显存档位。</li>
+<li>[2023.10] <a href="https://arxiv.org/abs/2310.10537">Microscaling Data Formats for Deep Learning</a> MX 共享缩放格式，把 4 位从「实验」变成「可用」的关键一层，OCP 标准的前身。</li>
+<li>[2023.10] <a href="https://arxiv.org/abs/2310.11453">BitNet: Scaling 1-bit Transformers for Large Language Models</a> 1 位权重训练，把「精度换算力」推到极端并给出可训练的缩放行为。</li>
+<li>[2024.02] <a href="https://arxiv.org/abs/2402.17764">The Era of 1-bit LLMs: All Large Language Models are in 1.58 Bits</a> 三值权重（-1/0/1），把乘法变加法——算力需求本身被重定义的那条线。</li>
+<li>[2024.12] <a href="https://arxiv.org/abs/2412.19821">Nanoscaling Floating-Point (NxFP)</a> 纳尾数 + 自适应微指数，4 位以下格式的空间探索。</li>
+</ul>
+<h4 id="12_20252026">1.2 增量（2025–2026）<a class="headerlink" href="#12_20252026" title="Permanent link">#</a></h4>
+<ul>
+<li>[2025.02] <a href="https://arxiv.org/abs/2502.15470">PAPI: Exploiting Dynamic Parallelism in LLM Decoding with a Processing-In-Memory Architecture</a> decode 是带宽题不是算力题，用 PIM 吃带宽、用动态并行补利用率。</li>
+<li>[2025.03] <a href="https://arxiv.org/abs/2504.01994">PIM-LLM: A High-Throughput Hybrid PIM Architecture for 1-bit LLMs</a> 模拟 PIM + 数字逻辑混合，专为 1-bit 权重设计——1.58 bit 线的硬件落地。</li>
+<li>[2025.07] <a href="https://arxiv.org/abs/2507.14397">LIMINAL: Exploring The Frontiers of LLM Decode Performance</a> 把 decode 的性能上限按 roofline 拆开量，回答「还能快多少」而不是「怎么再快一点」。</li>
+<li>[2025.09] <a href="https://arxiv.org/abs/2509.14781">LEAP: LLM Inference on Scalable PIM-NoC Architecture</a> PIM 阵列 + 片上网络的数据流均衡，解决 PIM 的扩展性问题。</li>
+<li>[2025.11] <a href="https://arxiv.org/abs/2511.04036">PICNIC: Silicon Photonic Interconnected Chiplets</a> 3D 堆叠 chiplet + 硅光互连 + 存内计算，把「内存墙」往封装内挪。</li>
+<li>[2025.11] <a href="https://arxiv.org/abs/2511.15950">A Scalable NorthPole System with End-to-End Vertical Integration</a> 288 卡推理系统的垂直整合实测——专用推理芯片第一次给出整机级能效数字。</li>
+<li>[2025.12] <a href="https://arxiv.org/abs/2512.10977">Agentic Operator Generation for ML ASICs</a> 用 agent 批量生成 Triton kernel 适配新加速器，直接压「新卡没算子」的迁移成本。</li>
+<li>[2026.01] <a href="https://arxiv.org/abs/2601.05047">Challenges and Research Directions for LLM Inference Hardware</a> 2026 年的官方路线图：decode 与训练本质不同，硬件要按 decode 的带宽/时延特性设计。</li>
+<li>[2026.02] <a href="https://arxiv.org/abs/2602.11521">PAM: Processing Across Memory Hierarchy for Efficient KV-centric LLM Serving</a> 以 KV 为中心重新组织存储层级，把 HBM 压力摊到整条层级上。</li>
+<li>[2026.05] <a href="https://arxiv.org/abs/2605.05170">Design Conductor 2.0: An agent builds a TurboQuant inference accelerator in 80 hours</a> agent 80 小时做完一颗推理加速器的设计闭环——加速器设计成本本身在降。</li>
+<li>[2026.07] <a href="https://arxiv.org/abs/2607.13649">CIMERA: Compute-in-Interconnect and Memory with Reconfigurable Precision</a> 互连/存储内计算 + 可重构精度，把「精度按层配」做进硬件。</li>
+<li>[2026.07] <a href="https://arxiv.org/abs/2607.25498">Beyond Prefill-Decode Disaggregation: Dissecting LLM Inference for Heterogeneous Platforms</a> 指出 PD 分离 + roofline 摆放在异构平台上不够用，给出更细的算子级切分。</li>
+<li>[2026.08] <a href="https://arxiv.org/abs/2608.28048">AI Hardware Accelerators for Large Language Models: Architectures and the Memory Wall</a> 最新综述，主线是内存墙而非算力墙——与方向 5 的 KV 线互为表里。</li>
+<li>[2026.12] <a href="https://arxiv.org/abs/2612.02987">PACER: Accelerating Mixture-of-Experts LLM Inference on High Bandwidth Flash Memory</a> 用高带宽闪存放 MoE 权重，绕开 HBM 容量约束——「容量换带宽」的第三条路。</li>
+</ul>
+<h4 id="13">1.3 读法<a class="headerlink" href="#13" title="Permanent link">#</a></h4>
+<ul>
+<li>精度这条线的边际收益已经不在「省显存」，而在「省带宽」：decode 受 HBM 带宽约束，权重每少一位，吞吐近似线性上去。</li>
+<li>FP4 的真正门槛是激活与梯度的异常值，不是格式本身；判断一篇 FP4 论文值不值得读，看它有没有报告「不收敛时的补救手段」。</li>
+<li>PIM/光互连/近存这些路线的共同问题是「通用性」，读的时候只信整机级实测（NorthPole、PACER 这类），单元级仿真数字不要直接进成本模型。</li>
+</ul>
+<h3 id="2">2 集群网络与通信<a class="headerlink" href="#2" title="Permanent link">#</a></h3>
+<p><strong>定义</strong>：把 N 张卡焊成一台机器的成本与上限。子问题：拓扑（fat-tree / 超节点 / nD 网格）、集合通信实现、通信计算重叠、光交换、跨 DC、异构厂商混训。</p>
+<h4 id="21_2024">2.1 打地基（≤2024）<a class="headerlink" href="#21_2024" title="Permanent link">#</a></h4>
+<ul>
+<li>[2020.06] <a href="https://arxiv.org/abs/2007.00156">Enabling Compute-Communication Overlap in Distributed Deep Learning Training Platforms</a> 「通信藏进计算」的系统化开端，后面所有 overlap 工作的基准问题设定。</li>
+<li>[2021.10] <a href="https://arxiv.org/abs/2110.04478">Themis: A Network Bandwidth-Aware Collective Scheduling Policy</a> 集合通信按可用带宽调度，证明「同一张网，调度不同，完成时间差很多」。</li>
+<li>[2021.11] <a href="https://arxiv.org/abs/2111.04867">TACCL: Guiding Collective Algorithm Synthesis using Communication Sketches</a> 用通信草图合成拓扑定制的集合通信算法，NCCL 之外的定制路线。</li>
+<li>[2022.01] <a href="https://arxiv.org/abs/2201.11840">GC3: An Optimizing Compiler for GPU Collective Communication</a> 把集合通信当编译问题解，理论最优解与硬件实现的差距被量化。</li>
+<li>[2023.04] <a href="https://arxiv.org/abs/2304.01433">TPU v4: An Optically Reconfigurable Supercomputer</a> OCS 光交换做可重构拓扑的工业一手：换拓扑不换线，故障隔离靠光路。</li>
+<li>[2023.08] <a href="https://arxiv.org/abs/2308.05199">gZCCL: Compression-Accelerated Collective Communication Framework</a> 梯度压缩与集合通信合并实现，带宽不够时的通用逃生口。</li>
+<li>[2024.02] <a href="https://arxiv.org/abs/2402.15627">MegaScale: Scaling Large Language Model Training to More Than 10,000 GPUs</a> 万卡训练的工程真相：故障率、慢节点、通信开销三条主线，MFU 从哪掉下来的实录。</li>
+<li>[2024.06] <a href="https://arxiv.org/abs/2406.04594">Enhancing Large-Scale AI Training Efficiency: The C4 Solution</a> 通信异常的实时检测与定位——集群规模上去后「隐性变慢」比「直接挂」更贵。</li>
+<li>[2024.07] <a href="https://arxiv.org/abs/2407.21783">The Llama 3 Herd of Models</a> 24k H100 集群的网络与并行选择（含 RoCE 的取舍），工业界最完整的一次拓扑披露。</li>
+<li>[2024.07] <a href="https://arxiv.org/abs/2407.15266">STrack: A Reliable Multipath Transport for AI/ML Clusters</a> 多路径传输在 AI 集群的可靠性设计，解决「一条链路抖动拖慢整个 all-reduce」。</li>
+<li>[2024.08] <a href="https://arxiv.org/abs/2408.05962">HiCCL: A Hierarchical Collective Communication Library</a> 分层集合通信库，把跨节点/节点内两级带宽差显式建模。</li>
+<li>[2024.10] <a href="https://arxiv.org/abs/2410.00801">Understanding Data Movement in AMD Multi-GPU Systems with Infinity Fabric</a> 非 NV 体系的数据搬运实测，国产/异构路线的参照系。</li>
+<li>[2024.12] <a href="https://arxiv.org/abs/2412.12487">Echo: Simulating Distributed Training At Scale</a> 训练仿真器，可在买卡之前把「不同拓扑下的通信账」跑一遍。</li>
+</ul>
+<h4 id="22_20252026">2.2 增量（2025–2026）<a class="headerlink" href="#22_20252026" title="Permanent link">#</a></h4>
+<ul>
+<li>[2025.03] <a href="https://arxiv.org/abs/2503.20377">UB-Mesh: a Hierarchically Localized nD-FullMesh Datacenter Network Architecture</a> 分层本地化的 nD 全网格，思路与超节点一致：把高带宽域做小、做近。</li>
+<li>[2025.04] <a href="https://arxiv.org/abs/2504.09892">Vermilion: A Traffic-Aware Reconfigurable Optical Interconnect with Formal Throughput Guarantee</a> 可重构光互连第一次给出吞吐的形式化保证，光交换从「能连」到「敢用」。</li>
+<li>[2025.07] <a href="https://arxiv.org/abs/2507.02456">System-performance and cost modeling of Large Language Model training and inference</a> 把性能模型与成本模型接起来的方法论文——与本目录四篇账本的接口最直接。</li>
+<li>[2025.10] <a href="https://arxiv.org/abs/2510.03891">Toward Co-adapting Machine Learning Job Shape and Cluster Topology</a> 多租户 torus 集群里任务形状与拓扑联合适配，直接对应集群利用率。</li>
+<li>[2026.01] <a href="https://arxiv.org/abs/2601.22585">HetCCL: Efficient LLM Training on Heterogeneous Vendor GPUs</a> 多厂商 GPU 混训的集合通信——国产卡 + 存量卡的现实解法，异构不再是纸上方案。</li>
+<li>[2026.06] <a href="https://arxiv.org/abs/2606.15870">Google's Training Supercomputers from TPU v2 to Ironwood</a> 五代 TPU 的架构稳定性、规模与可靠性取舍，自研体系里最值得对照的一篇。</li>
+<li>[2026.06] <a href="https://arxiv.org/abs/2609.10549">Compass: Dissecting Communication and Computation Operators for Efficient LLM Training</a> 把通信/计算算子拆到更细的粒度做重叠，指出粗粒度 overlap 的天花板。</li>
+<li>[2026.08] <a href="https://arxiv.org/abs/2608.15118">Collective Communication for Distributed LLM Systems: Planning, Runtime Adaptation, and Computation Coordination</a> 集合通信的路线图型综述：规划、运行时自适应、与计算的协同三层。</li>
+<li>[2026.08] <a href="https://arxiv.org/abs/2608.01449">NIXT: A NCCL Inspector Exporter Tool for Observability</a> 集合通信的可观测性工具，工程上「先能看见才能优化」的那一步。</li>
+<li>[2026.09] <a href="https://arxiv.org/abs/2609.25949">Flux: Optimal Scheduling of Optical Circuit Switches for LLM Training</a> OCS 的重配置时延是硬约束，本文给出在此约束下的最优调度。</li>
+<li>[2026.10] <a href="https://arxiv.org/abs/2610.07098">T-CCL: Resource Efficient and Performant Collective Communication using Tensor Memory Accelerator</a> 用 TMA 降 SM 占用，把通信对计算资源的挤占降下来。</li>
+<li>[2026.10] <a href="https://arxiv.org/abs/2610.18444">An Optical KV Cache Network for Disaggregated LLM Serving</a> PD 分离之后 KV 搬运成新瓶颈，光网络搬 KV——网络论文第一次以 KV 为主角。</li>
+</ul>
+<h4 id="23">2.3 读法<a class="headerlink" href="#23" title="Permanent link">#</a></h4>
+<ul>
+<li>判断一个集群能不能撑住某个模型，看的是「全互联域有多大」而不是卡数：超节点的意义在于把 TP/EP 的通信关在机柜内。</li>
+<li>通信论文里的加速比几乎都相对「NCCL 默认」，读的时候要问基线；真正的绝对指标是「通信占 step 时间的比例」。</li>
+<li>异构混训（HetCCL）是国产算力路线的关键拼图：它决定存量 NV 集群能不能和新增国产卡拼成一台机器用。</li>
+</ul>
+<h3 id="3">3 训练系统与并行<a class="headerlink" href="#3" title="Permanent link">#</a></h3>
+<p><strong>定义</strong>：模型摊到集群上的方法学，直接决定训练 MFU 与一次 run 的 GPU·h。子问题：三维并行组合、显存优化（重计算/卸载）、流水线气泡、MoE 训练、弹性与容错。</p>
+<h4 id="31_2024">3.1 打地基（≤2024）<a class="headerlink" href="#31_2024" title="Permanent link">#</a></h4>
+<ul>
+<li>[2018.11] <a href="https://arxiv.org/abs/1811.06965">GPipe: Efficient Training of Giant Neural Networks using Pipeline Parallelism</a> 流水线并行的起点，气泡率与 micro-batch 的关系在此定式。</li>
+<li>[2019.09] <a href="https://arxiv.org/abs/1909.08053">Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism</a> 张量并行的参考实现，之后所有大模型训练系统的公共祖先。</li>
+<li>[2019.10] <a href="https://arxiv.org/abs/1910.02054">ZeRO: Memory Optimizations Toward Training Trillion Parameter Models</a> 把优化器状态/梯度/参数分片，显存墙第一次被系统性地绕开。</li>
+<li>[2021.01] <a href="https://arxiv.org/abs/2101.03961">Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity</a> 稀疏激活的经济学原型：参数涨、FLOPs 不涨。</li>
+<li>[2020.06] <a href="https://arxiv.org/abs/2006.16668">GShard: Scaling Giant Models with Conditional Computation and Automatic Sharding</a> 专家并行的工程起点，MoE 的分片与路由第一次做成系统。</li>
+<li>[2021.04] <a href="https://arxiv.org/abs/2104.04473">Efficient Large-Scale Language Model Training on GPU Clusters Using Megatron-LM</a> 三维并行（DP+TP+PP）的组合公式与实测效率，MFU 分档标定的原始出处之一。</li>
+<li>[2021.04] <a href="https://arxiv.org/abs/2104.07857">ZeRO-Infinity: Breaking the GPU Memory Wall for Extreme Scale Deep Learning</a> 把 NVMe 拉进显存层级，卸载（offload）路线的上限讨论。</li>
+<li>[2021.05] <a href="https://arxiv.org/abs/2105.13120">Sequence Parallelism: Long Sequence Training from System Perspective</a> 序列维切分，长上下文训练的必备件。</li>
+<li>[2021.10] <a href="https://arxiv.org/abs/2110.14883">Colossal-AI: A Unified Deep Learning System For Large-Scale Parallel Training</a> 并行策略的统一抽象层，工程上最完整的一套开源实现之一。</li>
+<li>[2022.01] <a href="https://arxiv.org/abs/2201.12023">Alpa: Automating Inter- and Intra-Operator Parallelism for Distributed Deep Learning</a> 自动并行：把「几维并行怎么配」变成编译期搜索问题。</li>
+<li>[2022.05] <a href="https://arxiv.org/abs/2205.05198">Reducing Activation Recomputation in Large Transformer Models</a> 重计算的显存-算力换算表，激活重算到底省多少、赔多少，这里给了可用的数。</li>
+<li>[2023.04] <a href="https://arxiv.org/abs/2304.11277">PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel</a> 工业级全分片的实践报告，含真实的失败模式与调参经验。</li>
+<li>[2023.11] <a href="https://arxiv.org/abs/2311.08105">DiLoCo: Distributed Low-Communication Training of Language Models</a> 低通信的分布式训练，把「跨 DC 训练」从不可行变成可用。</li>
+<li>[2024.01] <a href="https://arxiv.org/abs/2401.10241">Zero Bubble Pipeline Parallelism</a> 把流水线气泡压到接近零的调度改造，直接抬 MFU。</li>
+<li>[2024.06] <a href="https://arxiv.org/abs/2406.03488">Seq1F1B: Efficient Sequence-Level Pipeline Parallelism for Large Language Model Training</a> 按序列切分的流水线调度，长序列场景下比按层切更省。</li>
+<li>[2024.12] <a href="https://arxiv.org/abs/2412.19437">DeepSeek-V3 Technical Report</a> DualPipe 与 FP8 训练的一手披露，MoE 训练系统目前最值得逐节读的一份。</li>
+</ul>
+<h4 id="32_20252026">3.2 增量（2025–2026）<a class="headerlink" href="#32_20252026" title="Permanent link">#</a></h4>
+<ul>
+<li>[2025.01] <a href="https://arxiv.org/abs/2501.10714">FSMoE: A Flexible and Scalable Training System for Sparse Mixture-of-Experts Models</a> 把 MoE 训练拆成四个模块分别调度，灵活性优先于峰值效率。</li>
+<li>[2025.04] <a href="https://arxiv.org/abs/2504.03871">HeterMoE: Efficient Training of Mixture-of-Experts Models on Heterogeneous GPUs</a> 异构卡训练 MoE，为了省钱接受不均衡——对应「新旧卡混编」的成本方案。</li>
+<li>[2025.05] <a href="https://arxiv.org/abs/2505.11432">MegaScale-MoE: Large-Scale Communication-Efficient Training of Mixture-of-Experts Models</a> 生产级 MoE 训练的通信优化，把 EP 的 all-to-all 压到可接受。</li>
+<li>[2025.10] <a href="https://arxiv.org/abs/2510.19470">HybridEP: Scaling Expert Parallelism to Cross-Datacenter Scenario</a> 单 DC 装不下时 EP 跨 DC，混合专家/数据流量的传输方案。</li>
+<li>[2026.02] <a href="https://arxiv.org/abs/2602.11686">LAER-MoE: Load-Adaptive Expert Re-layout for Efficient Mixture-of-Experts Training</a> 专家动态重排，解决 EP 下的负载倾斜（也是显存波动的源头）。</li>
+<li>[2026.05] <a href="https://arxiv.org/abs/2605.11005">DisagMoE: Computation-Communication overlapped MoE Training via Disaggregated AF-Pipe Parallelism</a> AF 分离 + 流水化，把 MoE 的通信开销藏进计算。</li>
+<li>[2026.05] <a href="https://arxiv.org/abs/2605.18815">DynaTrain: Fast Online Parallelism Switching for Elastic LLM Training</a> 训练中在线切换并行方案——RLHF 阶段切换、集群弹性都能吃到这个能力。</li>
+<li>[2026.09] <a href="https://arxiv.org/abs/2609.36070">Mixture-of-Kittens: MoE Megakernel for NVL72s</a> 超节点内的 MoE 融合大核，把「整机=一台设备」的假设用到极致。</li>
+<li>[2026.10] <a href="https://arxiv.org/abs/2610.23064">BaGuaLu-2: Taming Dynamic Memory Fluctuation for Efficient MoE Model Training over 10,000 GPUs</a> 万卡级 MoE 训练的显存波动治理，工程价值高于算法新意。</li>
+<li>[2026.11] <a href="https://arxiv.org/abs/2611.11364">OOM: Offload-Optimized Full-Parameter MoE Training via Memory-Execution Co-Design</a> 单机多卡训全参 MoE，把 GPU 显存当预算、主机内存当仓库。</li>
+</ul>
+<h4 id="33">3.3 读法<a class="headerlink" href="#33" title="Permanent link">#</a></h4>
+<ul>
+<li>三维并行的收益不是加法：TP 受全互联域限制、PP 有气泡、DP 受通信量限制，任何一篇声称「又快 X%」的论文都要问它把哪一维换掉了。</li>
+<li>显存优化（重计算/卸载/分片）本质是拿算力或带宽换容量，读的时候把「省下的 GB」换算成「多花的 FLOPs」再进成本模型。</li>
+<li>MoE 训练 2025–2026 的整条增量线都在解决同一件事：专家并行的负载倾斜。它同时是 MFU 杀手和显存杀手。</li>
+</ul>
+<h3 id="4">4 推理服务系统<a class="headerlink" href="#4" title="Permanent link">#</a></h3>
+<p><strong>定义</strong>：把算力卖成 token 的那一层，直接决定 <code>$/Mtoken</code> 与毛利。子问题：KV cache 管理、批处理与调度、PD 分离、投机解码、多租户与 SLO、长上下文与代理式负载。</p>
+<h4 id="41_2024">4.1 打地基（≤2024）<a class="headerlink" href="#41_2024" title="Permanent link">#</a></h4>
+<ul>
+<li>[2023.09] <a href="https://arxiv.org/abs/2309.06180">Efficient Memory Management for Large Language Model Serving with PagedAttention</a> vLLM 的起点：把 KV cache 按页管理，显存碎片消失，吞吐直接翻倍——推理系统的分水岭。</li>
+<li>[2023.08] <a href="https://arxiv.org/abs/2308.16369">SARATHI: Efficient LLM Inference by Piggybacking Decodes with Chunked Prefills</a> 分块预填充把 decode 与 prefill 拼批，GPU 空转被吃掉。</li>
+<li>[2024.03] <a href="https://arxiv.org/abs/2403.02310">Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve</a> 把上一条做成均衡调度，吞吐与 TTFT 的取舍第一次被显式参数化。</li>
+<li>[2024.01] <a href="https://arxiv.org/abs/2401.09670">DistServe: Disaggregating Prefill and Decoding for Goodput-optimized LLM Serving</a> PD 分离的奠基：两阶段的资源特性不同，混跑必然两头不讨好。</li>
+<li>[2023.11] <a href="https://arxiv.org/abs/2311.18677">Splitwise: Efficient Generative LLM Inference Using Phase Splitting</a> 与 DistServe 同期同结论，工程视角更偏「机器代际混用」。</li>
+<li>[2023.12] <a href="https://arxiv.org/abs/2312.07104">SGLang: Efficient Execution of Structured Language Model Programs</a> RadixAttention 前缀复用 + 结构化输出加速，agent/多轮负载的底座。</li>
+<li>[2024.03] <a href="https://arxiv.org/abs/2403.19708">Cost-Efficient Large Language Model Serving for Multi-turn Conversations with CachedAttention</a> 多轮对话的 KV 复用，把「重复读历史」的钱省下来。</li>
+<li>[2024.04] <a href="https://arxiv.org/abs/2404.09526">LoongServe: Efficiently Serving Long-Context Large Language Models with Elastic Sequence Parallelism</a> 长上下文的弹性序列并行，KV 随请求动态伸缩。</li>
+<li>[2024.05] <a href="https://arxiv.org/abs/2405.04437">vAttention: Dynamic Memory Management for Serving LLMs without PagedAttention</a> 反过来质疑分页：用 OS 虚拟内存把连续 KV 管起来，工程简洁性路线。</li>
+<li>[2024.06] <a href="https://arxiv.org/abs/2406.03243">Llumnix: Dynamic Scheduling for Large Language Model Serving</a> 跨实例动态迁移请求，解决「负载不均导致尾部延迟」。</li>
+<li>[2024.06] <a href="https://arxiv.org/abs/2406.17565">MemServe: Context Caching for Disaggregated LLM Serving with Elastic Memory Pool</a> KV 作为可池化资源在实例间共享，机架级 KV 池的先声。</li>
+<li>[2024.06] <a href="https://arxiv.org/abs/2407.00079">Mooncake: A KVCache-centric Disaggregated Architecture for LLM Serving</a> 「以 KV cache 为中心」设计整个集群，预填充/解码/缓存三层分离——国内大规模落地的代表作。</li>
+<li>[2023.05] <a href="https://arxiv.org/abs/2305.09781">SpecInfer: Accelerating Generative Large Language Model Serving with Tree-based Speculative Inference</a> 树形投机推理，把多候选验证做成一次前向。</li>
+<li>[2024.01] <a href="https://arxiv.org/abs/2401.10774">Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads</a> 加解码头代替草稿模型，投机解码的工程化路线（无额外模型）。</li>
+<li>[2024.01] <a href="https://arxiv.org/abs/2401.15077">EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty</a> 在特征层做草稿，接受率显著高于 token 层——投机解码的性能拐点。</li>
+<li>[2023.10] <a href="https://arxiv.org/abs/2310.18547">Punica: Multi-Tenant LoRA Serving</a> 多租户 LoRA 的批处理内核，SGMV 让「一个基座服务上千客户」成立。</li>
+<li>[2023.02] <a href="https://arxiv.org/abs/2302.11665">AlpaServe: Statistical Multiplexing with Model Parallelism for Deep Learning Serving</a> 用模型并行做统计复用，把「多副本的排队论优势」和「并行的大模型能力」合起来。</li>
+</ul>
+<h4 id="42_20252026">4.2 增量（2025–2026）<a class="headerlink" href="#42_20252026" title="Permanent link">#</a></h4>
+<ul>
+<li>[2025.03] <a href="https://arxiv.org/abs/2503.15921">SPIN: Accelerating Large Language Model Inference with Heterogeneous Speculative Models</a> 异构草稿模型混用，按请求难度选投机策略。</li>
+<li>[2025.04] <a href="https://arxiv.org/abs/2504.19867">semi-PD: Towards Efficient LLM Serving via Phase-Wise Disaggregated Computation and Unified Storage</a> 「算分离、存储统一」——纯 PD 分离的 KV 搬运成本在这里被质疑。</li>
+<li>[2025.05] <a href="https://arxiv.org/abs/2505.11916">Arrow: Adaptive Scheduling Mechanisms for Disaggregated LLM Inference Architecture</a> PD 分离架构下的自适应调度，解决阶段间算力配比失配。</li>
+<li>[2025.06] <a href="https://arxiv.org/abs/2506.11309">SwiftSpec: Ultra-Low Latency LLM Decoding by Scaling Asynchronous Speculative Decoding</a> 异步投机在单请求低延迟场景的扩展性，延迟敏感型服务的标配方向。</li>
+<li>[2025.12] <a href="https://arxiv.org/abs/2512.02281">Trinity: Disaggregating Vector Search from Prefill-Decode Disaggregation</a> 把检索也拆出去，RAG 负载下 PD 分离不够用的证据。</li>
+<li>[2025.12] <a href="https://arxiv.org/abs/2512.18194">TraCT: Disaggregated LLM Serving with CXL Shared Memory KV Cache at Rack-Scale</a> CXL 共享内存做机架级 KV 池，PagedAttention 之后的存储形态分水岭。</li>
+<li>[2026.02] <a href="https://arxiv.org/abs/2602.23036">LLMServingSim 2.0: A Unified Simulator for Heterogeneous and Disaggregated LLM Serving Infrastructures</a> 异构 + 分离式服务的统一仿真器——买卡前先把 serving 账跑一遍的工具。</li>
+<li>[2026.05] <a href="https://arxiv.org/abs/2605.13734">KVServe: Service-Aware KV Cache Compression for Communication-Efficient Disaggregated LLM Serving</a> 按服务质量要求压 KV 再搬运，把网络带宽换成可接受的精度损失。</li>
+<li>[2026.06] <a href="https://arxiv.org/abs/2606.16264">Tropical: Enhancing SLO Attainment in Disaggregated LLM Serving via SLO-Aware Multiplexing</a> 多路复用同时守 TTFT 与 TPOT 两个 SLO，是「goodput」而不是「throughput」的视角。</li>
+<li>[2026.07] <a href="https://arxiv.org/abs/2608.14624">Learning Agent Execution for KV-Cache Management in Agentic Serving</a> agent 负载的 KV 复用模式与人类对话不同，按执行轨迹预测复用。</li>
+<li>[2026.11] <a href="https://arxiv.org/abs/2611.06138">KVGuard: A KV Cache Safety Checker for LLM Serving Systems</a> 分页分配器的正确性检查——KV 管理出错会静默污染输出，这类工具是生产化的前提。</li>
+<li>[2026.11] <a href="https://arxiv.org/abs/2611.38572">AdaTree: Serving-Aware Adaptive Tree Construction for Speculative Decoding</a> 投机树的形状按服务的批大小与 SLO 自适应。</li>
+<li>[2026.12] <a href="https://arxiv.org/abs/2612.14893">Two Birds, One Pass: Unified Prefill and Decode Routing for PD-Disaggregated LLM Serving</a> 把「分离之后的路由」本身做成优化对象——PD 分离成熟期的标志。</li>
+</ul>
+<h4 id="43">4.3 读法<a class="headerlink" href="#43" title="Permanent link">#</a></h4>
+<ul>
+<li>推理系统的论文收益必须按「goodput（满足 SLO 的 token/秒）」折算，报告 throughput 而不报 SLO 的，不能直接进成本模型。</li>
+<li>2024 的主线是「省显存换吞吐」，2025–2026 的主线是「省搬运算力换集群规模」：KV 已经比权重更贵。</li>
+<li>投机解码是唯一能同时降延迟和降单位成本的推理优化，但它的收益依赖接受率；读的时候先看接受率与草稿开销的比。</li>
+</ul>
+<h3 id="5">5 高效计算算法<a class="headerlink" href="#5" title="Permanent link">#</a></h3>
+<p><strong>定义</strong>：不换硬件、只改算法与数值表示，把每 token 的 FLOPs 与字节数降下来。子问题：量化（权重/激活/KV）、剪枝与稀疏、注意力近似（线性/稀疏/SSM）、结构性改造（GQA/MLA）。</p>
+<h4 id="51_2024">5.1 打地基（≤2024）<a class="headerlink" href="#51_2024" title="Permanent link">#</a></h4>
+<ul>
+<li>[2022.05] <a href="https://arxiv.org/abs/2205.14135">FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness</a> 把 attention 从「算力受限」改成「IO 受限」并优化之——之后所有长上下文训练/推理的地基。</li>
+<li>[2023.07] <a href="https://arxiv.org/abs/2307.08691">FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning</a> 并行划分与工作分配的改良版，实际 MFU 提升的主要来源。</li>
+<li>[2023.10] <a href="https://arxiv.org/abs/2310.01889">Ring Attention with Blockwise Transformers for Near-Infinite Context</a> 序列维环形切分，上下文长度的系统级扩展路线。</li>
+<li>[2022.11] <a href="https://arxiv.org/abs/2208.07339">LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale</a> 异常值维度的发现与混合精度分解，量化能用的第一块理论拼图。</li>
+<li>[2022.11] <a href="https://arxiv.org/abs/2211.10438">SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models</a> 把激活的难度迁移到权重，W8A8 的工程标准做法。</li>
+<li>[2022.10] <a href="https://arxiv.org/abs/2210.17323">GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers</a> 二阶信息逐层量化，4 位权重 PTQ 的基准方法。</li>
+<li>[2023.06] <a href="https://arxiv.org/abs/2306.00978">AWQ: Activation-aware Weight Quantization for On-Device LLM Compression and Acceleration</a> 只保护 1% 显著通道，端侧 4 位的实用路线。</li>
+<li>[2023.05] <a href="https://arxiv.org/abs/2305.14314">QLoRA: Efficient Finetuning of Quantized LLMs</a> 4 位基座 + LoRA 微调，把「后训练也要卡」的成本压到消费级。</li>
+<li>[2023.01] <a href="https://arxiv.org/abs/2301.00774">SparseGPT: Massive Language Models Can Be Accurately Pruned in One-Shot</a> 一次性剪枝到 50% 稀疏，稀疏这条线的可用性证明。</li>
+<li>[2023.05] <a href="https://arxiv.org/abs/2305.13245">GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints</a> 分组查询注意力，KV 头数直接砍到 1/N——KV 成本的结构性解法。</li>
+<li>[2024.05] <a href="https://arxiv.org/abs/2405.04434">DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model</a> MLA 低秩 KV 压缩的一手披露，把 KV cache 压到每 token 几十字节的量级。</li>
+<li>[2023.12] <a href="https://arxiv.org/abs/2312.00752">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a> 线性时间序列建模，长上下文推理成本的结构性替代路线（代价是训练并行性）。</li>
+<li>[2024.01] <a href="https://arxiv.org/abs/2401.14112">FP6-LLM: Efficiently Serving Large Language Models Through FP6-Centric Algorithm-System Co-Design</a> 6 位这个「非标准档位」的算法-系统协同，说明精度档位是可以自定义的。</li>
+<li>[2024.01] <a href="https://arxiv.org/abs/2401.18079">KVQuant: Towards 10 Million Context Length LLM Inference with KV Cache Quantization</a> KV 量化的开山之作之一，逐通道/逐层敏感度差异的量化方案。</li>
+<li>[2024.02] <a href="https://arxiv.org/abs/2402.02750">KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache</a> Key 按通道、Value 按 token 的非对称 2 位量化，无需微调。</li>
+<li>[2024.11] <a href="https://arxiv.org/abs/2411.18077">MiniKV: Pushing the Limits of LLM Inference via 2-Bit Layer-Discriminative KV Cache</a> 按层区分精度的 2 位 KV，接近「KV 压到极限」的边界实验。</li>
+</ul>
+<h4 id="52_20252026">5.2 增量（2025–2026）<a class="headerlink" href="#52_20252026" title="Permanent link">#</a></h4>
+<ul>
+<li>[2025.01] <a href="https://arxiv.org/abs/2501.17116">Optimizing Large Language Model Training Using FP4 Quantization</a> FP4 训练的第一批系统性尝试（含梯度量化），误差来源被逐项定位。</li>
+<li>[2025.05] <a href="https://arxiv.org/abs/2505.14669">Quartet: Native FP4 Training Can Be Optimal for Large Language Models</a> 论断很硬：原生 FP4 训练可以做到「最优」而不只是「可接受」。</li>
+<li>[2025.05] <a href="https://arxiv.org/abs/2505.19115">FP4 All the Way: Fully Quantized Training of LLMs</a> 权重/激活/梯度全 4 位，把「全量化训练」从不可能推到可复现。</li>
+<li>[2026.03] <a href="https://arxiv.org/abs/2603.02731">Practical FP4 Training for Large-Scale MoE Models on Hopper GPUs</a> 在 Hopper（非原生 FP4）上把 FP4 MoE 训练跑通，工程价值大于纸面收益。</li>
+<li>[2026.04] <a href="https://arxiv.org/abs/2604.08826">HiFloat4 Format for Language Model Pre-training on Ascend NPUs</a> 昇腾上的 4 位格式与预训练实证——国产算力的低精度路线开始有独立格式。</li>
+<li>[2026.05] <a href="https://arxiv.org/abs/2605.09825">Pretraining large language models with MXFP4 on Native FP4 Hardware</a> 原生 FP4 硬件上用 MXFP4 全流程预训练，并回答「为什么以前会发散」。</li>
+<li>[2026.07] <a href="https://arxiv.org/abs/2607.24953">Stable FP4 Training via Transposition-Invariant Block Quantization</a> 转置不变的分块量化——FP4 稳定性的具体病根与修法。</li>
+<li>[2026.07] <a href="https://arxiv.org/abs/2607.01520">The risk of KV cache compression</a> 反方证据：KV 压缩在长链推理上会系统性伤准确率，别把压缩率当免费午餐。</li>
+<li>[2026.10] <a href="https://arxiv.org/abs/2610.07767">TRACE: Rollout-Guided Quantization-Aware Training for FP4 Reinforcement Learning of MoE Language Models</a> FP4 打进 RL rollout——后训练阶段（占算力 20–40%）的低精度化。</li>
+<li>[2026.11] <a href="https://arxiv.org/abs/2611.04323">FP4Quant: Efficient 4-Bit Communication Compression for Model-Parallel LLM Training</a> FP4 压通信量，把方向 2 与方向 5 接起来：通信瓶颈也能用精度解。</li>
+<li>[2026.11] <a href="https://arxiv.org/abs/2611.09825">BitDecoding-FP4: Native FP4 KV Cache Decoding via Algorithm-System Co-Design</a> KV 直接以 FP4 存储并在 FP4 Tensor Core 上做 attention，省两次转换。</li>
+<li>[2026.04] <a href="https://arxiv.org/abs/2604.19157">SAW-INT4: System-Aware 4-Bit KV-Cache Quantization for Real-World LLM Serving</a> 4 位 KV 在小批量（延迟敏感）与大批量（吞吐优先）两种工况下都成立的条件。</li>
+</ul>
+<h4 id="53">5.3 读法<a class="headerlink" href="#53" title="Permanent link">#</a></h4>
+<ul>
+<li>量化论文的收益要分三档看：显存（容量）、带宽（decode 速度）、算力（prefill/训练速度）。同一篇可能只赚其中一档，报告常常混着说。</li>
+<li>2026 年这条线的重心已经从「推理量化」移到「训练量化」，因为推理侧能挤的已经被挤得差不多，而 RL 后训练把算力占比抬上来了。</li>
+<li>算法层的节省（GQA/MLA/线性注意力）是<strong>结构性</strong>的，比量化更彻底；代价通常是效果或训练并行性，读的时候看它牺牲的是哪一头。</li>
+</ul>
+<h3 id="6">6 编译内核与算子<a class="headerlink" href="#6" title="Permanent link">#</a></h3>
+<p><strong>定义</strong>：把算法翻译成机器码的那一层，决定「同一张卡能发挥出几成」。子问题：编译器与 IR、算子融合与自动调优、attention/GEMM 内核、动态形状、LLM 驱动的内核生成。</p>
+<h4 id="61_2024">6.1 打地基（≤2024）<a class="headerlink" href="#61_2024" title="Permanent link">#</a></h4>
+<ul>
+<li>[2018.02] <a href="https://arxiv.org/abs/1802.04799">TVM: An Automated End-to-End Optimizing Compiler for Deep Learning</a> 计算图 + 调度分离的编译器范式，之后所有 DL 编译器的祖先。</li>
+<li>[2020.02] <a href="https://arxiv.org/abs/2002.11054">MLIR: A Compiler Infrastructure for the End of Moore's Law</a> 多层 IR 基础设施，硬件碎片化时代的公共底座。</li>
+<li>[2020.06] <a href="https://arxiv.org/abs/2006.06762">Ansor: Generating High-Performance Tensor Programs for Deep Learning</a> 自动调优的搜索空间构造法，把「手写 kernel 的人」变成「写搜索策略的人」。</li>
+<li>[2020.08] <a href="https://arxiv.org/abs/2008.01040">A Learned Performance Model for Tensor Processing Units</a> 用学习到的代价模型指导编译决策，避免逐点实测的开销。</li>
+<li>[2021.08] <a href="https://arxiv.org/abs/2108.13342">DNNFusion: Accelerating Deep Neural Networks Execution with Advanced Operator Fusion</a> 算子融合的形式化分类，内存流量降下来等于免费加速。</li>
+<li>[2022.10] <a href="https://arxiv.org/abs/2210.15016">TPU-MLIR: A Compiler For TPU Using MLIR</a> 专用加速器的编译栈实例，说明「新卡能不能用」很大程度是编译器问题。</li>
+<li>[2024.06] <a href="https://arxiv.org/abs/2406.09465">Optimal Kernel Orchestration for Tensor Programs with Korch</a> 内核编排（而非单内核优化）才是端到端收益的来源。</li>
+<li>[2024.07] <a href="https://arxiv.org/abs/2407.08608">FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision</a> 异步流水 + 低精度的内核工程教科书，Hopper 上 attention 的性能上限。</li>
+</ul>
+<h4 id="62_20252026">6.2 增量（2025–2026）<a class="headerlink" href="#62_20252026" title="Permanent link">#</a></h4>
+<ul>
+<li>[2025.11] <a href="https://arxiv.org/abs/2511.20100">QiMeng-Kernel: Macro-Thinking Micro-Coding Paradigm for LLM-Based High-Performance GPU Kernel Generation</a> 「宏观规划 + 微观编码」两段式，把 LLM 写 kernel 的失败模式拆开治。</li>
+<li>[2025.11] <a href="https://arxiv.org/abs/2511.06345">PRAGMA: A Profiling-Reasoned Multi-Agent Framework for Automatic Kernel Optimization</a> 以 profile 为依据的多 agent 调优，替代「凭经验改」。</li>
+<li>[2026.01] <a href="https://arxiv.org/abs/2601.15727">Towards Automated Kernel Generation in the Era of LLMs</a> 这条线的综述：任务形态、评测、失败原因。</li>
+<li>[2026.01] <a href="https://arxiv.org/abs/2601.00227">FlashInfer-Bench: Building the Virtuous Cycle for AI-driven LLM Systems</a> 把「生成的内核」接回真实推理栈的闭环与基准。</li>
+<li>[2026.01] <a href="https://arxiv.org/abs/2601.22760">AscendCraft: Automatic Ascend NPU Kernel Generation via DSL-Guided Transcompilation</a> 昇腾内核自动生成——国产卡的软件生态缺口正在被这条线补。</li>
+<li>[2026.01] <a href="https://arxiv.org/abs/2601.13345">FlipFlop: A Static Analysis-based Energy Optimization Framework for GPU Kernels</a> 内核级能耗静态优化，把「省电」从硬件层拉到代码层。</li>
+<li>[2026.03] <a href="https://arxiv.org/abs/2603.12440">KernelFoundry: Hardware-aware evolutionary GPU kernel optimization</a> 硬件感知的进化式内核优化，替代纯 LLM 生成的不稳定性。</li>
+<li>[2026.06] <a href="https://arxiv.org/abs/2606.26758">EGG: An Expert-Guided Agent Framework for Kernel Generation</a> 专家经验注入 agent，减少无效搜索。</li>
+<li>[2026.06] <a href="https://arxiv.org/abs/2606.04847">MusaCoder: Native GPU Kernel Generation with Full-Stack Training on Moore Threads GPU</a> 摩尔线程上的原生内核生成，国产 GPU 的软件栈进展。</li>
+<li>[2026.07] <a href="https://arxiv.org/abs/2607.17979">Harness Engineering for LLM-Driven GPU Kernel Generation</a> 关键结论：收益主要来自约束/验证/评测的外壳工程，而不是模型本身。</li>
+<li>[2026.08] <a href="https://arxiv.org/abs/2608.12004">RealisticTritonBench: A Benchmark for Triton-Kernel Generation in Real-World AI Frameworks</a> 把评测从玩具题挪到真实框架，修正此前虚高的成功率。</li>
+<li>[2026.08] <a href="https://arxiv.org/abs/2609.00058">CUDA-Harness: Harnessing Agentic CUDA Kernel Generation and Optimization from Natural Language</a> 端到端 agentic CUDA 生成 + 优化流水。</li>
+<li>[2026.09] <a href="https://arxiv.org/abs/2609.12330">Unleashing the Power of Equality Saturation for Tensor Program Superoptimization</a> 等式饱和搜索把高层代数与低层执行策略联合优化。</li>
+<li>[2026.12] <a href="https://arxiv.org/abs/2612.09625">AscendLLM: Agentic Post-Training for Ascend Kernel Generation and Optimization</a> 针对昇腾的 agent 后训练，说明「新硬件 + 旧模型」的适配可以后训练解决。</li>
+</ul>
+<h4 id="63">6.3 读法<a class="headerlink" href="#63" title="Permanent link">#</a></h4>
+<ul>
+<li>这一层的数字最容易被高估：论文里的加速比常相对未调优基线，真实收益要看它在完整推理栈里的端到端占比。</li>
+<li>LLM 写 kernel 这条线 2026 年的共识正在成型——瓶颈是「验证与评测外壳」，不是生成能力（见 Harness Engineering 的结论）。</li>
+<li>国产卡能不能用，短期看集合通信（方向 2），中期看内核生成的成熟度（本节）——两者比峰值算力更决定实际可用性。</li>
+</ul>
+<h3 id="7">7 算力分配理论<a class="headerlink" href="#7" title="Permanent link">#</a></h3>
+<p><strong>定义</strong>：算力该花在哪、花多少——需求侧的唯一入口。子问题：预训练 scaling law、过训练与推理最优、test-time compute、RL 的算力-性能曲线、算力与数据/监督的替代。</p>
+<h4 id="71_2024">7.1 打地基（≤2024）<a class="headerlink" href="#71_2024" title="Permanent link">#</a></h4>
+<ul>
+<li>[2020.01] <a href="https://arxiv.org/abs/2001.08361">Scaling Laws for Neural Language Models</a> Kaplan 版幂律：loss 对参数量/数据量/算力都是幂律——「堆算力可预测地有用」的原始命题。</li>
+<li>[2022.03] <a href="https://arxiv.org/abs/2203.15556">Training Compute-Optimal Large Language Models</a> Chinchilla：给定算力，参数与 token 应同比增长，此前的大模型全部「训练不足」。</li>
+<li>[2023.04] <a href="https://arxiv.org/abs/2304.03208">Cerebras-GPT: Open Compute-Optimal Language Models Trained on the Cerebras Wafer-Scale Cluster</a> Chinchilla 配方在非 GPU 体系上的公开验证，配额内的算力-效果对照表。</li>
+<li>[2023.12] <a href="https://arxiv.org/abs/2401.00448">Beyond Chinchilla-Optimal: Accounting for Inference in Language Model Scaling Laws</a> 把推理成本算进最优解：部署量大时应「过训练」——训练账与推理账的第一条桥。</li>
+<li>[2024.03] <a href="https://arxiv.org/abs/2403.08540">Language models scale reliably with over-training and on downstream tasks</a> 过训练不会崩、下游任务也能外推——「故意过训练」获得理论许可。</li>
+<li>[2024.05] <a href="https://arxiv.org/abs/2405.10938">Observational Scaling Laws and the Predictability of Language Model Performance</a> 只用已发布模型的表现反推 scaling 面，不需要自己训一堆小模型。</li>
+<li>[2024.07] <a href="https://arxiv.org/abs/2407.21787">Large Language Monkeys: Scaling Inference Compute with Repeated Sampling</a> 重复采样把推理算力换成覆盖率，且斜率在对数坐标下长期不饱和——test-time 路线的奠基。</li>
+<li>[2024.08] <a href="https://arxiv.org/abs/2408.03314">Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters</a> 给定算力预算，怎么在「更大模型」与「更多思考」之间分配，第一次给出可操作的最优策略。</li>
+<li>[2024.08] <a href="https://arxiv.org/abs/2408.00724">Inference Scaling Laws: An Empirical Analysis of Compute-Optimal Inference for Problem-Solving</a> 推理侧的算力-效果实证，含采样/验证/搜索三种花法的对照。</li>
+<li>[2024.10] <a href="https://arxiv.org/abs/2410.11840">A Hitchhiker's Guide to Scaling Law Estimation</a> 怎么估 scaling law 才不骗自己：数据泄漏、拟合区间、外推风险。</li>
+<li>[2024.10] <a href="https://arxiv.org/abs/2410.16377">A Simple Model of Inference Scaling Laws</a> 用简单解析模型解释推理侧为什么会出现收益递减。</li>
+<li>[2024.11] <a href="https://arxiv.org/abs/2411.04330">Scaling Laws for Precision</a> 精度也是可缩放的维度：低精度的损失可按「有效参数量」折算——量化与 scaling 的接口。</li>
+</ul>
+<h4 id="72_20252026">7.2 增量（2025–2026）<a class="headerlink" href="#72_20252026" title="Permanent link">#</a></h4>
+<ul>
+<li>[2025.01] <a href="https://arxiv.org/abs/2501.19393">s1: Simple test-time scaling</a> 1k 样本 + 预算强制就能复现「想更久更好」，说明 test-time scaling 的门槛比想象低。</li>
+<li>[2025.01] <a href="https://arxiv.org/abs/2501.12948">DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning</a> RL 直接买推理能力的公开配方，后训练算力占比从此进入主流预算讨论。</li>
+<li>[2025.05] <a href="https://arxiv.org/abs/2505.20522">Scaling over Scaling: Exploring Test-Time Scaling Plateau in Large Reasoning Models</a> 反方证据：推理长度继续加，收益进入平台期。</li>
+<li>[2025.06] <a href="https://arxiv.org/abs/2506.12928">Scaling Test-time Compute for LLM Agents</a> 把 test-time scaling 搬到 agent 场景，结论比单轮推理更复杂（工具与环境反馈改变斜率）。</li>
+<li>[2025.09] <a href="https://arxiv.org/abs/2509.06861">Test-Time Scaling in Reasoning Models Is Not Effective for Knowledge-Intensive Tasks Yet</a> 边界条件：知识密集型任务上「多想想」无效——算力替代不了知识。</li>
+<li>[2025.09] <a href="https://arxiv.org/abs/2509.19249">Reinforcement Learning on Pre-Training Data</a> 预训练数据直接做 RL，数据与算力的替代关系被改写。</li>
+<li>[2025.10] <a href="https://arxiv.org/abs/2510.13786">The Art of Scaling Reinforcement Learning Compute for LLMs</a> RL 的可预测 scaling 方法学，补上「后训练怎么算预算」这一块空白。</li>
+<li>[2026.02] <a href="https://arxiv.org/abs/2602.18998">Evaluating Test-Time Scaling of General LLM Agents</a> agent 的 test-time scaling 系统评测，含「加算力反而变差」的工况。</li>
+<li>[2026.03] <a href="https://arxiv.org/abs/2603.12151">IsoCompute Playbook: Optimally Scaling Sampling Compute for LLM RL</a> 等算力约束下「采样多少、训多少」的处方，可直接改成预算参数。</li>
+<li>[2026.04] <a href="https://arxiv.org/abs/2604.24957">Compute Aligned Training: Optimizing for Test Time Inference</a> 训练目标对齐推理时算力（让模型「值得被多想」），SFT/RL 的改造方向。</li>
+<li>[2026.05] <a href="https://arxiv.org/abs/2605.25252">Quantifying Empirical Compute-Supervision Tradeoffs in RLVR</a> 验证器不完美时，算力与监督质量的兑换率——回答「加卡还是加标注」。</li>
+</ul>
+<h4 id="73">7.3 读法<a class="headerlink" href="#73" title="Permanent link">#</a></h4>
+<ul>
+<li>这一节是<strong>预算问题的唯一理论入口</strong>：§1–§6 决定一度电多少钱，本节决定要买多少度电。</li>
+<li>2024 的「test-time scaling 免费午餐」在 2025 被证明有条件（任务类型 + 验证器质量），做预算时按「有条件外推」处理，不要线性放大。</li>
+<li>三个对预算最直接可用的结论：过训练在部署量大时是理性选择；精度可按有效参数折算；RL 后训练算力占比已进入两位数百分比。</li>
+</ul>
+<h3 id="8">8 经济调度与能耗<a class="headerlink" href="#8" title="Permanent link">#</a></h3>
+<p><strong>定义</strong>：把算力当生产要素——买来的卡有多少时间在干活、每度电换多少 token。子问题：集群利用率与 trace、调度（gang/拓扑感知/抢占/多租户）、能耗与功率、碳与地理、TCO 与折旧。</p>
+<h4 id="81_2024">8.1 打地基（≤2024）<a class="headerlink" href="#81_2024" title="Permanent link">#</a></h4>
+<ul>
+<li>[2021.10] <a href="https://arxiv.org/abs/2110.06073">Synergy: Resource Sensitive DNN Scheduling in Multi-Tenant Clusters</a> 按资源敏感度做多租户调度，混部效率的上限讨论。</li>
+<li>[2024.01] <a href="https://arxiv.org/abs/2401.16492">GPU Cluster Scheduling for Network-Sensitive Deep Learning</a> 把网络当一等资源调度，通信敏感的作业不再被随机放置毁掉。</li>
+<li>[2024.03] <a href="https://arxiv.org/abs/2403.07648">Characterization of Large Language Model Development in the Datacenter</a> 生产集群 trace 的实证：失败率、利用率、作业形态——算「真实 MFU」最该引的一手。</li>
+<li>[2024.03] <a href="https://arxiv.org/abs/2403.16125">Arena: Efficiently Training Large Models via Dynamic Scheduling and Adaptive Parallelism Co-Design</a> 调度与并行策略联合设计，作业进队就能拿到合适的并行度。</li>
+<li>[2024.03] <a href="https://arxiv.org/abs/2403.18545">Optimal Resource Efficiency with Fairness in Heterogeneous GPU Clusters</a> 异构集群里效率与公平的权衡，混编卡队的现实约束。</li>
+<li>[2024.05] <a href="https://arxiv.org/abs/2407.09486">ENOVA: Autoscaling towards Cost-effective and Stable Serverless LLM Serving</a> serverless 形态的自动扩缩，按成本而非按负载扩。</li>
+<li>[2024.06] <a href="https://arxiv.org/abs/2407.00599">Parm: Efficient Training of Large Sparsely-Activated Models with Dedicated Schedules</a> 稀疏激活模型的专用调度，MoE 的「空转专家」问题在调度层解决。</li>
+<li>[2024.08] <a href="https://arxiv.org/abs/2408.15792">Efficient LLM Scheduling by Learning to Rank</a> 用学习排序预测输出长度，短作业优先带来的吞吐增益。</li>
+<li>[2024.10] <a href="https://arxiv.org/abs/2410.14257">Revisiting Service Level Objectives and System Level Metrics in Large Language Model Serving</a> 把 SLO 的定义本身拆开重审——指标选错，优化就选错。</li>
+<li>[2024.11] <a href="https://arxiv.org/abs/2411.17651">APEX: An Extensible and Dynamism-Aware Simulator for Automated Parallel Execution in LLM Serving</a> 服务侧的并行执行仿真器，配置空间可以在离线跑。</li>
+<li>[2024.12] <a href="https://arxiv.org/abs/2412.08294">EaCO: Resource Sharing Dynamics and Its Impact on Energy Efficiency for DNN Training</a> 共享 GPU 的能量效率动态，混部并不总是省电的实证。</li>
+<li>[2024.12] <a href="https://arxiv.org/abs/2412.14479">Frenzy: A Memory-Aware Serverless LLM Training System for Heterogeneous GPU Clusters</a> 异构卡 + serverless 训练，把闲置算力变成可售商品。</li>
+</ul>
+<h4 id="82_20252026">8.2 增量（2025–2026）<a class="headerlink" href="#82_20252026" title="Permanent link">#</a></h4>
+<ul>
+<li>[2025.04] <a href="https://arxiv.org/abs/2504.07494">Apt-Serve: Adaptive Request Scheduling on Hybrid Cache for Scalable LLM Inference Serving</a> 混合缓存上的自适应调度，规模化服务的排队问题。</li>
+<li>[2025.04] <a href="https://arxiv.org/abs/2504.09285">DynaServe: Unified and Elastic Execution for Dynamic Disaggregated LLM Serving</a> 分离式服务的弹性执行，PD 配比随流量分布动态调整。</li>
+<li>[2025.08] <a href="https://arxiv.org/abs/2508.01002">Optimal Scheduling Algorithms for LLM Inference: Theory and Practice</a> 把调度做成有理论保证的算法，而不是启发式——本节最值得先读的一篇。</li>
+<li>[2025.09] <a href="https://arxiv.org/abs/2509.08867">Benchmarking Energy Efficiency of Large Language Models Using vLLM</a> 推理能效的公开基准方法，含「每 token 焦耳」的可复现口径。</li>
+<li>[2025.09] <a href="https://arxiv.org/abs/2509.04827">VoltanaLLM: Energy-Efficient and SLO-Aware Disaggregated LLM Serving via Adaptive Frequency Control</a> 用 DVFS 在 SLO 内换能效，电价敏感场景的直接收益。</li>
+<li>[2025.10] <a href="https://arxiv.org/abs/2510.14392">FairBatching: Fairness-Aware Batch Formation for LLM Inference</a> 批组成与公平性（首 token 延迟）的显式权衡。</li>
+<li>[2025.11] <a href="https://arxiv.org/abs/2511.00807">FREESH: Fair, Resource- and Energy-Efficient Scheduling for LLM Serving on Heterogeneous GPUs</a> 异构卡队上的公平 + 能效联合调度。</li>
+<li>[2026.05] <a href="https://arxiv.org/abs/2605.11999">The Illusion of Power Capping in LLM Decode: A Phase-Aware Energy Characterisation</a> 功率封顶在 decode 上「看起来有效其实没省」——能效数字最容易踩的坑。</li>
+<li>[2026.05] <a href="https://arxiv.org/abs/2605.21427">PALS: Power-Aware LLM Serving for Mixture-of-Experts Models</a> MoE 服务的功率感知调度，专家激活的功率波动被显式管理。</li>
+<li>[2026.09] <a href="https://arxiv.org/abs/2609.35569">Beyond Energy: When Sustainability Dimensions Reshape LLM Serving Decisions</a> 水、碳、生物多样性一起进决策——数据中心选址与采购的新约束。</li>
+<li>[2026.09] <a href="https://arxiv.org/abs/2609.39131">Characterizing High Bandwidth Flash for LLM Serving</a> HBF 的实测特性曲线，判断「容量换带宽」这条路值不值的依据。</li>
+<li>[2026.10] <a href="https://arxiv.org/abs/2610.14571">Dissecting the Carbon-SLO Tension in Geo-Distributed LLM Serving</a> 碳与延迟在全球调度里直接冲突，碳感知调度的真实代价被量化。</li>
+</ul>
+<h4 id="83">8.3 读法<a class="headerlink" href="#83" title="Permanent link">#</a></h4>
+<ul>
+<li>算账时最容易被忽略的三项：利用率（买的卡不一定在干活）、功率封顶的真实效果、冷却与地理约束。本节就是这三项的文献来源。</li>
+<li>「能效」和「成本」不等价：DVFS 省电但可能降吞吐，最终看每 token 的「钱」而不是每 token 的「焦耳」。</li>
+<li>调度论文的收益高度依赖负载分布，读的时候先看它假设的请求长度分布，再看结论。</li>
+</ul>
+<h3 id="a_arxiv">附录 A 未入正文：有分量但无 arXiv 版本<a class="headerlink" href="#a_arxiv" title="Permanent link">#</a></h3>
+<p>按 arXiv 收录意味着这类系统论文被系统性漏掉，以下靠会议版本（不入表、不算进 203 篇）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">工作</th>
+<th style="text-align: left;">会议/年份</th>
+<th style="text-align: left;">为什么重要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Orca</td>
+<td style="text-align: left;">OSDI 2022</td>
+<td style="text-align: left;">连续批处理（continuous batching）的原始出处，vLLM 之前的推理系统范式</td>
+</tr>
+<tr>
+<td style="text-align: left;">Pollux</td>
+<td style="text-align: left;">OSDI 2021</td>
+<td style="text-align: left;">弹性训练 + goodput 优化的调度框架，「该给作业多少卡」的经典问法</td>
+</tr>
+<tr>
+<td style="text-align: left;">Gavel</td>
+<td style="text-align: left;">OSDI 2021</td>
+<td style="text-align: left;">异构集群的调度策略生成（heterogeneity-aware），份额与效率的政策层</td>
+</tr>
+<tr>
+<td style="text-align: left;">Tiresias</td>
+<td style="text-align: left;">NSDI 2020</td>
+<td style="text-align: left;">GPU 集群管理器的早期代表作，gang 调度与放置</td>
+</tr>
+<tr>
+<td style="text-align: left;">Alibaba HPN</td>
+<td style="text-align: left;">SIGCOMM 2024</td>
+<td style="text-align: left;">面向 LLM 训练的自研数据中心网络（双上联），国内超大规模网络一手</td>
+</tr>
+<tr>
+<td style="text-align: left;">Triton</td>
+<td style="text-align: left;">MAPL 2019</td>
+<td style="text-align: left;">Triton 语言与编译器的原始论文，方向 6 的工程底座（文档比论文更常被引用）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="b">附录 B 口径冲突与待核<a class="headerlink" href="#b" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">#</th>
+<th style="text-align: left;">冲突点</th>
+<th style="text-align: left;">两种说法</th>
+<th style="text-align: left;">处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">B1</td>
+<td style="text-align: left;">FP4 训练的可行性</td>
+<td style="text-align: left;">Quartet（2505.14669）：原生 FP4 可最优；Practical FP4 MoE（2603.02731）：Hopper 上需大量改造且收益有限</td>
+<td style="text-align: left;">并存：前者是原生硬件假设，后者是存量硬件现实；进成本模型时按硬件代际分档</td>
+</tr>
+<tr>
+<td style="text-align: left;">B2</td>
+<td style="text-align: left;">test-time scaling 是否继续有效</td>
+<td style="text-align: left;">2408.03314 / 2407.21787 乐观；2505.20522 / 2509.06861 报平台期与任务边界</td>
+<td style="text-align: left;">并存：按任务类型与验证器质量分情况，不做单一结论</td>
+</tr>
+<tr>
+<td style="text-align: left;">B3</td>
+<td style="text-align: left;">KV 压缩的代价</td>
+<td style="text-align: left;">多数论文报吞吐与显存收益；2607.01520 报长链推理准确率系统性下降</td>
+<td style="text-align: left;">并存：收益按「吞吐」轴记，风险按「任务正确率」轴记，不可抵消</td>
+</tr>
+<tr>
+<td style="text-align: left;">B4</td>
+<td style="text-align: left;">MFU 的定义</td>
+<td style="text-align: left;">各论文的 MFU 基准不同（是否含通信/重计算/数据加载，TPU 与 GPU 口径不同）</td>
+<td style="text-align: left;">只做同论文内的比较；跨论文换算必须先归一到「6ND + 本卡峰值」口径（做法见 Training-Cost §1.4）</td>
+</tr>
+<tr>
+<td style="text-align: left;">B5</td>
+<td style="text-align: left;">内核生成的成功率</td>
+<td style="text-align: left;">早期 benchmark 报高成功率；RealisticTritonBench（2608.12004）在真实框架下显著下修</td>
+<td style="text-align: left;">采信后者：以真实框架与端到端可用性为判据</td>
+</tr>
+</tbody>
+</table>
+<h3 id="c">附录 C 收录判据与检索式<a class="headerlink" href="#c" title="Permanent link">#</a></h3>
+<p><strong>收录判据</strong>（进不了成本公式的不收，除非是方法学源头）：</p>
+<ol>
+<li>能改 §0.2 表里的任一变量（峰值、每 token FLOPs、MFU、带宽/容量、利用率/电价）；</li>
+<li>或者定义了后来被普遍引用的口径/术语（如 FP8 格式定义、Chinchilla 配方、PagedAttention）；</li>
+<li>或者给出可复现的实测边界（能效基准、trace 实证、负结果）。</li>
+</ol>
+<p><strong>检索式</strong>（arXiv API，<code>submittedDate</code> 分窗，<code>sortBy=relevance</code>，每式取 16 条后人工筛）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">方向</th>
+<th style="text-align: left;">经典窗（2020-01 ~ 2024-12）</th>
+<th style="text-align: left;">增量窗（2025-01 ~ 2026-12）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">§1</td>
+<td style="text-align: left;"><code>abs:"AI accelerator"</code>；<code>abs:"FP8" OR abs:"microscaling"</code></td>
+<td style="text-align: left;"><code>abs:"LLM inference hardware"</code>；<code>abs:"processing-in-memory" AND abs:"LLM"</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">§2</td>
+<td style="text-align: left;"><code>abs:"collective communication" AND abs:"GPU"</code>；<code>abs:"datacenter network" AND abs:"deep learning"</code></td>
+<td style="text-align: left;"><code>abs:"LLM training" AND abs:"network topology"</code>；<code>abs:"optical circuit switch"</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">§3</td>
+<td style="text-align: left;"><code>abs:"pipeline parallelism"</code>；<code>abs:"activation recomputation"</code></td>
+<td style="text-align: left;"><code>abs:"MoE" AND abs:"training system"</code>；<code>abs:"fault tolerance" AND abs:"large-scale model training"</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">§4</td>
+<td style="text-align: left;"><code>abs:"KV cache" AND abs:"serving"</code>；<code>abs:"continuous batching"</code></td>
+<td style="text-align: left;"><code>abs:"disaggregated" AND abs:"LLM serving"</code>；<code>abs:"speculative decoding"</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">§5</td>
+<td style="text-align: left;"><code>abs:"quantization" AND abs:"large language model"</code>；<code>abs:"sparse attention" OR abs:"linear attention"</code></td>
+<td style="text-align: left;"><code>abs:"FP4" AND abs:"training"</code>；<code>abs:"KV cache compression"</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">§6</td>
+<td style="text-align: left;"><code>abs:"Triton" OR abs:"TVM" OR abs:"MLIR"</code>；<code>abs:"operator fusion" OR abs:"kernel auto-tuning"</code></td>
+<td style="text-align: left;"><code>abs:"kernel generation" AND abs:"LLM"</code>；<code>abs:"attention kernel"</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">§7</td>
+<td style="text-align: left;"><code>abs:"scaling laws" AND abs:"language model"</code>；<code>abs:"compute-optimal"</code></td>
+<td style="text-align: left;"><code>abs:"test-time compute" OR abs:"test-time scaling"</code>；<code>abs:"RL" AND abs:"scaling" AND abs:"compute"</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">§8</td>
+<td style="text-align: left;"><code>abs:"GPU cluster" AND abs:"scheduling"</code></td>
+<td style="text-align: left;"><code>abs:"LLM inference" AND abs:"scheduling" AND abs:"SLO"</code>；<code>abs:"energy" AND abs:"LLM serving"</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>复跑方法</strong>：</p>
+<ol>
+<li>上面每式加 <code>AND submittedDate:[窗]</code>，取 16 条 relevance 结果；</li>
+<li>关键工作另按标题精确检索补齐（<code>all:"IO-Awareness"</code> 这类短语比 <code>ti:</code> 前缀可靠）；</li>
+<li><strong>每条入表前三核对</strong>：abs 页的 <code>citation_title</code>、<code>citation_date</code>、摘要首句——凭记忆写 ID 会串（历史上曾把 2501.09747 误记为 AgiBot World）；</li>
+<li>脚本落位：一次性抓取脚本在 <code>.hermes/oneoff-scripts/</code>，稳定复用后收到 LLM-Note 仓库 <code>src/papers/</code>。</li>
+</ol>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../Training-Cost/" class="btn btn-neutral float-left" title="Training Cost"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../../3.infra/Env/" class="btn btn-neutral float-right" title="Env">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../Training-Cost/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../../3.infra/Env/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
