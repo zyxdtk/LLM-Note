@@ -60,8 +60,35 @@
 
 - [FlashMLA](https://github.com/deepseek-ai/FlashMLA) 
 
+KV cache 压缩 / 稀疏注意力（2026）：
+
+- [2026.10] [A Self-Pruning Transformer: Extreme KV-Cache Compression with Universal Attention](https://arxiv.org/pdf/2610.09051) 统一 decay 机制做自适应 KV 剪枝，10x 压缩且性能超未剪枝 oracle，16k 上下文 25x 压缩（IBM）
+- [2026.09] [AVSG: Accelerated Vectorized Sparse Gather for Efficient KV Cache Offload in Sparse-Attention LLM Serving](https://arxiv.org/html/2609.37538v1) DSA 稀疏注意力的 KV offload 算子，向量化哈希匹配 + 跨步复用，94.8% buffer 命中率（华为）
+- [2026.04] [HieraSparse: Hierarchical Semi-Structured Sparse KV Attention](https://arxiv.org/html/2604.16864v1) 分层半结构化稀疏 KV，利用 GPU 稀疏 tensor core，同稀疏度下 4.57x attention 加速（NTU）
+- [2026.03] [Self-Indexing KVCache: Predicting Sparse Attention from Compressed Keys](https://arxiv.org/html/2603.14224v1) 1-bit VQ 压缩与检索统一，免外部索引，自定义 CUDA kernel 与 FlashAttention 集成
+
 ### 2.1.3. 并行解码
 
+块扩散并行起草（2026 新范式，起草不再是自回归瓶颈）：
+
+- [2026.10] [DLite: History-Free Speculative Decoding for Agentic AI](https://arxiv.org/abs/2610.23787) 无历史上下文起草，agentic 多轮场景接受长度比 DSpark 高 70%（SJTU）
+    - [SJTU-DAI-Sys/DLite](https://github.com/SJTU-DAI-Sys/DLite)
+- [2026.10] [SHARPDRAFT: Accelerating Long-Context Speculative Decoding with Cardinality-Aware Query Scaling](https://arxiv.org/pdf/2610.05106) 训练免调，修正长上下文 attention-mass 稀释，套在 DFlash/PARD/EAGLE3.1 上 2.59~3.19x（UNIST）
+- [2026.09] [DSpine: Draft in Parallel, Condition Through Depth](https://arxiv.org/pdf/2609.36173v2) 因果条件注入贯穿 backbone 每层，Qwen3-8B 接受长度 3.77→4.82（+27.8%），SGLang 吞吐 +23.3%（腾讯优图）
+    - [dspine-project.github.io](https://dspine-project.github.io)
+- [2026.09] [ASPIRE: Asynchronous Batched Self-Speculative Decoding for Long-Context LLM Inference](https://arxiv.org/abs/2609.17943) 非同步批调度，每请求独立决定验证时机，1.70~4.58x（COLM 2026）
+- [2026.08] DFlash 2（Inco AI + Z Lab）：DFlash 二代，块内 two-tap 动态卷积 + top-k 候选路径选择器。Qwen3.8-27B 单并发达 3.43x，接受长度 5.46 vs MTP 5.02
+    - [inco.ai/blog/dflash2](https://inco.ai/blog/dflash2/)
+    - [z-lab/Qwen3.8-27B-DFlash2](https://huggingface.co/z-lab/Qwen3.8-27B-DFlash2)
+    - [NVIDIA NeMo DFlash2 在线训练](https://docs.nvidia.com/nemo/automodel/nemo-automodel/nemo_automodel/components/speculative/dflash/dflash2_core.md)
+- [2026.07] [DSpark: Confidence-Scheduled Speculative Decoding with Semi-Autoregressive Generation](https://arxiv.org/pdf/2607.05147.pdf) 半自回归起草 + 置信度调度验证（按存活概率动态裁剪验证长度），DeepSeek-V4 生产部署，比 MTP-1 提速 60~85%（DeepSeek）
+    - 开源 DeepSpec 训练仓库；vLLM 已集成自适应验证（[vLLM Blog](https://vllm-project.github.io/2026/08/14/dspark-adaptive-verification.html)，并发 256 仍有收益）
+    - [dspark-mlx](https://pypi.org/project/dspark-mlx/) Apple Silicon 移植
+- [2026.06] [LMSYS: The next generation of speculative decoding: DFlash and Spec V2](https://www.lmsys.org/blog/2026-06-15-next-generation-speculative-decoding-dflash-v2) SGLang Spec V2 默认引擎 + overlap 调度消除 host 开销，Qwen3.5-397B 上 4.3x baseline、1.5x MTP
+- [2026.06] [NVIDIA: Boost Inference Performance up to 15x on Blackwell Using DFlash](https://developer.nvidia.com/blog/boost-inference-performance-up-to-15x-on-nvidia-blackwell-using-dflash-speculative-decoding) gpt-oss-120b 15x；已发布 20 个 DFlash checkpoints（Qwen/Kimi/Llama/Gemma/gpt-oss），集成 SGLang/vLLM/TRT-LLM
+- [2026.02] [DFlash: Block Diffusion for Flash Speculative Decoding](https://arxiv.org/abs/2602.06036) 块扩散起草开山：单次前向并行生成整块草稿，KV 注入对齐目标模型，6x 无损加速、2.5x 优于 EAGLE-3（Z Lab/UCSD, ICML 2026）
+    - [z-lab/dflash](https://github.com/z-lab/dflash)
+    - [NeurIPS 2026 综述: Speculative Decoding 演化](https://neurips2026-speculative-decoding.vercel.app/)
 - [2025.03] [EAGLE-3: Scaling up Inference Acceleration of Large Language Models via Training-Time Test](https://arxiv.org/abs/2503.01840) 5.6倍加速
     - [hemingkx/SpeculativeDecodingPapers](https://github.com/hemingkx/SpeculativeDecodingPapers)
     - [SafeAILab/EAGLE](https://github.com/SafeAILab/EAGLE) eagle-3相比原始有5.6倍加速
@@ -103,6 +130,14 @@
 
 
 ## 2.3. 分布式优化
+
+生产部署实践（2026，vLLM/SGLang 博客）：
+
+- [2026.10] [Serving DeepSeek-V4.1-Flash at Scale: P/D + Wide-EP on GB300 NVL72](https://vllm.ai/blog/2026-10-23-deepseek-v41-flash-pd-wide-ep) 954K tok/s/GPU、7.9x 单机提升；prefill 小 DEP、decode Wide-EP + EPLB 负载均衡，通用引擎追平官方 DeepInfer
+- [2026.10] [DeepSeek-V4.1-Flash on vLLM: 5x Agentic Throughput](https://vllm-project.github.io/2026/10/07/deepseek-v41-flash.html) SWA bounded replay（prefix 命中只重放最后 128 token，TTFT -30%）+ MegaAttention/Mega-mHC 等 kernel 融合
+- [2026.10] [Mistral Large 4 on vLLM](https://vllm.ai/blog/2026-10-29-mistral-large-4) NIXL P/D 分离、DCP/PCP 上下文并行扩 KV 容量 7.9x、HiSparse host 内存稀疏 KV offload、内置 DSpark
+- [2026.07] [Kimi K3 day-0 on vLLM](https://vllm.ai/blog/2026-07-27-k3) KDA 混合线性注意力的 prefix cache（物理状态块与匹配粒度解耦）、MXFP4 MoE、TEP prefill 序列并行、agentic 场景 KV 保留策略
+- [2026.08] [vLLM: DSpark adaptive verification](https://vllm-project.github.io/2026/08/14/dspark-adaptive-verification.html) 置信度调度把推测解码收益延展到并发 256，varlen decode CUDA graph
 
 - [3FS](https://github.com/deepseek-ai/3FS) 分布式文件系统
 - [2022.12] [Overlap Communication with Dependent Computation via Decomposition in Large Deep Learning Models](https://dl.acm.org/doi/abs/10.1145/3567955.3567959)
