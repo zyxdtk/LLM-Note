@@ -1,7 +1,7 @@
 # AGI 费曼学习笔记
 
 > 本文档用费曼学习法组织——从定义出发，逐层拆解 AGI 的现状、路线和缺失。
-> 配套文档：[TTT.md](../4.text-model/TTT.md)、[SelfEvolving.md](../7.product/SelfEvolving.md)、[PhysicalAI-Feynman.md](../5.multimodal/../8.tutorial/PhysicalAI-Feynman.md)
+> 配套文档：[TTT.md](../4.model/TTT.md)、[SelfEvolving.md](../7.product/SelfEvolving.md)、[PhysicalAI-Feynman.md](../8.tutorial/PhysicalAI-Feynman.md)
 
 ---
 
@@ -212,9 +212,9 @@ AGI 是一个能持续学习、有世界模型、能自主设定目标的系统�
 
 ## 延伸阅读
 
-- [TTT.md](../4.text-model/TTT.md) — 测试时训练（持续学习的技术路径）
+- [TTT.md](../4.model/TTT.md) — 测试时训练（持续学习的技术路径）
 - [SelfEvolving.md](../7.product/SelfEvolving.md) — 自进化 Agent（RSI 路径）
 - [PhysicalAI-Feynman.md](./PhysicalAI-Feynman.md) — Physical AI 费曼学习笔记
 - [PhysicalAI-Landscape.md](../9.people/PhysicalAI-Landscape.md) — Physical AI 全景
 - [Cosmos-Interview.md](../9.people/Cosmos-Interview.md) — 英伟达刘洺堉访谈
-- [LongContext.md](../4.text-model/LongContext.md) — 长上下文注意力优化
+- [LongContext.md](../4.model/LongContext.md) — 长上下文注意力优化

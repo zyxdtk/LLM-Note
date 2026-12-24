@@ -105,7 +105,7 @@
 
 #### 1.4.1.5. 推理和工具
 
-- [2022.11] [PAL: Program-aided Language Models]([2211.10435](https://arxiv.org/abs/2211.10435)) PAL
+- [2022.11] [PAL: Program-aided Language Models](https://arxiv.org/abs/2211.10435) PAL
 - [2022.10] [ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629)  ReAct，Google，query、think、action、result。
 
 #### 1.4.1.6. 蒸馏
@@ -169,4 +169,12 @@
 
 - [LLM 能从单个例子中学习吗？](https://www.fast.ai/posts/2023-09-04-learning-jumps/)
 
+## 1.7. 2026 下半年：RL 的 scaling law 与 RLOps
 
+> RL 从"信仰"变成"研究对象"：在 Qwen/Gemma 上的系统证据指出，RL 主要重塑策略偏好（strategy reweighting）而非扩张推理边界——跨域有得有失、大采样预算下的 coverage 有升有降；同时给出 log-sigmoid / log-linear 两种 RL compute scaling 形式。另有"RLOps"这类工程化综述出现，说明 RL 后训练进入运维期；还有一条反直觉线索在质疑全参微调的必要性。
+
+- [2026.10] [How RL Reshapes LLM Reasoning: Transferability, Coverage, and Scaling Laws](https://arxiv.org/abs/2610.04158) ★ 两段式（策略选择 / 问题执行）证明 RL 的隐式偏置只重排策略偏好，coverage 可升可降；给出两种 RL compute scaling law
+- [2026.11] [A Survey on RLOps for Large Language Models](https://arxiv.org/abs/2611.23357) 把 RL 后训练当生产系统运维看
+- [2026.11] [The Surprising Effectiveness of Deleting Weights in LLM Post-Training](https://arxiv.org/abs/2611.10866) 删掉不足 0.05% 权重即可获得新能力，直接挑战"必须全参微调"
+- [2026.10] [TSRL: Trigger-based Supervised Reinforcement Learning for Continual Agent Training](https://arxiv.org/abs/2610.17726) 持续训练中的灾难性遗忘
+- [2026.11] [Interactive Structured Environment Scaling for LLM Agentic Reasoning](https://arxiv.org/abs/2611.19871) 把"环境"当 scaling 的一维

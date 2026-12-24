@@ -8,3 +8,4 @@ __pycache__/
 # pricing intermediate data
 data/**/interim/
 .DS_Store
+.hermes/

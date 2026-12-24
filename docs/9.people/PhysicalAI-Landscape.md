@@ -2,7 +2,7 @@
 
 > 本文整理 Physical AI 领域的公司、研究团队、关键人物和分工模式。
 > 配套学习笔记见 [PhysicalAI-Feynman.md](../8.tutorial/PhysicalAI-Feynman.md)
-> 配套论文索引见 [PhysicalAI.md](../5.multimodal/PhysicalAI.md)
+> 配套论文索引见 [PhysicalAI.md](../4.model/PhysicalAI.md)
 
 ---
 
@@ -758,6 +758,6 @@ LLM 研究者懂 Transformer、懂训练、懂 inference 优化。但通常缺�
 ## 延伸阅读
 
 - [PhysicalAI-Feynman.md](../8.tutorial/PhysicalAI-Feynman.md) — 费曼学习笔记
-- [PhysicalAI.md](../5.multimodal/PhysicalAI.md) — 论文索引
+- [PhysicalAI.md](../4.model/PhysicalAI.md) — 论文索引
 - [Cosmos-Interview.md](./Cosmos-Interview.md) — 英伟达刘洺堉访谈
 - [SelfEvolving.md](../7.product/SelfEvolving.md) — 自进化 Agent（含 Sakana AI / Darwin Gödel Machine）

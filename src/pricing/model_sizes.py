@@ -84,6 +84,13 @@ SPECIAL: dict[str, tuple[float, float]] = {
     "hy3": (295.0, 21.0),                    # 官方描述 295B/21B, 192 专家 top-8
     # ---- deepseek v4.1 ----
     "deepseek-v4.1-flash": (284.0, 13.0),    # [估] 同 V4-Flash 架构
+    # ---- 2026-12 快照新增 ----
+    "glm-5.4": (None, None),  # type: ignore[assignment] 新 Loop Transformer 架构, 参数未公开, 不做自建估算
+    "qwen4-35b-a3b": (35.0, 3.0),            # HF 官方 README: 35B/3B (另含 20B n-gram embedding + 2B MTP, 未计入)
+    "minimax-m4": (2740.0, 66.0),            # OpenRouter 官方描述 2.74T/66B (HF 尚无官方权重)
+    "hy4-flash": (220.0, 11.3),              # HF README 官方: 220B 总参(含 64B Engram), 文本激活 11.3B, LatentMoE
+    "hy4": (770.0, 49.0),                    # HF README 官方: 770B/49B, 78 层 (excl. ViT/DFly2 drafter)
+    # qwen4-max / glm-5.4: 参数未公开, parse_size 返回 None, 仅进 API 报价表
     # hy-mt2 系列按命名正则自动解析 (1.8b/7b dense, 30b-a3b MoE)
 }
 

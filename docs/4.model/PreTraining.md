@@ -193,4 +193,9 @@ between Human and Machine Translation](https://arxiv.org/pdf/1609.08144) 基于l
 - [2025.03] [Circuit Tracing: Revealing Computational Graphs in Language Models](https://transformer-circuits.pub/2025/attribution-graphs/methods.html)
 - [2021.12] [A Mathematical Framework for Transformer Circuits](https://transformer-circuits.pub/2021/framework/index.html)
 
+## 4. 2026 下半年进展
 
+> MoE 的细化沿正交维度继续（分组 + 分块，不能只靠更细的专家切分）；扩散语言模型也开始补 MoE。预训练侧的结构创新整体进入低烈度阶段——这与 [ScalingLaws.md](ScalingLaws.md) 的"旋钮轮转"判断一致，增量更多来自 post-training 与推理时。
+
+- [2026.11] [Grouped Mixture-of-Experts](https://arxiv.org/abs/2611.36205) 在细粒度专家分割之外再加一维分组
+- [2026.09] [E-MoE: Enhanced Mixture-of-Experts for Non-Factorized Diffusion Language Models](https://arxiv.org/abs/2609.37533) 扩散 LM 的非因子化 MoE

@@ -95,9 +95,11 @@ KV_CONFIG: dict[str, tuple[int, int, int]] = {
     "qwen3.5-122b-a10b": (64, 4, 128),    # [估]
     "qwen3.5-397b-a17b": (80, 4, 128),    # [估]
     "qwen3.8-2.4t-a95b": (96, 4, 128),    # [估]
+    "qwen4-35b-a3b": (10, 2, 256),        # HF config 官方: 40 层混合线性注意力, full_attention_interval=4 → 10 层全注意力
     "qwen2.5-vl-72b": (80, 8, 128),
     "qwen-2.5-72b": (80, 8, 128),
     "qwen-2.5-7b": (28, 4, 128),
+    "minimax-m4": (96, 8, 128),           # [估] 2.74T 级取 kimi-k3 同级 96 层口径 (HF 无官方权重)
 }
 DEFAULT_KV = (48, 4, 128)
 
@@ -108,6 +110,8 @@ MLA_CONFIG: dict[str, tuple[int, int]] = {
     "deepseek": (61, 576),   # v3 系官方; v4 系 [估] 同架构
     "kimi-k2": (61, 576),    # K2 官方 config
     "kimi-k3": (96, 576),    # [估] K3 2.8T, MLA 架构, 层数推测
+    "hy4-flash": (42, 576),  # HF config 官方: kv_lora_rank 512 + qk_rope 64
+    "hy4": (78, 576),        # HF config 官方: 同上, 78 层
 }
 
 
@@ -236,6 +240,8 @@ def main() -> None:
     for m in models:
         if not m["id"].startswith(VENDORS):
             continue
+        if ":batch" in m["id"] or ":tee" in m["id"]:
+            continue  # 服务变体 (异步 batch / 机密计算 TEE): 同一权重, 非独立部署单元, 不做自建估算
         total_b, active_b = parse_size(m["id"], m.get("name", ""))
         if total_b is None:
             continue  # 闭源/参数未公开模型无法估算

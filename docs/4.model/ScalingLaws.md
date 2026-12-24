@@ -540,8 +540,8 @@ Pre-training data ──→ Base model size ──→ Compute/forward pass
 - **AGI-Feynman.md**：唐杰的论点与 AGI 五条路线中的"经验驱动 RL"直接对应。Post-training scaling 本质是用 RL 让模型在环境中积累经验，不靠加参数。
 - **TTT-Feynman.md**：Test-time scaling（推理时多采样/搜索）与 TTT（测试时训练）不同但相关。前者不改参数，后者改参数。Roberts 的 T² scaling law 连接了两者。
 - **[SSI-Ilya.md](../9.people/SSI-Ilya.md)**：Ilya 从 Scale 转向持续学习。唐杰的推文从另一个角度验证了这个转向：Scale 的参数维度到阈值了，新维度是 post-training。
-- **PostTraining.md**（4.text-model/）：本文可与已有的 post-training 文档互补，前者聚焦技术方法，本文聚焦 scaling law 演进。
-- **ScalingEconomics.md**（4.text-model/）：本文的经济学配对篇，把每个旋钮翻译成钱——训练 CapEx、推理 OpEx、收入阶跃函数三本账，外加大模型 vs 垂类小模型的选型矩阵与 ROI 模板。本文第 3 节（过训练）的经济动因、第 5 节（MoE）的成本解耦、第 10 节（旋钮轮转）的资本逻辑在该篇展开。该篇 2.5-2.7 另有效率系数 κ、数据获取阶梯与全成本模型，第 5 节为主要玩家的经济账对比，第 6 章为开源 vs 闭源的全生命周期 ROI 实算。
+- **PostTraining.md**（4.model/）：本文可与已有的 post-training 文档互补，前者聚焦技术方法，本文聚焦 scaling law 演进。
+- **ScalingEconomics.md**（4.model/）：本文的经济学配对篇，把每个旋钮翻译成钱——训练 CapEx、推理 OpEx、收入阶跃函数三本账，外加大模型 vs 垂类小模型的选型矩阵与 ROI 模板。本文第 3 节（过训练）的经济动因、第 5 节（MoE）的成本解耦、第 10 节（旋钮轮转）的资本逻辑在该篇展开。该篇 2.5-2.7 另有效率系数 κ、数据获取阶梯与全成本模型，第 5 节为主要玩家的经济账对比，第 6 章为开源 vs 闭源的全生命周期 ROI 实算。
 
 ---
 
@@ -574,3 +574,13 @@ Pre-training data ──→ Base model size ──→ Compute/forward pass
 | 23 | Data Repetition Beats Data Scaling in Long-CoT SFT | 2602.11149 | 2026.02 |
 | 24 | Reasoning with Latent Thoughts: On the Power of Looped Transformers | 2502.17416 | 2025.02 |
 | 25 | Training LLMs over Neurally Compressed Text | 2404.03626 | 2024.04 |
+
+---
+
+## 2026 下半年补记：RL 轴也有 scaling law 了
+
+> 与本文"旋钮轮转"的判断互相印证：继 post-training 之后，RL 这条轴开始产出可测量的 scaling 形式——但结论是"重塑策略偏好"而非"扩张推理边界"，这决定了它的收益形态（更像采样分布的重排，不像新技能的获得）。同期待补的两条：长上下文 CPT 的 scaling law、MoE 结构轴的低烈度创新。
+
+- [2026.10] [How RL Reshapes LLM Reasoning: Transferability, Coverage, and Scaling Laws](https://arxiv.org/abs/2610.04158) RL scaling 的形式与边界（策略重加权而非边界扩张）
+- [2026.10] [Don't Stop Long-Context Continual Pre-Training Too Early: An Empirical Scaling Law](https://arxiv.org/abs/2610.29352) 长上下文 CPT 的加性幂律（模型规模 + 短/长上下文 token 预算各占一项），验证范围内未见饱和
+- [2026.11] [Grouped Mixture-of-Experts](https://arxiv.org/abs/2611.36205) 架构轴的边际创新（分组 + 分块）

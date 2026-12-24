@@ -110,6 +110,6 @@ TechTimes 在 8 月 23 日报道：Ox Alpha 保留了所有 prompt 数据，用�
 
 ## 八、与本文档的关联
 
-- 智谱 GLM 系列参见：[CodeLLM.md](../4.text-model/CodeLLM.md)（1.2 节列有 GLM-5 论文）
+- 智谱 GLM 系列参见：[CodeLLM.md](CodeLLM.md)（1.2 节列有 GLM-5 论文）
 - 多模态模型参见：[VLM.md](./VLM.md)
 - 人物/团队全景参见：[9.people/](../9.people/) 目录

@@ -96,3 +96,13 @@
 - Magicoder (2023) - OSS-Instruct 开源指令生成
 - StarCoder2 (2024) - 多语言代码预训练
 - OpenCoder (2024) - 开源训练手册
+
+## 1.7. 2026 下半年：从 Code LLM 到 Coding Agent
+
+> 落点从"补全/生成"彻底转向"多轮 agent 轨迹"。RL 的奖励因此从稀疏终局（测试过没过）转向过程级反馈；token 效率成为独立指标（不再只看 pass@1）；基准从单函数走向跨 PR 的真实代码演化。
+
+- [2026.11] [Direct Feedback Policy Optimization for AI Coding Agents](https://arxiv.org/abs/2611.29193) 用过程反馈替代稀疏终局奖励
+- [2026.09] [CodeSkill: Latent Skill Abstraction for Long-Horizon Code Agents](https://arxiv.org/abs/2609.33243) 长程代码 agent 的潜在技能抽象
+- [2026.09] [Doing More with Less Tokens: Hierarchical Reinforcement Learning for Efficient Coding Agents](https://arxiv.org/abs/2609.38885) 分层 RL 压 token 消耗
+- [2026.10] [SWE-Critix: Post-Training Generalist Verifiers for Assessing Coding-Agent Trajectories](https://arxiv.org/abs/2610.13356) 训通用 verifier 评整条轨迹
+- [2026.10] [WEAVE: Weaving Real-World Code Evolution into Dependency-Structured Tasks](https://arxiv.org/abs/2610.22039) 把跨多个 PR 的依赖结构做成任务与基准
