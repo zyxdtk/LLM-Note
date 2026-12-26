@@ -3,6 +3,8 @@
 > 整理日期：2026-12-13。这里讨论的不是模型榜单，而是四个问题：**产品形态发生了什么、个人 Agent 之后往哪走、模型公司与应用公司的边界在哪、可持续的生意在哪里**。
 >
 > 证据纪律：近期事实优先采用厂商一手发布；一手发布只能证明产品方向与厂商自述的能力，不等于独立验证的效果、渗透率或商业成功。预测与公司判断均明确标为“判断”。文末保留早期产品链接作为历史索引，不逐条确认其现状。
+>
+> 姊妹文档：`CompanionApps.md`（AI 陪伴/角色扮演应用：收入结构、合规分水岭与创业团队，2026-12）——本文不覆盖该赛道的收入与团队细节；`Start-Here.md`（AI 应用创业入行清单：四个数、两条边界、30 天验证）——把本文的判据做成入场 checklist。
 
 ## 0 先给结论
 
@@ -553,6 +555,13 @@ Anthropic 的金融发布已经把 pitchbook、月结和 KYC 等拆成角色模�
 
 ##### 角色扮演
 
+> 2026-12 起本赛道的收入结构、监管时间轴与团队地图见 `CompanionApps.md`；下面保留原始链接作为历史索引，另补 2026 年核对到的新名单。
+
+- 2026 核对新增（App Store 美国区，2026-12-26）
+    - Emochi / EMOCHI World（FlowGPT 团队，新加坡 MESORA PTE. LTD.）https://emochi.com/
+    - Formless 无相（上海相形无迹，AI 智慧伴侣）https://formless.pro/zh ；formless 内容流 https://www.formless.com.ai/
+    - Tipsy、PolyBuzz、Zeta、Chai、Tizz（2026-10 后已从美国区 iOS 下架，详见 CompanionApps.md §2.6）
+    - Crushie（SoulZ AI）、Heyyy、WHIF、Whispy AI、OOC / キャラぷ（Wrtn）、Swerve、Janitor、Tolan、Kindroid、Replika、Character.AI
 - 海外
     - [Chai](https://web.chai-research.com/)
         - [chai_roadmap_2025](https://www.chai-research.com/chai_roadmap_2025.pdf)
