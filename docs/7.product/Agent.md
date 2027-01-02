@@ -1,5 +1,7 @@
 # Agent
 
+> 架构层面的梳理（单 agent 的局限、7 种编排模式、方案与评估、单/多 agent 取舍证据）见 [SuperAgent](SuperAgent.md)。
+
 ## 相关工作
 
 - [2026.01] [Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces](https://arxiv.org/abs/2601.11868) Agent 在命令行环境的 benchmark
