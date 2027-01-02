@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>SuperAgent - 大模型笔记</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../css/custom.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "SuperAgent";
+        var mkdocs_page_input_path = "7.product/SuperAgent.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> 大模型笔记
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Home</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">0.inbox</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../0.inbox/%5BRead%5D2025-04/">[Read]2025 04</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../0.inbox/%5BRead%5D2025-09/">[Read]2025 09</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../0.inbox/%5BRead%5D2026-01/">[Read]2026 01</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../0.inbox/%5BRead%5D2026-02/">[Read]2026 02</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../0.inbox/alg-interview-faq/">Alg interview faq</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">1.data</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../1.data/AI-Data-Landscape/">AI Data Landscape</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../1.data/Data-Companies/">Data Companies</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../1.data/Embodied-Data/">Embodied Data</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../1.data/data/">Data</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">2.compute</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../2.compute/Compute-Economics/">Compute Economics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../2.compute/GPU-Price/">GPU Price</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../2.compute/LLM-Pricing/">LLM Pricing</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../2.compute/Training-Cost/">Training Cost</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../2.compute/papers/">Papers</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">3.infra</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../3.infra/Env/">Env</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../3.infra/Inference/">Inference</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../3.infra/inference-perf-theory/">Inference perf theory</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../3.infra/train/">Train</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">4.model</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/">Index</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/CodeLLM/">CodeLLM</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/Embedding/">Embedding</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/LongContext/">LongContext</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/MultiModalEmbedding/">MultiModalEmbedding</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/Ox-Alpha/">Ox Alpha</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/PhysicalAI/">PhysicalAI</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/PostTraining/">PostTraining</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/PreTraining/">PreTraining</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/ScalingEconomics/">ScalingEconomics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/ScalingLaws/">ScalingLaws</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/T2V/">T2V</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/TTT/">TTT</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/VLA/">VLA</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../4.model/VLM/">VLM</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">6.eval</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../6.eval/Benchmark/">Benchmark</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../6.eval/LLM-Judge/">LLM Judge</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../6.eval/LMM_Benchmark/">LMM Benchmark</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../6.eval/Metric/">Metric</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">7.product</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../Agent/">Agent</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../AppCompetition/">AppCompetition</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../CompanionApps/">CompanionApps</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../Context/">Context</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../Labor-and-Firm/">Labor and Firm</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../Memory/">Memory</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../NovelGenerator/">NovelGenerator</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../Product/">Product</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../SelfEvolving/">SelfEvolving</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../Start-Here/">Start Here</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">SuperAgent</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#agent">单 agent 的六类硬约束</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_1">架构模式（机制 / 适用 / 典型失败）</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_2">现成方案</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#star_2026-12-30_github_api">开源项目（star/活跃度 2026-12-30 GitHub API 实测）</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#deepseek">DeepSeek：模型 + 运行时双轨</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_3">评估方法</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#agent_vs_agent">单 agent vs 多 agent：取舍证据</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../VibeCoding/">VibeCoding</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">8.tutorial</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../8.tutorial/AGI-Feynman/">AGI Feynman</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../8.tutorial/PhysicalAI-Feynman/">PhysicalAI Feynman</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../8.tutorial/TTT-Feynman/">TTT Feynman</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">9.people</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../9.people/Cosmos-Interview/">Cosmos Interview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../9.people/Lab-Competition/">Lab Competition</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../9.people/PercyLiang/">PercyLiang</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../9.people/PhysicalAI-Landscape/">PhysicalAI Landscape</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../9.people/SSI-Ilya/">SSI Ilya</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../9.people/Traditional-Tech-vs-AGI/">Traditional Tech vs AGI</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">大模型笔记</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">7.product</li>
+      <li class="breadcrumb-item active">SuperAgent</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h2 id="super_agent">Super Agent（编排者）<a class="headerlink" href="#super_agent" title="Permanent link">#</a></h2>
+<p>单 agent ＝ 一个 LLM ＋ 一个窗口 ＋ 全套工具。super agent / 多智能体编排要解决的不是"更聪明"，是单 agent 的硬约束；核心问题是：什么时候值得拆，拆了怎么不散。</p>
+<h3 id="agent">单 agent 的六类硬约束<a class="headerlink" href="#agent" title="Permanent link">#</a></h3>
+<ol>
+<li><strong>上下文有限且会腐烂</strong>：token 越多召回越差（context rot），无关中间产物污染窗口后推理变差。<a href="https://research.trychroma.com/context-rot">context rot</a>、<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic context engineering</a></li>
+<li><strong>专业能力不可兼得</strong>：工具超 ~20 个选择准确率下降，跨域工具互相干扰、领域提示互相稀释。<a href="https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them">Anthropic: when and how to use multi-agent</a></li>
+<li><strong>并行度不足</strong>：串行探索盖不住大搜索空间。Anthropic 内部 eval 多 agent research 比单 agent 高 90.2%，代价 15× token，BrowseComp 表现 80% 方差由 token 用量解释。<a href="https://www.anthropic.com/engineering/multi-agent-research-system">multi-agent research system</a></li>
+<li><strong>错误复利</strong>：agent 有状态，一步跑偏后续全偏；MAS 另有 14 类失败模式（MAST）。<a href="https://arxiv.org/abs/2503.13657">Why Do Multi-Agent LLM Systems Fail?</a></li>
+<li><strong>权限边界</strong>：写操作集中在一个 agent 难审计，工程共识是写单线程、其余只读或只出判断。<a href="https://cognition.com/blog/multi-agents-working">Cognition: multi-agents working</a></li>
+<li><strong>成本</strong>：多 agent 通常多花 3–10× token（研究场景约 15×），只适合高价值任务。</li>
+</ol>
+<h3 id="_1">架构模式（机制 / 适用 / 典型失败）<a class="headerlink" href="#_1" title="Permanent link">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>机制</th>
+<th>适用</th>
+<th>典型失败</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Orchestrator-Worker</td>
+<td>中心动拆任务、派 worker、汇总</td>
+<td>子任务随输入变化</td>
+<td>中心成信息瓶颈，"传话游戏"</td>
+</tr>
+<tr>
+<td>Hierarchical</td>
+<td>多层经理分派＋验收，可嵌套</td>
+<td>大范围长周期</td>
+<td>层间延迟与 token 放大，经理缺底层上下文</td>
+</tr>
+<tr>
+<td>Handoff（Swarm 风格）</td>
+<td>工具返回另一 agent 移交控制权</td>
+<td>大量独立能力塞不进一个提示词</td>
+<td>上下文/身份漂移、误转</td>
+</tr>
+<tr>
+<td>Swarm 去中心化</td>
+<td>worker 常驻、自主认领、彼此直连</td>
+<td>独立可长时并行</td>
+<td>写冲突、完成难检测；Cognition 判基本是干扰项</td>
+</tr>
+<tr>
+<td>Blackboard</td>
+<td>读写同一块黑板，靠终止条件收敛</td>
+<td>成果需实时互享</td>
+<td>状态污染、终止条件难定</td>
+</tr>
+<tr>
+<td>Pipeline/Flow</td>
+<td>代码路径写死编排 LLM</td>
+<td>步骤固定、要可预测可审计</td>
+<td>开放问题应对不了，过度建设</td>
+</tr>
+<tr>
+<td>Reflection</td>
+<td>失败写成文字反思存记忆再重试</td>
+<td>判分标准明确、可重试</td>
+<td>验证标准空洞→橡皮图章，循环不收敛</td>
+</tr>
+</tbody>
+</table>
+<p>来源：<a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic: building effective agents</a>、<a href="https://claude.com/blog/multi-agent-coordination-patterns">multi-agent coordination patterns</a>、<a href="https://github.com/openai/swarm">OpenAI Swarm</a>、<a href="https://openai.github.io/openai-agents-python/handoffs/">Agents SDK handoffs</a>、<a href="https://arxiv.org/abs/2303.11366">Reflexion</a>、<a href="https://arxiv.org/abs/2510.01285">blackboard 论文</a>。</p>
+<h3 id="_2">现成方案<a class="headerlink" href="#_2" title="Permanent link">#</a></h3>
+<p><strong>框架层</strong></p>
+<ul>
+<li><a href="https://github.com/langchain-ai/langgraph">LangGraph</a>：图＋状态编排，checkpoint 可恢复、可观测最好（LangSmith）；样板多、学习曲线陡</li>
+<li><a href="https://github.com/crewAIInc/crewAI">CrewAI</a>：角色/任务，hierarchical 由 manager 分派；上手最快，但委托链会漂移、无内建 checkpoint</li>
+<li><a href="https://github.com/microsoft/autogen">AutoGen / AG2</a>：GroupChat 对话式互派；无终止上限时循环烧 token，微软主线已转向 Agent Framework</li>
+<li><a href="https://openai.github.io/openai-agents-python/handoffs/">OpenAI Agents SDK</a>：handoff 与 agents-as-tools 两种编排，官方建议"能单 agent 就单 agent"</li>
+<li><a href="https://github.com/FoundationAgents/MetaGPT">MetaGPT</a>：SOP 角色流水线（PM→架构→工程）；近乎停更</li>
+<li><a href="https://docs.claude.com/en/agent-sdk/subagents">Claude Agent SDK</a>：spawn 子 agent（markdown 定义、限深度/并发/预算），子 agent 偏只读回答</li>
+</ul>
+<p><strong>产品层</strong>（闭源，作对照）</p>
+<ul>
+<li>Claude Code：单 agent ＋ 按需 subagent；Cursor：编辑器内单 agent</li>
+<li>Manus：中心 executor ＋ 沙箱子 agent，CodeAct；依赖单一底层模型、长任务丢上下文</li>
+<li>Devin：单线程主体 ＋ 工具型子 agent ＋ 独立 clean-context reviewer——目前最被认可的形态</li>
+</ul>
+<p><strong>协议层</strong>：<a href="https://modelcontextprotocol.io/">MCP</a>（工具接入）、ACP（agent 间互操作，<a href="https://docs.openclaw.ai/cli/acp">openclaw acp</a> 即其桥接实现）、<a href="https://www.deeplens.ai/en/docs/protocol/agentprotocol/">Agent Protocol</a>（接口标准化）。</p>
+<h3 id="star_2026-12-30_github_api">开源项目（star/活跃度 2026-12-30 GitHub API 实测）<a class="headerlink" href="#star_2026-12-30_github_api" title="Permanent link">#</a></h3>
+<p><strong>编排框架</strong></p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>分派模式</th>
+<th>star/活跃</th>
+<th>短板</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/langchain-ai/langgraph">LangGraph</a></td>
+<td>开发者写状态图，条件边+<code>Send</code> 扇出</td>
+<td>47k，日更</td>
+<td>学习曲线陡，LangSmith 收费</td>
+</tr>
+<tr>
+<td><a href="https://github.com/crewAIInc/crewAI">CrewAI</a></td>
+<td>hierarchical：manager→worker</td>
+<td>63k，日更</td>
+<td>5+ agent 日志交织，通信 O(n²)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/microsoft/autogen">AutoGen</a></td>
+<td>GroupChatManager 轮转</td>
+<td>62k，已归档（2026-11）</td>
+<td>并入 Microsoft Agent Framework</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-agents-python">OpenAI Agents SDK</a></td>
+<td>handoff 移交控制权</td>
+<td>32k，日更</td>
+<td>深绑 OpenAI，灵活性弱于图编排</td>
+</tr>
+<tr>
+<td><a href="https://github.com/mastra-ai/mastra">Mastra</a></td>
+<td>TS 图工作流，durable 挂起/恢复</td>
+<td>31k，日更</td>
+<td>生态较浅</td>
+</tr>
+<tr>
+<td><a href="https://github.com/pydantic/pydantic-ai">Pydantic AI</a> / <a href="https://github.com/langroid/langroid">Langroid</a> / <a href="https://github.com/google/adk-python">Google ADK</a></td>
+<td>单 agent 循环 / 学术向 / Gemini 官方</td>
+<td>22k/4k/23k，日更</td>
+<td>多 agent 原语弱或厂商绑定</td>
+</tr>
+</tbody>
+</table>
+<p><strong>多 agent 协作/研究</strong>：<a href="https://github.com/OpenHands/OpenHands">OpenHands</a>（97k，开发 agent 非编排）、<a href="https://github.com/OpenBMB/ChatDev">ChatDev</a>（35k，场景固定）、<a href="https://github.com/camel-ai/camel">CAMEL</a>（18k，偏研究）、<a href="https://github.com/agentscope-ai/agentscope">AgentScope</a>（38k）、<a href="https://github.com/letta-ai/letta">Letta</a>（26k，卖点是记忆非分派）。停更/半停更：<a href="https://github.com/FoundationAgents/MetaGPT">MetaGPT</a>（72k，末次 push 2026-01）、<a href="https://github.com/TransformerOptimus/SuperAGI">SuperAGI</a>（2025-01 停）、<a href="https://github.com/OpenBMB/AgentVerse">AgentVerse</a>（2024-09 停）。</p>
+<p><strong>路由型个人助理</strong>（orchestrator-subagent 同类）：</p>
+<ul>
+<li><a href="https://github.com/openclaw/openclaw">OpenClaw</a> 397k★ 日更——把"拆解→分派 worker→验收回传"做成默认工作流的开源项目</li>
+<li><a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a> 279k★ 日更——协调者+子 agent/技能/定时任务路由</li>
+<li><a href="https://github.com/OpenInterpreter/openinterpreter">Open Interpreter</a>（69k）、<a href="https://github.com/SWE-agent/SWE-agent">SWE-agent</a>（21k）：单 agent 执行，不解决分派</li>
+</ul>
+<p><strong>协议层</strong>：<a href="https://github.com/a2aproject/A2A">A2A</a>（27k★，Linux Foundation，agent 间任务委派与发现，事实收敛点）、<a href="https://github.com/modelcontextprotocol/modelcontextprotocol">MCP</a>（10k，只管工具接入不管分派）、ACP（IBM，<a href="https://github.com/i-am-bee/acp">已归档并入 A2A</a>）、<a href="https://github.com/agi-inc/agent-protocol">Agent Protocol</a>（停更，<a href="https://github.com/langchain-ai/agent-protocol">langchain 版</a>活跃）。</p>
+<p><strong>真正解决 router 分发且 2026 活跃的 5 个</strong>：OpenClaw、Hermes Agent、LangGraph、CrewAI、A2A。</p>
+<h3 id="deepseek">DeepSeek：模型 + 运行时双轨<a class="headerlink" href="#deepseek" title="Permanent link">#</a></h3>
+<ul>
+<li><a href="https://github.com/deepseek-ai/deepseek-harness">deepseek-harness</a> 304k★（2026-08 创建，MIT，日更）：官方 agent 运行时，"一切皆插件"（Cordis 架构，论文见仓库），自带子 agent 收件箱与 coordinator relay——DeepSeek 的编排底座</li>
+<li><a href="https://github.com/deepseek-ai/dsh-superagent-prototype">dsh-superagent-prototype</a> 26k★（2026-10，MIT，研究原型）：对应长文《Exploring Super-agent Design》——<strong>Router 层（长期会话，只分派不执行、可无 Bash、可用小模型）→ 隔离 Worker session（强模型），Worker 不直接对人说话</strong>；另有事件驱动两级过滤、计算-状态-环境分离、Watchdog。README 声明非官方产品。Router/Worker 双层的参考实现</li>
+<li>模型层：R1 原生 function calling 弱，V3.2 起补齐（τ²-Bench 80.3、SWE-bench Verified 73.1 官方口径）；BFCL 约 61% 非第一梯队——所以编排逻辑（路由/分派/状态）交给 harness 与插件，模型只管规划与工具调用</li>
+<li>社区编排长在 harness 插件上：<a href="https://github.com/NanmiCoder/dsh-agent-teams">NanmiCoder/dsh-agent-teams</a>（3.5k★，captain 先出任务依赖图→人工批准→并行派发）</li>
+</ul>
+<h3 id="_3">评估方法<a class="headerlink" href="#_3" title="Permanent link">#</a></h3>
+<p><strong>基准</strong>：<a href="https://arxiv.org/abs/2311.12983">GAIA</a>（真实助手题，唯一答案自动判分）、<a href="https://arxiv.org/abs/2310.06770">SWE-bench</a>（resolved 率）、<a href="https://arxiv.org/pdf/2503.14499v1">METR time horizon</a>（50% 成功率的任务时长，约 7 个月翻倍）、<a href="https://arxiv.org/abs/2503.01935">MultiAgentBench</a>（星/链/树/图拓扑对比）。</p>
+<p><strong>工程六维</strong>：完成率 / 延迟 / token 成本 / 错误放大率（实测独立拓扑 17.2× vs 中心化 4.4×）/ 可观测性 / 人审介入次数。</p>
+<h3 id="agent_vs_agent">单 agent vs 多 agent：取舍证据<a class="headerlink" href="#agent_vs_agent" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>反方</strong>：<a href="https://cognition.ai/blog/dont-build-multi-agents">Cognition: Don't Build Multi-Agents</a>——子 agent 拿不到全量 trace、决策碎片化，写操作必须单线程</li>
+<li><a href="https://arxiv.org/abs/2505.18286">Gao et al. 2025</a>（15 任务/9 框架）：模型越强 MAS 优势越小（MetaGPT-HumanEval 提升 10.7%→3.0%），简单任务 MAS 反因 overthinking 更差；token 为单 agent 的 4–220×；cascade 路由（简单走单 agent、难的升级多 agent）+1.1–12% 准确率且降本至 88%</li>
+<li><a href="https://arxiv.org/pdf/2512.08296v2">Towards a Science of Scaling Agent Systems</a>（180 组配置）：单 agent 基线超 ~45% 后协调收益转负；顺序推理任务所有多 agent 变体降 39–70%；可并行任务中心化协调 +80.8%</li>
+<li><a href="https://arxiv.org/abs/2502.08788">Stop Overvaluing Multi-Agent Debate</a>：36 组配置中多数多 agent 辩论不敌 CoT / self-consistency</li>
+<li><strong>正方</strong>：<a href="https://www.anthropic.com/engineering/multi-agent-research-system">Anthropic multi-agent research</a> 广度优先检索 +90.2%（15× token，需任务价值覆盖成本）</li>
+</ul>
+<p><strong>选型判据</strong>：三条触发条件（上下文污染、可并行、专精工具会冲突）都不满足就别上多 agent；起步 orchestrator-subagent，按瓶颈演化；<strong>读并行、写单线程</strong>；简单事走单 agent，难的才升级（cascade）。</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../Start-Here/" class="btn btn-neutral float-left" title="Start Here"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../VibeCoding/" class="btn btn-neutral float-right" title="VibeCoding">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../Start-Here/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../VibeCoding/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
